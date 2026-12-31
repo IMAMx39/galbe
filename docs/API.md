@@ -165,7 +165,10 @@ Décision D-022.
 |---|---|
 | Pourcentage | `Format::percent()` attend une fraction, comme `intl` : `0.25` donne 25 % |
 | Dates | Elles concernent les libellés, pas les valeurs : `labels([$date1, $date2], Format::date('MMM y'))` |
-| Décimales | Paramètre facultatif `decimals` sur `number()`, `percent()` et `currency()` |
+| Décimales | Paramètre facultatif `decimals` sur `number()`, `percent()` et `currency()`. Par défaut : 2 au plus pour `number()`, 0 pour `percent()`, celles de la devise pour `currency()`, 1 au plus en compact |
+| Classes | `number()`, `percent()` et `currency()` renvoient un `NumberFormat`, attendu par `format()` ; `date()` renvoie un `DateFormat`, attendu par `labels()` |
+| Motif de date | Syntaxe ICU (`MMM y`), différente de celle de `date()` en PHP |
+| Locale | Celle de la page : la locale par défaut de PHP, réglée par Symfony |
 | Mode sombre par défaut | `light`, pour ne rien changer sans demande explicite |
 | Mode `auto` et export | Un fichier ne connaît pas la préférence système : export clair, sauf `dark: true` |
 | Traduction | Par `symfony/translation-contracts` ; français et anglais fournis (D-023) |
