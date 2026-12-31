@@ -2,7 +2,7 @@
 
 Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript.
 
-> Projet en cours de développement : les 6 types de graphiques, les 3 thèmes l'export et l'interaction sont disponibles.
+> Projet en cours de développement : les 6 types de graphiques, les 3 thèmes, l'export et l'interaction sont disponibles.
 
 ## Prérequis
 

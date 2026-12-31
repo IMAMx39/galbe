@@ -2,6 +2,8 @@
 
 ## Non publié
 
+## 0.0.4 - 2026-12-31
+
 - Initialisation du bundle et de sa configuration `galbe.theme`
 - Cahier des charges, roadmap, plan et proposition d'API
 - Essai PDF sur Chrome, wkhtmltopdf et Dompdf
