@@ -18,8 +18,8 @@ final readonly class LineChart implements ChartInterface
     public function __construct(
         ChartOptions $options,
         Dataset $data = new Dataset(),
-        private bool $area = false,
-        private bool $smooth = false,
+        private ?bool $area = null,
+        private ?bool $smooth = null,
         private int|float|null $start = null,
     ) {
         $this->title = $options->title;
@@ -28,19 +28,19 @@ final readonly class LineChart implements ChartInterface
     }
 
     /**
-     * Fills the area under the lines.
+     * Fills the area under the lines. By default, the theme decides.
      */
-    public function area(): self
+    public function area(bool $area = true): self
     {
-        return new self($this->options, $this->data, true, $this->smooth, $this->start);
+        return new self($this->options, $this->data, $area, $this->smooth, $this->start);
     }
 
     /**
-     * Smooths the lines. A smoothed line never goes beyond the values.
+     * Smooths the lines. A smoothed line never goes beyond the values. By default, the theme decides.
      */
-    public function smooth(): self
+    public function smooth(bool $smooth = true): self
     {
-        return new self($this->options, $this->data, $this->area, true, $this->start);
+        return new self($this->options, $this->data, $this->area, $smooth, $this->start);
     }
 
     /**
@@ -58,29 +58,36 @@ final readonly class LineChart implements ChartInterface
     /**
      * Starts the axis at a value other than zero. The axis may start slightly lower, on a round tick.
      *
+     * @param int|float|string $value number or numeric string
+     *
      * @throws InvalidChartException
      */
-    public function startAt(int|float $value): self
+    public function startAt(int|float|string $value): self
     {
-        if (!is_finite((float) $value)) {
+        $start = Number::parse($value);
+        if (null === $start) {
             throw new InvalidChartException(\sprintf('Chart "%s": the start of the axis must be a finite number.', $this->title));
         }
 
-        return new self($this->options, $this->data, $this->area, $this->smooth, $value);
+        return new self($this->options, $this->data, $this->area, $this->smooth, $start);
     }
 
     /**
      * @internal
+     *
+     * @return bool|null null leaves the choice to the theme
      */
-    public function hasArea(): bool
+    public function hasArea(): ?bool
     {
         return $this->area;
     }
 
     /**
      * @internal
+     *
+     * @return bool|null null leaves the choice to the theme
      */
-    public function isSmooth(): bool
+    public function isSmooth(): ?bool
     {
         return $this->smooth;
     }

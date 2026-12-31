@@ -62,7 +62,7 @@ final class GalbeExtension extends AbstractExtension
         return $this->render(Chart::sparkline($title, $values));
     }
 
-    public function progress(int|float $value, int|float $target, string $title): string
+    public function progress(int|float|string $value, int|float|string $target, string $title): string
     {
         return $this->render(Chart::progress($title, $value, $target));
     }
