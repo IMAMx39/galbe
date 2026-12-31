@@ -29,6 +29,7 @@ final readonly class Canvas
         public Palette $palette,
         public Size $size,
         public Messages $messages,
+        public bool $print = false,
         public Markup $svg = new Markup(),
     ) {
         $this->fontSize = $size->fontSize();
@@ -79,26 +80,75 @@ final readonly class Canvas
     /**
      * Light track behind a bar, which shows the whole scale.
      */
-    public function track(string $path): void
+    public function track(ShapeInterface $shape): void
     {
-        $this->svg->empty('path', ['d' => $path, 'fill' => $this->palette->grid()]);
+        $this->svg->empty('path', ['d' => $shape->path(), 'fill' => $this->palette->grid()]);
+    }
+
+    /**
+     * Draws a mark of a series, inside a group that has the color of the series.
+     *
+     * @param array<string, string|float> $attributes see faded()
+     */
+    public function shape(ShapeInterface $shape, int $series, array $attributes = [], float $spacing = Hatch::SPACING): void
+    {
+        if (!$this->print) {
+            $this->svg->empty('path', ['d' => $shape->path()] + $attributes);
+
+            return;
+        }
+
+        $black = $this->palette->series($series);
+        $this->svg->empty('path', [
+            'd' => $shape->path(),
+            'fill' => Hatch::isSolid($series) ? $black : $this->palette->background(),
+            'stroke' => $black,
+            'stroke-width' => 1,
+        ] + $attributes);
+        $lines = Hatch::lines($series, $shape, $spacing);
+        if ('' !== $lines) {
+            $this->svg->empty('path', ['d' => $lines, 'fill' => 'none', 'stroke' => $black, 'stroke-width' => 1] + $attributes);
+        }
+    }
+
+    /**
+     * Point of a line in black and white: its shape identifies the series.
+     */
+    public function marker(float $x, float $y, int $series, float $radius): void
+    {
+        $n = Markup::number(...);
+        $path = match ($series % 6) {
+            1, 4 => 'M'.$n($x - $radius).' '.$n($y - $radius).'H'.$n($x + $radius).'V'.$n($y + $radius).'H'.$n($x - $radius).'Z',
+            2 => 'M'.$n($x).' '.$n($y - $radius * 1.2).'L'.$n($x + $radius * 1.2).' '.$n($y + $radius).'H'.$n($x - $radius * 1.2).'Z',
+            3 => 'M'.$n($x).' '.$n($y - $radius * 1.4).'L'.$n($x + $radius * 1.4).' '.$n($y).'L'.$n($x).' '.$n($y + $radius * 1.4).'L'.$n($x - $radius * 1.4).' '.$n($y).'Z',
+            default => null,
+        };
+        $attributes = [
+            'fill' => \in_array($series % 6, [1, 3, 5], true) ? $this->palette->background() : $this->palette->series($series),
+            'stroke' => $this->palette->series($series),
+            'stroke-width' => 1.5,
+        ];
+        null === $path
+            ? $this->svg->empty('circle', ['cx' => $x, 'cy' => $y, 'r' => $radius] + $attributes)
+            : $this->svg->empty('path', ['d' => $path] + $attributes);
     }
 
     /**
      * @param list<string> $colors one per item
      * @param int|null     $dashed index of the item drawn as a dashed line
+     * @param bool         $lines  whether the series are lines
      */
-    public function legend(Legend $legend, array $colors, ?int $dashed = null): void
+    public function legend(Legend $legend, array $colors, ?int $dashed = null, bool $lines = false): void
     {
         $texts = [];
         foreach ($legend->items as $index => $item) {
-            $this->swatch($item->swatchX, $item->swatchY, $colors[$index], $index === $dashed);
+            $this->swatch($item->swatchX, $item->swatchY, $colors[$index], $index, $index === $dashed, $lines);
             $texts[] = $item->text;
         }
         $this->texts($texts, $this->palette->text());
     }
 
-    public function swatch(float $x, float $y, string $color, bool $dashed = false): void
+    public function swatch(float $x, float $y, string $color, int $series, bool $dashed = false, bool $line = false): void
     {
         if ($dashed) {
             $middle = $y + Legend::SWATCH / 2;
@@ -111,6 +161,13 @@ final readonly class Canvas
                 'stroke-width' => $this->theme->lineWidth,
                 'stroke-dasharray' => '2 2',
             ]);
+
+            return;
+        }
+        if ($this->print) {
+            $line
+                ? $this->marker($x + Legend::SWATCH / 2, $y + Legend::SWATCH / 2, $series, 3.5)
+                : $this->shape(Bar::vertical($x, Legend::SWATCH, $y + Legend::SWATCH, $y, 0.0), $series, spacing: 3.5);
 
             return;
         }

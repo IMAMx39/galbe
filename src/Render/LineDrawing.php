@@ -23,6 +23,8 @@ final readonly class LineDrawing implements DrawingInterface
     private const GAP = 8.0;
     private const DASHES = '2 4';
     private const HIGHLIGHT_RADIUS = 2.25;
+    private const MARKER_RADIUS = 3.0;
+    private const MARKER_SPACING = 14.0;
 
     /** Largest share of the width given to the labels at the end of the lines. */
     private const MAX_END_LABEL_WIDTH = 0.25;
@@ -74,6 +76,7 @@ final readonly class LineDrawing implements DrawingInterface
             $layout->legend,
             array_map($this->color(...), array_keys($this->all)),
             null === $this->chart->data()->comparison ? null : \count($this->all) - 1,
+            true,
         );
     }
 
@@ -176,7 +179,7 @@ final readonly class LineDrawing implements DrawingInterface
         $texts = [];
         foreach ($labels as $index => $label) {
             if (\count($this->all) > 1) {
-                $this->canvas->swatch($x, $centers[$index] - Legend::SWATCH / 2, $this->color($index), $index >= \count($this->chart->data()->series));
+                $this->canvas->swatch($x, $centers[$index] - Legend::SWATCH / 2, $this->color($index), $index, $index >= \count($this->chart->data()->series), true);
             }
             $texts[] = new Text($label, $x + $this->endLabelOffset(), Text::centeredBaseline($centers[$index], $this->canvas->fontSize), bold: $bold);
         }
@@ -220,9 +223,28 @@ final readonly class LineDrawing implements DrawingInterface
             }
             $svg->end();
 
+            if ($this->canvas->print && \count($this->all) > 1 && $index < \count($this->chart->data()->series)) {
+                $this->drawMarkers($layout, $index, $series);
+                continue;
+            }
+
             // A value between two missing ones has no line: a point keeps it visible.
             foreach ($isolated as [$x, $y]) {
                 $svg->empty('circle', ['cx' => $x, 'cy' => $y, 'r' => $width * 1.75, 'fill' => $color]);
+            }
+        }
+    }
+
+    /**
+     * In black and white, markers identify the lines. Some are skipped when they are too close.
+     */
+    private function drawMarkers(CartesianLayout $layout, int $index, Series $series): void
+    {
+        $every = (int) max(1, ceil(self::MARKER_SPACING * \count($series->values) / ($layout->right - $layout->left)));
+        foreach ($series->values as $category => $value) {
+            $alone = null === ($series->values[$category - 1] ?? null) && null === ($series->values[$category + 1] ?? null);
+            if (null !== $value && ($alone || 0 === $category % $every)) {
+                $this->canvas->marker($layout->categories->center($category), $layout->values->position($value), $index, self::MARKER_RADIUS);
             }
         }
     }
@@ -245,6 +267,10 @@ final readonly class LineDrawing implements DrawingInterface
                 continue;
             }
             $y = $layout->values->position($value);
+            if ($this->canvas->print && \count($this->all) > 1) {
+                $this->canvas->marker($x, $y, $index, self::MARKER_RADIUS * 1.6);
+                continue;
+            }
             $this->canvas->svg->empty('circle', [
                 'cx' => $x,
                 'cy' => $y,

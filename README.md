@@ -2,7 +2,7 @@
 
 Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript.
 
-> Projet en cours de développement : les 6 types de graphiques sont disponibles, pas encore les versions sombres, l'export et l'interaction.
+> Projet en cours de développement : les 6 types de graphiques, les 3 thèmes et l'export sont disponibles, pas encore l'interaction.
 
 ## Prérequis
 
@@ -45,6 +45,37 @@ Types disponibles :
 | Donut | `Chart::donut()`, `centerLabel()` |
 | Sparkline | `Chart::sparkline()` ou `galbe_sparkline([42, 48, 53], 'CA mensuel')` |
 | Progression | `Chart::progress()` ou `galbe_progress(695, 750, 'Objectif annuel')` |
+
+`highlight(2)` met en avant la troisième valeur d'un graphique et atténue les autres.
+
+## Thèmes
+
+```yaml
+# config/packages/galbe.yaml
+galbe:
+    theme: brand # brand, editorial ou soft
+    mode: light # light, dark ou auto (préférence système)
+```
+
+`->theme(Theme::Soft)` change le thème d'un seul graphique.
+
+## Export et PDF
+
+```twig
+<img src="{{ galbe_data_uri(chart) }}" alt="{{ chart.title }}">
+```
+
+```php
+use Imamx95\Galbe\ChartRenderer;
+use Imamx95\Galbe\Render\RenderOptions;
+
+public function report(ChartRenderer $renderer): Response
+{
+    $svg = $renderer->toSvg($chart, new RenderOptions(print: true)); // noir et blanc, avec hachures
+}
+```
+
+Avec Dompdf, toujours passer par une image en data URI.
 
 ## Développement
 

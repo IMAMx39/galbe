@@ -33,3 +33,4 @@
 - Pistes de fond des barres dans le thème Doux
 - Versions sombres des trois thèmes, avec `galbe.mode` : `light`, `dark` ou `auto`
 - Export autonome : service `ChartRenderer`, `toSvg()`, `toDataUri()` et `galbe_data_uri()`
+- Variante impression en noir et blanc : `new RenderOptions(print: true)`

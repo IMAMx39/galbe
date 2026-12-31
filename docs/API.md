@@ -1,6 +1,6 @@
 # API publique
 
-Statut : **validée le 31/12/2026**. Disponible à ce jour : les 6 types, avec `galbe()`, `galbe_sparkline()` et `galbe_progress()`. Le reste (`highlight()`, versions sombres, impression, export) arrive avec les étapes suivantes de `docs/PLAN.md`. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
+Statut : **validée le 31/12/2026**. Disponible à ce jour : les 6 types, avec `galbe()`, `galbe_sparkline()` et `galbe_progress()`. Sont aussi disponibles `highlight()`, les versions sombres, l'export et la variante impression. L'interaction arrive avec les étapes suivantes de `docs/PLAN.md`. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
 
 ## Construire un graphique
 
@@ -113,7 +113,7 @@ Tous les types s'exportent, sparkline et progression comprises (D-013).
 <img src="{{ galbe_data_uri(chart) }}" alt="{{ chart.title }}">
 ```
 
-En PHP : `$renderer->toSvg($chart, $options)` et `$renderer->toDataUri($chart, $options)`. Le second argument, facultatif, est un objet `RenderOptions` qui porte la taille, la version sombre et la variante impression (D-016).
+En PHP, injecter le service `Imamx95\Galbe\ChartRenderer` : `$renderer->toSvg($chart, $options)` et `$renderer->toDataUri($chart, $options)`. Le second argument, facultatif, est un objet `RenderOptions` qui porte la taille, la version sombre et la variante impression (D-016).
 
 ## Configuration
 
@@ -124,7 +124,7 @@ galbe:
     mode: light # light, dark ou auto (préférence système)
 ```
 
-`mode` choisit la version claire ou sombre à l'écran (D-017). Cette clé arrivera avec G-304.
+`mode` choisit la version claire ou sombre à l'écran (D-017). En `auto`, il faut un navigateur de mai 2024 ou plus récent (D-045).
 
 ## Signatures
 
