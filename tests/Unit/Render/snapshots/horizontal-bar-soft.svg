@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="CA" font-family="var(--galbe-font, inherit)" font-size="12">
+<title>CA</title>
+<rect width="640" height="320" fill="var(--galbe-background, #F4F1FE)"/>
+<g fill="var(--galbe-series-1, #6A4CE2)">
+<path d="M333.84 45.33H578.17Q586.17 45.33 586.17 53.33V69.33Q586.17 77.33 578.17 77.33H333.84Z"/>
+<path d="M333.84 144H298.58Q290.58 144 290.58 152V168Q290.58 176 298.58 176H333.84Z"/>
+</g>
+<line x1="333.84" y1="12" x2="333.84" y2="308" stroke="var(--galbe-baseline, #9A8FC4)" stroke-width="1"/>
+<g fill="var(--galbe-muted-text, #665D8C)">
+<text x="12" y="65.53">
+<title>Développement commercial international</title>Développement commercial inter…</text>
+<text x="12" y="164.2">Achats</text>
+<text x="12" y="262.87">Ventes</text>
+</g>
+<g fill="var(--galbe-text, #2D2359)">
+<text x="591.17" y="65.53">€70K</text>
+<text x="285.58" y="164.2" text-anchor="end">-€12K</text>
+</g>
+</svg>

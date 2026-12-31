@@ -142,6 +142,16 @@ final readonly class Dataset
     }
 
     /**
+     * @throws InvalidChartException
+     */
+    public function validateSingleSeries(string $chartTitle, string $type): void
+    {
+        if (\count($this->series) > 1) {
+            throw new InvalidChartException(\sprintf('Chart "%s": %s accept a single series, "%s" cannot be added.', $chartTitle, $type, $this->series[1]->name));
+        }
+    }
+
+    /**
      * @param array<mixed> $values
      */
     private function create(string $chartTitle, string $name, array $values): Series
