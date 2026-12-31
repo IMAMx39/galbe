@@ -23,6 +23,7 @@ $chart = Chart::bar('Chiffre d\'affaires 2026')
 - Toutes ces classes implémentent `ChartInterface`, le type à utiliser pour recevoir un graphique quelconque. Cette interface n'est pas destinée à être implémentée par les applications.
 - Objet immuable : chaque méthode renvoie une copie.
 - Le titre est obligatoire, car il sert de nom accessible.
+- Les libellés sont des chaînes ou des entiers, par exemple `[2025, 2026]` (D-027).
 - `null` dans une série signifie « valeur manquante ».
 - Sans `theme()`, le thème de la configuration s'applique.
 
@@ -56,7 +57,7 @@ Chart::bar('CA')->series('Vente', [70, NAN]);                // exception à l'a
 Chart::bar('CA')->series('Vente', [70, 84])->labels(['T1']); // exception à l'affichage
 ```
 
-Le message d'erreur cite le titre du graphique et le nom de la série.
+Toutes ces exceptions sont des `InvalidChartException`, dans `Imamx95\Galbe\Model`. Le message cite le titre du graphique et, s'il y en a une, la série concernée (D-026).
 
 Au-delà de 6 séries, le regroupement dans « Autres » ne concerne que le donut et les barres empilées. Pour les courbes et les barres groupées, une exception est levée (D-015).
 

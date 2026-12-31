@@ -9,3 +9,4 @@
 - API publique validée (décisions D-009 à D-024)
 - Extension PHP `intl` et `symfony/translation-contracts` requis
 - Licence MIT
+- Modèle des barres verticales : `Chart::bar()`, séries, libellés et validation des données
