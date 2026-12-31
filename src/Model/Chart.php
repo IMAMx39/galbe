@@ -32,6 +32,14 @@ final class Chart
     /**
      * @throws InvalidChartException if the title is empty
      */
+    public static function donut(string $title): DonutChart
+    {
+        return new DonutChart(new ChartOptions($title));
+    }
+
+    /**
+     * @throws InvalidChartException if the title is empty
+     */
     public static function line(string $title): LineChart
     {
         return new LineChart(new ChartOptions($title));

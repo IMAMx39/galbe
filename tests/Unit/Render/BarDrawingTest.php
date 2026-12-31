@@ -103,6 +103,20 @@ final class BarDrawingTest extends SvgTestCase
         self::assertSame($first[2] ?? null, $second[1] ?? null, 'Le second segment part du haut du premier.');
     }
 
+    public function testRegroupeAuDelaDeSixSeriesEmpilees(): void
+    {
+        $chart = Chart::bar('CA')->labels(['T1'])->stacked();
+        foreach ([60, 1, 50, null, 40, 30, 20] as $index => $value) {
+            $chart = $chart->series('S'.$index, [$value]);
+        }
+        $xpath = self::xpath(self::svg($chart));
+
+        self::assertCount(6, self::all($xpath, '//s:path'));
+        self::assertCount(1, self::all($xpath, '//s:text[.="Others"]'));
+        self::assertCount(0, self::all($xpath, '//s:text[.="S1"]'));
+        self::assertCount(1, self::all($xpath, '//s:text[contains(., "201*")]'), 'Le total reste signalé comme partiel.');
+    }
+
     public function testLaLegendeNApparaitQuAvecPlusieursSeries(): void
     {
         $chart = Chart::bar('CA')->labels(['T1'])->series('Vente', [70]);
