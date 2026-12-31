@@ -41,13 +41,21 @@ final readonly class Series
 
     public function isEmpty(): bool
     {
-        foreach ($this->values as $value) {
-            if (null !== $value) {
-                return false;
+        return null === $this->lastKnownIndex();
+    }
+
+    /**
+     * @internal
+     */
+    public function lastKnownIndex(): ?int
+    {
+        for ($index = \count($this->values) - 1; $index >= 0; --$index) {
+            if (null !== $this->values[$index]) {
+                return $index;
             }
         }
 
-        return true;
+        return null;
     }
 
     private static function normalize(string $chartTitle, string $name, int $position, mixed $value): int|float|null

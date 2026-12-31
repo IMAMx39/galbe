@@ -40,9 +40,9 @@ final readonly class StackedBarDrawing implements DrawingInterface
         $this->format = $chart->options()->format;
     }
 
-    public function height(): float
+    public function frame(): Frame
     {
-        return $this->canvas->size->height();
+        return Frame::ofSize($this->canvas->size);
     }
 
     public function draw(): void

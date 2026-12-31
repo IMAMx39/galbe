@@ -10,6 +10,7 @@ use Imamx95\Galbe\Layout\TextMeasurer;
 use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\ChartInterface;
 use Imamx95\Galbe\Model\InvalidChartException;
+use Imamx95\Galbe\Model\LineChart;
 use Imamx95\Galbe\Theme\ThemeInterface;
 
 /**
@@ -36,13 +37,12 @@ final readonly class SvgRenderer
         $chart->validate();
         $drawing = $chart->isEmpty() ? null : self::drawing($chart, $canvas);
 
-        $width = $options->size->width();
-        $height = $drawing?->height() ?? $options->size->height();
+        $frame = $drawing?->frame() ?? Frame::ofSize($options->size);
 
         $svg = $canvas->svg;
         $svg->start('svg', [
             'xmlns' => 'http://www.w3.org/2000/svg',
-            'viewBox' => '0 0 '.Markup::number($width).' '.Markup::number($height),
+            'viewBox' => '0 0 '.Markup::number($frame->width).' '.Markup::number($frame->height),
             'width' => '100%',
             'role' => 'img',
             'aria-label' => $common->title,
@@ -53,10 +53,10 @@ final readonly class SvgRenderer
         if (null !== $common->description) {
             $svg->element('desc', $common->description);
         }
-        $svg->empty('rect', ['width' => $width, 'height' => $height, 'fill' => $canvas->palette->background()]);
+        $svg->empty('rect', ['width' => $frame->width, 'height' => $frame->height, 'fill' => $canvas->palette->background()]);
 
         if (null === $drawing) {
-            self::drawEmptyState($canvas, $common->emptyMessage ?? $messages->empty, $width, $height);
+            self::drawEmptyState($canvas, $common->emptyMessage ?? $messages->empty, $frame);
         } else {
             try {
                 $drawing->draw();
@@ -73,17 +73,18 @@ final readonly class SvgRenderer
         return match (true) {
             $chart instanceof BarChart && $chart->isStacked() => new StackedBarDrawing($chart, $canvas),
             $chart instanceof BarChart => new GroupedBarDrawing($chart, $canvas),
+            $chart instanceof LineChart => new LineDrawing($chart, $canvas),
             default => throw new \LogicException(\sprintf('Charts of type "%s" cannot be drawn.', $chart::class)),
         };
     }
 
-    private static function drawEmptyState(Canvas $canvas, string $message, float $width, float $height): void
+    private static function drawEmptyState(Canvas $canvas, string $message, Frame $frame): void
     {
-        $content = TextMeasurer::truncate($message, $width - 2 * CartesianLayout::PADDING, $canvas->fontSize);
-        $y = Text::centeredBaseline($height / 2, $canvas->fontSize);
+        $content = TextMeasurer::truncate($message, $frame->width - 2 * CartesianLayout::PADDING, $canvas->fontSize);
+        $y = Text::centeredBaseline($frame->height / 2, $canvas->fontSize);
 
         $canvas->texts(
-            [new Text($content, $width / 2, $y, 'middle', $content === $message ? null : $message)],
+            [new Text($content, $frame->width / 2, $y, 'middle', $content === $message ? null : $message)],
             $canvas->palette->mutedText(),
         );
     }

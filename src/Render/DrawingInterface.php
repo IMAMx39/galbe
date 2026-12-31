@@ -12,9 +12,9 @@ namespace Imamx95\Galbe\Render;
 interface DrawingInterface
 {
     /**
-     * Height of the chart, which may exceed the one of its size.
+     * Dimensions of the chart, which may exceed those of its size.
      */
-    public function height(): float;
+    public function frame(): Frame;
 
     /**
      * @throws \RangeException if the range of the values is too large

@@ -45,6 +45,7 @@ final readonly class CartesianLayout
      * @param float        $gap        share of each category left empty
      * @param float        $spaceAbove height kept free above the highest tick
      * @param float        $spaceBelow height kept free below the lowest tick
+     * @param float        $spaceRight width kept free on the right
      */
     public static function create(
         LinearDomain $domain,
@@ -57,6 +58,7 @@ final readonly class CartesianLayout
         float $gap = 0.0,
         float $spaceAbove = 0.0,
         float $spaceBelow = 0.0,
+        float $spaceRight = 0.0,
     ): self {
         $legendBox = Legend::create($legend, self::PADDING, self::PADDING, $width - self::PADDING, $fontSize);
         $legendHeight = $legendBox->height > 0 ? $legendBox->height + self::GAP : 0.0;
@@ -71,7 +73,7 @@ final readonly class CartesianLayout
             $tickWidth = max($tickWidth, TextMeasurer::width($text, $fontSize));
         }
         $left = self::PADDING + $tickWidth + self::GAP;
-        $right = $width - self::PADDING;
+        $right = $width - self::PADDING - $spaceRight;
 
         $minLabelWidth = self::MIN_LABEL_WIDTH * $fontSize;
         $slot = ($right - $left) / \count($labels);

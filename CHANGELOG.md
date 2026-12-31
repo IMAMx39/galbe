@@ -22,3 +22,4 @@
 - Fonction Twig `galbe()`, feuille de style du bundle et traductions en français et en anglais
 - Page de démonstration locale : `composer demo`
 - Barres empilées avec total : `stacked()`
+- Courbes : plusieurs séries, trous, `compareTo()`, `area()`, `smooth()` et `startAt()`
