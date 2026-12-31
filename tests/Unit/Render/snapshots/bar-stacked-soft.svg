@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="Flux" font-family="var(--galbe-font, inherit)" font-size="12">
 <title>Flux</title>
 <rect width="640" height="320" fill="var(--galbe-background, #F4F1FE)"/>
+<g data-galbe="columns 42.18 55 628 271" fill="var(--galbe-baseline, #8A7EB8)">
+</g>
 <path d="M107.81 271V63Q107.81 55 115.81 55H163.81Q171.81 55 171.81 63V271Z" fill="var(--galbe-grid, #DFD8F7)"/>
 <path d="M303.09 271V63Q303.09 55 311.09 55H359.09Q367.09 55 367.09 63V271Z" fill="var(--galbe-grid, #DFD8F7)"/>
 <path d="M498.36 271V63Q498.36 55 506.36 55H554.36Q562.36 55 562.36 63V271Z" fill="var(--galbe-grid, #DFD8F7)"/>

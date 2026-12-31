@@ -44,7 +44,7 @@ final class HorizontalBarDrawingTest extends SvgTestCase
         $xpath = self::xpath(self::svg(Chart::horizontalBar('CA')->labels(['A', 'B', 'C', 'D'])->series('CA', [10, -5, 0, null])));
 
         self::assertCount(2, self::all($xpath, '//s:path'));
-        self::assertSame(['10', '-5', '0'], self::texts($xpath, '//s:g[3]/s:text'));
+        self::assertSame(['10', '-5', '0'], self::texts($xpath, '//s:g[not(@data-galbe)][3]/s:text'));
 
         $zero = (float) self::all($xpath, '//s:line')[0]->getAttribute('x1');
         self::assertGreaterThan($zero, (float) self::all($xpath, '//s:text[.="10"]')[0]->getAttribute('x'));

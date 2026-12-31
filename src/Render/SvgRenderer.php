@@ -50,7 +50,7 @@ final readonly class SvgRenderer
             $theme = $dark = self::blackAndWhite($light);
         }
         $palette = new Palette($theme, null !== $screen, Mode::Auto === $screen ? $dark : null);
-        $canvas = new Canvas($theme, $palette, $options->size, $messages, $options->print);
+        $canvas = new Canvas($theme, $palette, $options->size, $messages, $options->print, null !== $screen);
         $chart->validate();
         $drawing = $chart->isEmpty() ? null : self::drawing($chart, $canvas);
 

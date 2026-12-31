@@ -97,6 +97,7 @@ final class GalbeBundleTest extends TestCase
         $path = (new GalbeBundle())->getPath();
 
         self::assertFileExists($path.'/public/galbe.css');
+        self::assertFileExists($path.'/public/galbe.js');
         self::assertFileExists($path.'/translations/galbe.en.php');
         self::assertFileExists($path.'/translations/galbe.fr.php');
     }

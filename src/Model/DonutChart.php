@@ -81,12 +81,12 @@ final readonly class DonutChart implements ChartInterface
 
         $parts = [];
         foreach ($kept as $index) {
-            $parts[] = new DonutPart($labels[$index], $values[$index], $values[$index] / $total, $this->data->isFaded($index));
+            $parts[] = new DonutPart($labels[$index], $values[$index], $values[$index] / $total, [$index], $this->data->isFaded($index));
         }
         if (null !== $others && [] !== $grouped) {
             $sum = array_sum(array_map(static fn (int $index): float => $values[$index], $grouped));
             $faded = null !== $this->data->highlight && !\in_array($this->data->highlight, $grouped, true);
-            $parts[] = new DonutPart($others, $sum, $sum / $total, $faded);
+            $parts[] = new DonutPart($others, $sum, $sum / $total, $grouped, $faded);
         }
 
         return $parts;

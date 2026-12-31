@@ -6,6 +6,8 @@
 <line x1="42.18" y1="127" x2="628" y2="127"/>
 <line x1="42.18" y1="55" x2="628" y2="55"/>
 </g>
+<g data-galbe="columns 42.18 55 628 271" fill="var(--galbe-baseline, #7F8DA1)">
+</g>
 <g stroke="var(--galbe-background, #F5F7FA)" stroke-width="1">
 <g fill="var(--galbe-series-1, #0F2D52)">
 <path d="M107.81 199V98.2H171.81V199Z"/>

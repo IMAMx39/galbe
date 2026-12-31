@@ -35,3 +35,4 @@
 - Export autonome : service `ChartRenderer`, `toSvg()`, `toDataUri()` et `galbe_data_uri()`
 - Variante impression en noir et blanc : `new RenderOptions(print: true)`
 - Options `size`, `dark` et `print` de `galbe_data_uri()`, et version sombre des thèmes personnalisés
+- Script facultatif `galbe.js` : tooltip à la souris, au toucher et au clavier, repère vertical sur les courbes, compatible avec Turbo

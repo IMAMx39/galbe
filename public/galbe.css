@@ -53,3 +53,29 @@
 .galbe-table-visible tr > :first-child {
   text-align: start;
 }
+
+/* Tooltip of the optional script. */
+.galbe-tooltip {
+  position: absolute;
+  z-index: 10;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #5c6b7a;
+  border-radius: 4px;
+  background: #1f2933;
+  color: #fff;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.galbe-tooltip-title {
+  font-weight: 600;
+}
+
+.galbe-tooltip-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}

@@ -53,6 +53,7 @@ final readonly class DonutDrawing implements DrawingInterface
         $centerY = $height / 2;
 
         $this->drawRing($parts, $centerX, $centerY, $radius);
+        $this->canvas->plot('donut', $centerX - $radius, $centerY - $radius, $centerX + $radius, $centerY + $radius);
         $totalFits = $this->drawTotal($centerX, $centerY, 2 * $radius * (1 - $this->canvas->theme->donutThickness));
         $this->drawLegend($parts, $shares, $left + 2 * $radius + self::LEGEND_GAP, $centerY, $nameWidth, $fixed, $totalFits);
     }
@@ -78,7 +79,7 @@ final readonly class DonutDrawing implements DrawingInterface
             // A stroked arc cannot make a full turn: a single part is a filled ring.
             if ($this->canvas->print || 1 === $visible) {
                 $sector = new RingSector($x, $y, $outerRadius - $thickness, $outerRadius, $angle, 1 === $visible ? 2 * \M_PI : $sweep);
-                $this->canvas->shape($sector, $index, ['fill' => $this->canvas->palette->series($index), 'stroke' => 'none'] + ($part->faded ? $this->canvas->faded(true) : []));
+                $this->canvas->shape($sector, $index, ['fill' => $this->canvas->palette->series($index), 'stroke' => 'none'] + $this->canvas->rows($part->rows, $part->name) + ($part->faded ? $this->canvas->faded(true) : []));
                 $angle += $sweep;
                 continue;
             }
@@ -99,7 +100,7 @@ final readonly class DonutDrawing implements DrawingInterface
                     Markup::number($y + $radius * sin($end)),
                 ),
                 'stroke' => $color,
-            ]);
+            ] + $this->canvas->rows($part->rows, $part->name));
             $angle += $sweep;
         }
         $svg->end();

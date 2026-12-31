@@ -51,6 +51,7 @@ final readonly class GroupedBarDrawing implements DrawingInterface
         }
 
         $this->canvas->grid($layout, 0.0);
+        $this->canvas->plot('columns', $layout->left, $layout->top, $layout->right, $layout->bottom);
         $this->drawBars($layout);
         $this->canvas->baseline($layout, 0.0);
         if ($showValues) {

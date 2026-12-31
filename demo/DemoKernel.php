@@ -69,6 +69,11 @@ final class DemoKernel extends Kernel
         return new BinaryFileResponse(__DIR__.'/../public/galbe.css', headers: ['Content-Type' => 'text/css']);
     }
 
+    public function js(): Response
+    {
+        return new BinaryFileResponse(__DIR__.'/../public/galbe.js', headers: ['Content-Type' => 'text/javascript']);
+    }
+
     protected function configureContainer(ContainerConfigurator $container): void
     {
         $container->extension('framework', [
@@ -86,6 +91,7 @@ final class DemoKernel extends Kernel
     {
         $routes->add('demo', '/')->controller('kernel::page');
         $routes->add('demo_css', '/galbe.css')->controller('kernel::css');
+        $routes->add('demo_js', '/galbe.js')->controller('kernel::js');
     }
 
     /**
