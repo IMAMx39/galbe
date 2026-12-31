@@ -5,3 +5,6 @@
 - Initialisation du bundle et de sa configuration `galbe.theme`
 - Cahier des charges, roadmap, plan et proposition d'API
 - Essai PDF sur Chrome, wkhtmltopdf et Dompdf
+- Thèmes renommés en anglais dans le code et la configuration : `brand`, `editorial`, `soft`
+- API publique validée (décisions D-009 à D-024)
+- Extension PHP `intl` et `symfony/translation-contracts` requis

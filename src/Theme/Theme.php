@@ -6,7 +6,7 @@ namespace Imamx95\Galbe\Theme;
 
 enum Theme: string
 {
-    case Marque = 'marque';
+    case Brand = 'brand';
     case Editorial = 'editorial';
-    case Doux = 'doux';
+    case Soft = 'soft';
 }
