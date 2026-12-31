@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Imamx95\Galbe\Tests\Integration;
 
 use Imamx95\Galbe\GalbeBundle;
+use Imamx95\Galbe\Model\Chart;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Psr\Container\ContainerInterface;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Filesystem\Filesystem;
+use Twig\Environment;
 
 #[CoversClass(GalbeBundle::class)]
 final class GalbeBundleTest extends TestCase
@@ -39,6 +42,40 @@ final class GalbeBundleTest extends TestCase
         $this->expectException(InvalidConfigurationException::class);
 
         $this->boot(['theme' => 'fluo']);
+    }
+
+    public function testAfficheUnGraphiqueDansTwig(): void
+    {
+        $html = $this->twig(['theme' => 'soft'])
+            ->createTemplate("{{ galbe(chart, { size: 'compact' }) }}")
+            ->render(['chart' => Chart::bar('CA <2026>')->labels(['T1'])->series('Vente', [70])]);
+
+        self::assertStringStartsWith('<figure class="galbe"><svg ', $html);
+        self::assertStringContainsString('viewBox="0 0 320 200"', $html);
+        self::assertStringContainsString('#6A4CE2', $html, 'Le thème configuré s\'applique.');
+        self::assertStringContainsString('<caption>CA &lt;2026&gt;</caption>', $html);
+    }
+
+    public function testLesFichiersPublicsSontAuBonEndroit(): void
+    {
+        $path = (new GalbeBundle())->getPath();
+
+        self::assertFileExists($path.'/public/galbe.css');
+        self::assertFileExists($path.'/translations/galbe.en.php');
+        self::assertFileExists($path.'/translations/galbe.fr.php');
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     */
+    private function twig(array $config = []): Environment
+    {
+        $container = $this->boot($config)->getContainer()->get('test.service_container');
+        self::assertInstanceOf(ContainerInterface::class, $container);
+        $twig = $container->get('twig');
+        self::assertInstanceOf(Environment::class, $twig);
+
+        return $twig;
     }
 
     /**
