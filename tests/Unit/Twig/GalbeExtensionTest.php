@@ -61,6 +61,38 @@ final class GalbeExtensionTest extends TestCase
         yield 'mauvais type' => [['table' => true], 'Invalid value true for the option "table"'];
     }
 
+    public function testOptionsDExport(): void
+    {
+        $extension = self::extension();
+        $svg = (string) base64_decode(substr($extension->dataUri(self::chart(), ['size' => 'compact', 'dark' => true]), 26), true);
+
+        self::assertStringContainsString('width="320" height="200"', $svg);
+        self::assertStringContainsString('#0F1C2E', $svg);
+        self::assertNotSame($extension->dataUri(self::chart()), $extension->dataUri(self::chart(), ['print' => true]));
+    }
+
+    /**
+     * @param array<mixed> $options
+     */
+    #[DataProvider('optionsDExportInvalides')]
+    public function testRefuseUneOptionDExportInvalide(array $options, string $message): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage($message);
+
+        self::extension()->dataUri(self::chart(), $options);
+    }
+
+    /**
+     * @return iterable<string, array{array<mixed>, string}>
+     */
+    public static function optionsDExportInvalides(): iterable
+    {
+        yield 'option d\'affichage' => [['table' => 'visible'], 'Unknown option "table" for galbe_data_uri(), expected one of: size, dark, print.'];
+        yield 'taille inconnue' => [['size' => 'huge'], 'Invalid value \'huge\' for the option "size" of galbe_data_uri()'];
+        yield 'mauvais type' => [['print' => 'yes'], 'Invalid value \'yes\' for the option "print" of galbe_data_uri(), expected true or false.'];
+    }
+
     public function testRaccourcis(): void
     {
         $extension = self::extension();

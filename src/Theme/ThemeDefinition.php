@@ -27,6 +27,7 @@ final readonly class ThemeDefinition
      * @param bool         $lineArea       fills the area under the lines by default
      * @param float        $donutThickness share of the donut radius that is filled, from 0 excluded to 1
      * @param bool         $mutesOthers    grays the other values when one is highlighted
+     * @param self|null    $dark           dark version, of which only the colors are used; null keeps the same colors
      *
      * @throws \InvalidArgumentException
      */
@@ -46,6 +47,7 @@ final readonly class ThemeDefinition
         public bool $lineArea = false,
         public float $donutThickness = 0.35,
         public bool $mutesOthers = false,
+        public ?self $dark = null,
     ) {
         if ([] === $series) {
             throw new \InvalidArgumentException('A theme needs at least one series color.');
@@ -64,6 +66,34 @@ final readonly class ThemeDefinition
         if (!($donutThickness > 0.0 && $donutThickness <= 1.0)) {
             throw new \InvalidArgumentException('The donut thickness of a theme must be between 0 excluded and 1.');
         }
+    }
+
+    /**
+     * Shapes of this theme, with the colors of its dark version.
+     *
+     * @internal
+     */
+    public function darkVersion(): self
+    {
+        $colors = $this->dark ?? $this;
+
+        return new self(
+            background: $colors->background,
+            text: $colors->text,
+            mutedText: $colors->mutedText,
+            grid: $colors->grid,
+            baseline: $colors->baseline,
+            series: $colors->series,
+            fontFamily: $this->fontFamily,
+            showGrid: $this->showGrid,
+            barRadius: $this->barRadius,
+            barTrack: $this->barTrack,
+            lineWidth: $this->lineWidth,
+            smoothLines: $this->smoothLines,
+            lineArea: $this->lineArea,
+            donutThickness: $this->donutThickness,
+            mutesOthers: $this->mutesOthers,
+        );
     }
 
     /**

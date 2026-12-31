@@ -27,6 +27,14 @@ enum Theme: string implements ThemeInterface
                 baseline: '#7F8DA1',
                 series: ['#0F2D52', '#00A07A', '#5B8DEF', '#6A3FB5', '#8A5A1C', '#B0306F'],
                 barRadius: 4.0,
+                dark: new ThemeDefinition(
+                    background: '#0F1C2E',
+                    text: '#E6EDF7',
+                    mutedText: '#9FB0C7',
+                    grid: '#24344C',
+                    baseline: '#6F82A0',
+                    series: ['#A9CDF7', '#12B981', '#4A78E0', '#D98AEF', '#8F7416', '#C2407F'],
+                ),
             ),
             self::Editorial => new ThemeDefinition(
                 background: '#FAF6EE',
@@ -38,6 +46,14 @@ enum Theme: string implements ThemeInterface
                 fontFamily: 'Georgia, "Times New Roman", serif',
                 showGrid: false,
                 mutesOthers: true,
+                dark: new ThemeDefinition(
+                    background: '#1E1B17',
+                    text: '#F1EBDF',
+                    mutedText: '#B5AB9C',
+                    grid: '#3A352D',
+                    baseline: '#E6E0D3',
+                    series: ['#E0523A', '#E6E0D3', '#93877D', '#3F7FC4', '#B79AEB', '#3DBF97'],
+                ),
             ),
             self::Soft => new ThemeDefinition(
                 background: '#F4F1FE',
@@ -52,40 +68,15 @@ enum Theme: string implements ThemeInterface
                 smoothLines: true,
                 lineArea: true,
                 donutThickness: 0.5,
+                dark: new ThemeDefinition(
+                    background: '#1B1633',
+                    text: '#EDE8FC',
+                    mutedText: '#B3A8DA',
+                    grid: '#332B57',
+                    baseline: '#8377B5',
+                    series: ['#8F7BF7', '#E0508C', '#35B0C9', '#DCD2F3', '#6F7F14', '#E89A2E'],
+                ),
             ),
         };
-    }
-
-    /**
-     * Same shapes, with colors chosen for a dark background.
-     *
-     * @internal
-     */
-    public function dark(): ThemeDefinition
-    {
-        $light = $this->definition();
-        [$background, $text, $mutedText, $grid, $baseline, $series] = match ($this) {
-            self::Brand => ['#0F1C2E', '#E6EDF7', '#9FB0C7', '#24344C', '#6F82A0', ['#A9CDF7', '#12B981', '#4A78E0', '#D98AEF', '#8F7416', '#C2407F']],
-            self::Editorial => ['#1E1B17', '#F1EBDF', '#B5AB9C', '#3A352D', '#E6E0D3', ['#E0523A', '#E6E0D3', '#93877D', '#3F7FC4', '#B79AEB', '#3DBF97']],
-            self::Soft => ['#1B1633', '#EDE8FC', '#B3A8DA', '#332B57', '#8377B5', ['#8F7BF7', '#E0508C', '#35B0C9', '#DCD2F3', '#6F7F14', '#E89A2E']],
-        };
-
-        return new ThemeDefinition(
-            background: $background,
-            text: $text,
-            mutedText: $mutedText,
-            grid: $grid,
-            baseline: $baseline,
-            series: $series,
-            fontFamily: $light->fontFamily,
-            showGrid: $light->showGrid,
-            barRadius: $light->barRadius,
-            barTrack: $light->barTrack,
-            lineWidth: $light->lineWidth,
-            smoothLines: $light->smoothLines,
-            lineArea: $light->lineArea,
-            donutThickness: $light->donutThickness,
-            mutesOthers: $light->mutesOthers,
-        );
     }
 }

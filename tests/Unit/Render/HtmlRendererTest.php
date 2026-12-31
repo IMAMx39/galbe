@@ -52,16 +52,30 @@ final class HtmlRendererTest extends TestCase
         self::assertStringStartsWith('<span class="galbe galbe-auto galbe-inline">', $auto->render(Chart::sparkline('CA', [1])));
     }
 
-    public function testUnThemePersonnaliseGardeSesCouleursEnModeSombre(): void
+    public function testThemePersonnaliseEnModeSombre(): void
     {
-        $theme = new class implements ThemeInterface {
+        $dark = new ThemeDefinition('#101010', '#FFFFFF', '#BBBBBB', '#333333', '#FFFFFF', ['#7FB2FF'], barRadius: 9.0);
+
+        self::assertStringContainsString('#FFFFFF', self::darkBackground(null), 'Sans version sombre, les couleurs ne changent pas.');
+        self::assertStringContainsString('#101010', self::darkBackground($dark));
+        self::assertSame(2.0, (new ThemeDefinition('#FFFFFF', '#000000', '#444444', '#DDDDDD', '#000000', ['#0057B8'], barRadius: 2.0, dark: $dark))->darkVersion()->barRadius, 'Les formes restent celles du thème.');
+    }
+
+    private static function darkBackground(?ThemeDefinition $dark): string
+    {
+        $theme = new class($dark) implements ThemeInterface {
+            public function __construct(private readonly ?ThemeDefinition $dark)
+            {
+            }
+
             public function definition(): ThemeDefinition
             {
-                return new ThemeDefinition('#FFFFFF', '#000000', '#444444', '#DDDDDD', '#000000', ['#0057B8']);
+                return new ThemeDefinition('#FFFFFF', '#000000', '#444444', '#DDDDDD', '#000000', ['#0057B8'], dark: $this->dark);
             }
         };
+        preg_match('/<rect [^>]*>/', (new HtmlRenderer(new SvgRenderer($theme), Mode::Dark))->render(Chart::bar('CA')), $background);
 
-        self::assertStringContainsString('#FFFFFF', (new HtmlRenderer(new SvgRenderer($theme), Mode::Dark))->render(Chart::bar('CA')));
+        return $background[0] ?? '';
     }
 
     public function testTableauEquivalentAuGraphique(): void
