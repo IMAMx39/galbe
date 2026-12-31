@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="Résultat" font-family="var(--galbe-font, inherit)" font-size="12">
+<title>Résultat</title>
+<rect width="640" height="320" fill="var(--galbe-background, #F5F7FA)"/>
+<g stroke="var(--galbe-grid, #DCE2EA)" stroke-width="1">
+<line x1="61.58" y1="271" x2="628" y2="271"/>
+<line x1="61.58" y1="150" x2="628" y2="150"/>
+<line x1="61.58" y1="89.5" x2="628" y2="89.5"/>
+<line x1="61.58" y1="29" x2="628" y2="29"/>
+</g>
+<g fill="var(--galbe-series-1, #0F2D52)">
+<path d="M100.38 210.5V141.9Q100.38 137.9 104.38 137.9H160.38Q164.38 137.9 164.38 141.9V210.5Z"/>
+<path d="M241.99 210.5V254.9Q241.99 258.9 245.99 258.9H301.99Q305.99 258.9 305.99 254.9V210.5Z"/>
+<path d="M525.2 210.5V63.25Q525.2 59.25 529.2 59.25H585.2Q589.2 59.25 589.2 63.25V210.5Z"/>
+</g>
+<g stroke="var(--galbe-baseline, #8593A6)" stroke-width="1">
+<line x1="61.58" y1="210.5" x2="628" y2="210.5"/>
+</g>
+<g fill="var(--galbe-text, #0F2D52)">
+<text x="132.38" y="132.9" text-anchor="middle">€12K</text>
+<text x="273.99" y="270.9" text-anchor="middle">-€8K</text>
+<text x="557.2" y="54.25" text-anchor="middle">€25K</text>
+</g>
+<g fill="var(--galbe-muted-text, #56657A)">
+<text x="53.58" y="275.2" text-anchor="end">-€10K</text>
+<text x="53.58" y="214.7" text-anchor="end">€0</text>
+<text x="53.58" y="154.2" text-anchor="end">€10K</text>
+<text x="53.58" y="93.7" text-anchor="end">€20K</text>
+<text x="53.58" y="33.2" text-anchor="end">€30K</text>
+<text x="132.38" y="308" text-anchor="middle">T1</text>
+<text x="273.99" y="308" text-anchor="middle">T2</text>
+<text x="415.59" y="308" text-anchor="middle">T3</text>
+<text x="557.2" y="308" text-anchor="middle">T4</text>
+</g>
+</svg>

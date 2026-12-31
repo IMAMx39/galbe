@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="Chiffre d&apos;affaires" font-family="var(--galbe-font, inherit)" font-size="12">
+<title>Chiffre d&apos;affaires</title>
+<rect width="640" height="320" fill="var(--galbe-background, #F4F1FE)"/>
+<g fill="var(--galbe-series-1, #6A4CE2)">
+<path d="M127.83 288V132.9Q127.83 124.9 135.83 124.9H177.43Q185.43 124.9 185.43 132.9V288Z"/>
+<path d="M420.74 288V100.28Q420.74 92.28 428.74 92.28H470.34Q478.34 92.28 478.34 100.28V288Z"/>
+</g>
+<g fill="var(--galbe-series-2, #D94F92)">
+<path d="M191.83 288V202.8Q191.83 194.8 199.83 194.8H241.43Q249.43 194.8 249.43 202.8V288Z"/>
+<path d="M484.74 288V179.5Q484.74 171.5 492.74 171.5H534.34Q542.34 171.5 542.34 179.5V288Z"/>
+</g>
+<g stroke="var(--galbe-baseline, #9A8FC4)" stroke-width="1">
+<line x1="42.18" y1="288" x2="628" y2="288"/>
+</g>
+<g fill="var(--galbe-text, #2D2359)">
+<text x="156.63" y="119.9" text-anchor="middle">70</text>
+<text x="449.54" y="87.28" text-anchor="middle">84</text>
+<text x="220.63" y="189.8" text-anchor="middle">40</text>
+<text x="513.54" y="166.5" text-anchor="middle">50</text>
+</g>
+<g fill="var(--galbe-muted-text, #665D8C)">
+<text x="34.18" y="292.2" text-anchor="end">0</text>
+<text x="34.18" y="245.6" text-anchor="end">20</text>
+<text x="34.18" y="199" text-anchor="end">40</text>
+<text x="34.18" y="152.4" text-anchor="end">60</text>
+<text x="34.18" y="105.8" text-anchor="end">80</text>
+<text x="34.18" y="59.2" text-anchor="end">100</text>
+<text x="188.63" y="308" text-anchor="middle">T1</text>
+<text x="481.54" y="308" text-anchor="middle">T2</text>
+</g>
+<rect x="12" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-1, #6A4CE2)"/>
+<rect x="80.43" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-2, #D94F92)"/>
+<g fill="var(--galbe-text, #2D2359)">
+<text x="28" y="25.2">Vente</text>
+<text x="96.43" y="25.2">Service</text>
+</g>
+</svg>
