@@ -54,19 +54,35 @@ final readonly class Canvas
 
     /**
      * @param list<string> $colors one per item
+     * @param int|null     $dashed index of the item drawn as a dashed line
      */
-    public function legend(Legend $legend, array $colors): void
+    public function legend(Legend $legend, array $colors, ?int $dashed = null): void
     {
         $texts = [];
         foreach ($legend->items as $index => $item) {
-            $this->swatch($item->swatchX, $item->swatchY, $colors[$index]);
+            $this->swatch($item->swatchX, $item->swatchY, $colors[$index], $index === $dashed);
             $texts[] = $item->text;
         }
         $this->texts($texts, $this->palette->text());
     }
 
-    public function swatch(float $x, float $y, string $color): void
+    public function swatch(float $x, float $y, string $color, bool $dashed = false): void
     {
+        if ($dashed) {
+            $middle = $y + Legend::SWATCH / 2;
+            $this->svg->empty('line', [
+                'x1' => $x,
+                'y1' => $middle,
+                'x2' => $x + Legend::SWATCH,
+                'y2' => $middle,
+                'stroke' => $color,
+                'stroke-width' => $this->theme->lineWidth,
+                'stroke-dasharray' => '2 2',
+            ]);
+
+            return;
+        }
+
         $this->svg->empty('rect', [
             'x' => $x,
             'y' => $y,

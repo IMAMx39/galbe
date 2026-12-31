@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="CA" font-family="var(--galbe-font, Georgia, &quot;Times New Roman&quot;, serif)" font-size="12">
+<title>CA</title>
+<rect width="640" height="320" fill="var(--galbe-background, #FAF6EE)"/>
+<g stroke="var(--galbe-baseline, #222222)" stroke-width="1">
+<line x1="34.78" y1="288" x2="558.48" y2="288"/>
+</g>
+<g fill="none" stroke="var(--galbe-muted-text, #6B645A)" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 4">
+<path d="M100.25 117L231.17 108L362.09 103.5L493.02 85.5"/>
+</g>
+<g fill="none" stroke="var(--galbe-series-2, #222222)" stroke-width="2" stroke-linejoin="round">
+<path d="M100.25 198L231.17 180L362.09 189L493.02 153"/>
+</g>
+<g fill="none" stroke="var(--galbe-series-1, #B3261E)" stroke-width="2" stroke-linejoin="round">
+<path d="M362.09 85.5L493.02 49.5"/>
+</g>
+<circle cx="100.25" cy="99" r="3.5" fill="var(--galbe-series-1, #B3261E)"/>
+<g fill="var(--galbe-muted-text, #6B645A)">
+<text x="26.78" y="292.2" text-anchor="end">0</text>
+<text x="26.78" y="202.2" text-anchor="end">20</text>
+<text x="26.78" y="112.2" text-anchor="end">40</text>
+<text x="26.78" y="22.2" text-anchor="end">60</text>
+<text x="100.25" y="308" text-anchor="middle">T1</text>
+<text x="231.17" y="308" text-anchor="middle">T2</text>
+<text x="362.09" y="308" text-anchor="middle">T3</text>
+<text x="493.02" y="308" text-anchor="middle">T4</text>
+</g>
+<rect x="566.48" y="44.5" width="10" height="10" rx="0" fill="var(--galbe-series-1, #B3261E)"/>
+<rect x="566.48" y="148" width="10" height="10" rx="0" fill="var(--galbe-series-2, #222222)"/>
+<line x1="566.48" y1="85.5" x2="576.48" y2="85.5" stroke="var(--galbe-muted-text, #6B645A)" stroke-width="2" stroke-dasharray="2 2"/>
+<g fill="var(--galbe-text, #222222)">
+<text x="580.48" y="53.7">Vente</text>
+<text x="580.48" y="157.2">Service</text>
+<text x="580.48" y="89.7">2025</text>
+</g>
+</svg>

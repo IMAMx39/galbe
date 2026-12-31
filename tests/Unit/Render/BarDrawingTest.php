@@ -21,7 +21,6 @@ use Imamx95\Galbe\Render\SvgRenderer;
 use Imamx95\Galbe\Theme\Theme;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Bar::class)]
 #[CoversClass(Canvas::class)]
@@ -31,34 +30,12 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(RenderOptions::class)]
 #[CoversClass(Size::class)]
 #[CoversClass(SvgRenderer::class)]
-final class BarDrawingTest extends TestCase
+final class BarDrawingTest extends SvgTestCase
 {
-    private string $locale;
-
-    protected function setUp(): void
-    {
-        $this->locale = \Locale::getDefault();
-        \Locale::setDefault('en_US');
-    }
-
-    protected function tearDown(): void
-    {
-        \Locale::setDefault($this->locale);
-    }
-
-    /**
-     * To update the files: UPDATE_SNAPSHOTS=1 composer test.
-     */
     #[DataProvider('snapshots')]
     public function testSnapshot(string $name, BarChart $chart): void
     {
-        $file = __DIR__.'/snapshots/'.$name.'.svg';
-        $svg = str_replace('><', ">\n<", self::svg($chart))."\n";
-        if (false !== getenv('UPDATE_SNAPSHOTS')) {
-            file_put_contents($file, $svg);
-        }
-
-        self::assertStringEqualsFile($file, $svg);
+        self::assertMatchesSnapshot($name, $chart);
     }
 
     /**
@@ -144,13 +121,7 @@ final class BarDrawingTest extends TestCase
     #[DataProvider('cartesLimites')]
     public function testDessineLesCasLimites(BarChart $chart): void
     {
-        foreach (Size::cases() as $size) {
-            $svg = (new SvgRenderer(Theme::Brand))->render($chart, new RenderOptions($size));
-
-            self::xpath($svg);
-            self::assertStringNotContainsStringIgnoringCase('nan', $svg);
-            self::assertStringNotContainsStringIgnoringCase('inf', $svg);
-        }
+        self::assertCanBeDrawn($chart);
     }
 
     /**
@@ -224,44 +195,5 @@ final class BarDrawingTest extends TestCase
         $chart->method('options')->willReturn(new ChartOptions('CA'));
 
         (new SvgRenderer(Theme::Brand))->render($chart);
-    }
-
-    private static function svg(BarChart $chart): string
-    {
-        return (new SvgRenderer(Theme::Brand))->render($chart);
-    }
-
-    private static function xpath(string $svg): \DOMXPath
-    {
-        $document = new \DOMDocument();
-        self::assertTrue($document->loadXML($svg));
-        $xpath = new \DOMXPath($document);
-        $xpath->registerNamespace('s', 'http://www.w3.org/2000/svg');
-
-        return $xpath;
-    }
-
-    /**
-     * @return list<\DOMElement>
-     */
-    private static function all(\DOMXPath $xpath, string $query): array
-    {
-        $nodes = $xpath->query($query);
-        self::assertInstanceOf(\DOMNodeList::class, $nodes);
-        $elements = [];
-        foreach ($nodes as $node) {
-            self::assertInstanceOf(\DOMElement::class, $node);
-            $elements[] = $node;
-        }
-
-        return $elements;
-    }
-
-    /**
-     * @return list<string>
-     */
-    private static function texts(\DOMXPath $xpath, string $query): array
-    {
-        return array_map(static fn (\DOMElement $element): string => $element->textContent, self::all($xpath, $query));
     }
 }
