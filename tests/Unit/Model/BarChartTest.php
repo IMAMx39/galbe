@@ -8,6 +8,7 @@ use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\Chart;
 use Imamx95\Galbe\Model\Format;
 use Imamx95\Galbe\Model\InvalidChartException;
+use Imamx95\Galbe\Theme\Theme;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -52,6 +53,12 @@ final class BarChartTest extends TestCase
 
         self::assertSame(['2026', 'Total'], $chart->formattedLabels());
         self::assertSame($format, $chart->format);
+    }
+
+    public function testChoisitUnTheme(): void
+    {
+        self::assertNull(Chart::bar('CA')->theme);
+        self::assertSame(Theme::Soft, Chart::bar('CA')->theme(Theme::Soft)->labels(['T1'])->series('Vente', [1])->theme);
     }
 
     public function testOrdreDesAppelsLibre(): void
