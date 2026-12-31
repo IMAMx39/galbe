@@ -16,3 +16,4 @@
 - Mise en page : marges, largeur estimée des textes, libellés tronqués ou affichés un sur N, légende
 - Écriture SVG et HTML avec échappement systématique
 - Thèmes : couleurs et options de forme, `theme()` et thèmes personnalisés avec `ThemeInterface`
+- Rendu SVG des barres verticales simples et groupées, en trois tailles
