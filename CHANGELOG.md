@@ -2,13 +2,26 @@
 
 ## Non publié
 
+## 0.1.0 - 2026-12-31
+
+Première version publique.
+
+- Logo
+- `title()` sur `ChartInterface`, pour lire le titre de n'importe quel graphique
+- `Chart::progress()`, `galbe_progress()` et `startAt()` acceptent les nombres en texte, comme `series()`
+- `area(false)` et `smooth(false)` retirent l'aire et le lissage du thème
+- Classes et variables CSS garanties, dans `docs/API.md`
+- Documentation : installation et un exemple illustré par type, vérifiés par les tests
+- Documentation : choisir la taille, afficher sur ordinateur et mobile, totaux des barres empilées
+- Site de démo `galbe-lab`, dans un dépôt séparé, pas encore en ligne
+
 ## 0.0.4 - 2026-12-31
 
 - Initialisation du bundle et de sa configuration `galbe.theme`
-- Cahier des charges, roadmap, plan et proposition d'API
+- Proposition d'API
 - Essai PDF sur Chrome, wkhtmltopdf et Dompdf
 - Thèmes renommés en anglais dans le code et la configuration : `brand`, `editorial`, `soft`
-- API publique validée (décisions D-009 à D-024)
+- API publique validée
 - Extension PHP `intl` et `symfony/translation-contracts` requis
 - Licence MIT
 - Modèle des barres verticales : `Chart::bar()`, séries, libellés et validation des données

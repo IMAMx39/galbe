@@ -19,6 +19,16 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(Frame::class)]
 final class LineDrawingTest extends SvgTestCase
 {
+    public function testLAireEtLeLissageDuThemeSeRetirent(): void
+    {
+        $chart = self::line()->series('A', [10, 5, 20, 5])->theme(Theme::Soft);
+
+        self::assertCount(1, self::all(self::xpath(self::svg($chart)), '//s:path[@fill-opacity]'));
+        self::assertCount(0, self::all(self::xpath(self::svg($chart->area(false))), '//s:path[@fill-opacity]'));
+        self::assertMatchesRegularExpression('/ d="[^"]*C/', self::svg($chart));
+        self::assertDoesNotMatchRegularExpression('/ d="[^"]*C/', self::svg($chart->smooth(false)));
+    }
+
     #[DataProvider('snapshots')]
     public function testSnapshot(string $name, LineChart $chart): void
     {

@@ -11,6 +11,9 @@ final readonly class ProgressChart implements ChartInterface
 {
     use CommonOptions;
 
+    public int|float $value;
+    public int|float $target;
+
     /**
      * @internal
      *
@@ -18,10 +21,12 @@ final readonly class ProgressChart implements ChartInterface
      */
     public function __construct(
         ChartOptions $options,
-        public int|float $value,
-        public int|float $target,
+        int|float|string $value,
+        int|float|string $target,
     ) {
-        if (!is_finite($value) || !is_finite($target)) {
+        $value = Number::parse($value);
+        $target = Number::parse($target);
+        if (null === $value || null === $target) {
             throw new InvalidChartException(\sprintf('Chart "%s": the value and the target must be finite numbers.', $options->title));
         }
         if ($target <= 0) {
@@ -31,6 +36,8 @@ final readonly class ProgressChart implements ChartInterface
             throw new InvalidChartException(\sprintf('Chart "%s": the target is too small compared to the value.', $options->title));
         }
 
+        $this->value = $value;
+        $this->target = $target;
         $this->title = $options->title;
         $this->options = $options;
     }

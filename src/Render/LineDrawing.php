@@ -37,8 +37,8 @@ final readonly class LineDrawing implements DrawingInterface
     public function __construct(private LineChart $chart, private Canvas $canvas)
     {
         $this->all = $chart->data()->all();
-        $this->smooth = $chart->isSmooth() || $canvas->theme->smoothLines;
-        $this->area = $chart->hasArea() || $canvas->theme->lineArea;
+        $this->smooth = $chart->isSmooth() ?? $canvas->theme->smoothLines;
+        $this->area = $chart->hasArea() ?? $canvas->theme->lineArea;
     }
 
     public function frame(): Frame
