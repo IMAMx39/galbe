@@ -30,14 +30,15 @@ final readonly class Canvas
 
     /**
      * @param list<Text> $texts
+     * @param float|null $fontSize null keeps the size of the chart
      */
-    public function texts(array $texts, string $color): void
+    public function texts(array $texts, string $color, ?float $fontSize = null): void
     {
         if ([] === $texts) {
             return;
         }
 
-        $this->svg->start('g', ['fill' => $color]);
+        $this->svg->start('g', ['fill' => $color, 'font-size' => $fontSize, 'font-weight' => null === $fontSize ? null : 'bold']);
         foreach ($texts as $text) {
             $this->svg->start('text', [
                 'x' => $text->x,

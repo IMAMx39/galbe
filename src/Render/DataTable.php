@@ -7,6 +7,7 @@ namespace Imamx95\Galbe\Render;
 use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\ChartInterface;
 use Imamx95\Galbe\Model\Dataset;
+use Imamx95\Galbe\Model\DonutChart;
 use Imamx95\Galbe\Model\HorizontalBarChart;
 use Imamx95\Galbe\Model\LineChart;
 use Imamx95\Galbe\Model\NumberFormat;
@@ -35,6 +36,7 @@ final readonly class DataTable
         return match (true) {
             $chart instanceof BarChart && $chart->isStacked() => self::withTotals(self::fromDataset($chart, $chart->data(), $messages), $chart, $messages),
             $chart instanceof BarChart, $chart instanceof HorizontalBarChart, $chart instanceof LineChart => self::fromDataset($chart, $chart->data(), $messages),
+            $chart instanceof DonutChart => self::withShares(self::fromDataset($chart, $chart->data(), $messages), $chart, $messages),
             default => throw new \LogicException(\sprintf('Charts of type "%s" have no table.', $chart::class)),
         };
     }
@@ -89,6 +91,16 @@ final readonly class DataTable
         }
 
         return new self($table->caption, [...$table->columns, $messages->total], $rows);
+    }
+
+    private static function withShares(self $table, DonutChart $chart, Messages $messages): self
+    {
+        $rows = $table->rows;
+        foreach ($chart->parts() as $index => $part) {
+            $rows[$index][] = Share::format($part->share);
+        }
+
+        return new self($table->caption, [...$table->columns, $messages->share], $rows);
     }
 
     private static function cell(NumberFormat $format, int|float|null $value, Messages $messages): string

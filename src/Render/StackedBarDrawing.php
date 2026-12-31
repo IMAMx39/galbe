@@ -9,6 +9,8 @@ use Imamx95\Galbe\Layout\Text;
 use Imamx95\Galbe\Layout\TextMeasurer;
 use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\NumberFormat;
+use Imamx95\Galbe\Model\Others;
+use Imamx95\Galbe\Model\Series;
 use Imamx95\Galbe\Model\Stack;
 use Imamx95\Galbe\Scale\LinearDomain;
 
@@ -29,15 +31,40 @@ final readonly class StackedBarDrawing implements DrawingInterface
 
     /** @var list<Stack> */
     private array $stacks;
+
+    /** @var list<Stack> before grouping, which would hide missing values */
+    private array $totals;
     private NumberFormat $format;
 
     public function __construct(BarChart $chart, private Canvas $canvas)
     {
         $data = $chart->data();
         $this->labels = $data->formattedLabels();
-        $this->names = array_map(static fn ($series): string => $series->name, $data->series);
-        $this->stacks = Stack::fromSeries($data->series);
+        $drawn = self::group($data->series, $canvas->messages->others);
+        $this->names = array_map(static fn (Series $series): string => $series->name, $drawn);
+        $this->stacks = Stack::fromSeries($drawn);
+        $this->totals = Stack::fromSeries($data->series);
         $this->format = $chart->options()->format;
+    }
+
+    /**
+     * Groups the smallest series when there are more of them than colors.
+     *
+     * @param list<Series> $series
+     *
+     * @return list<Series>
+     */
+    private static function group(array $series, string $others): array
+    {
+        $weights = array_map(static fn (Series $item): float => array_sum(array_map(static fn (int|float|null $value): float => abs((float) $value), $item->values)), $series);
+        [$kept, $grouped] = Others::split($weights);
+
+        $result = array_map(static fn (int $index): Series => $series[$index], $kept);
+        if ([] !== $grouped) {
+            $result[] = Series::sum($others, array_map(static fn (int $index): Series => $series[$index], $grouped));
+        }
+
+        return $result;
     }
 
     public function frame(): Frame
@@ -90,7 +117,7 @@ final readonly class StackedBarDrawing implements DrawingInterface
     private function totalsFit(CartesianLayout $layout): bool
     {
         $available = ($layout->right - $layout->left) / $layout->categories->count - GroupedBarDrawing::VALUE_GAP;
-        foreach ($this->stacks as $stack) {
+        foreach ($this->totals as $stack) {
             if (TextMeasurer::width($this->total($stack), $this->canvas->fontSize) > $available) {
                 return false;
             }
@@ -134,17 +161,18 @@ final readonly class StackedBarDrawing implements DrawingInterface
     {
         $texts = [];
         foreach ($this->stacks as $category => $stack) {
-            if (null === $stack->total) {
+            $total = $this->totals[$category];
+            if (null === $total->total) {
                 continue;
             }
             $below = $stack->top <= 0 && $stack->bottom < 0;
             $y = $layout->values->position($below ? $stack->bottom : $stack->top);
             $texts[] = new Text(
-                $this->total($stack),
+                $this->total($total),
                 $layout->categories->center($category),
                 $below ? $y + $this->canvas->fontSize : $y - GroupedBarDrawing::VALUE_GAP,
                 'middle',
-                $stack->partial ? $this->canvas->messages->partial : null,
+                $total->partial ? $this->canvas->messages->partial : null,
             );
         }
         $this->canvas->texts($texts, $this->canvas->palette->text());

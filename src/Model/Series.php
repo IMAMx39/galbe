@@ -39,6 +39,26 @@ final readonly class Series
         return new self($name, $normalized);
     }
 
+    /**
+     * Sum of several series of the same length. A value is only missing when all of them are.
+     *
+     * @internal
+     *
+     * @param non-empty-list<self> $series
+     */
+    public static function sum(string $name, array $series): self
+    {
+        $values = $series[0]->values;
+        foreach (\array_slice($series, 1) as $added) {
+            foreach ($added->values as $index => $value) {
+                $current = $values[$index] ?? null;
+                $values[$index] = null === $value ? $current : $value + ($current ?? 0);
+            }
+        }
+
+        return new self($name, array_values($values));
+    }
+
     public function isEmpty(): bool
     {
         return null === $this->lastKnownIndex();

@@ -24,3 +24,5 @@
 - Barres empilées avec total : `stacked()`
 - Courbes : plusieurs séries, trous, `compareTo()`, `area()`, `smooth()` et `startAt()`
 - Barres horizontales : `Chart::horizontalBar()`
+- Donut avec total au centre : `Chart::donut()` et `centerLabel()`
+- Regroupement dans « Autres » au-delà de 6 parts ou séries empilées
