@@ -12,3 +12,4 @@
 - Modèle des barres verticales : `Chart::bar()`, séries, libellés et validation des données
 - Échelle linéaire et graduations rondes, avec valeurs négatives, égales ou nulles
 - Échelle de catégories, divisible pour les barres groupées
+- Formats de nombres, pourcentages, devises (compactes ou non) et dates selon la locale

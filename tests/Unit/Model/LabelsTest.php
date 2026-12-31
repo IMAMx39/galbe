@@ -27,10 +27,27 @@ final class LabelsTest extends TestCase
         self::assertSame(['2025', '2026', 'Total'], Labels::normalize('CA', [2025, 2026, 'Total']));
     }
 
+    public function testAccepteLesDatesAvecUnFormat(): void
+    {
+        $date = new \DateTime('2026-01-01');
+        $labels = Labels::normalize('CA', [$date, 'Total'], true);
+        $date->modify('+1 year');
+
+        self::assertEquals([new \DateTimeImmutable('2026-01-01'), 'Total'], $labels);
+    }
+
+    public function testRefuseUneDateSansFormat(): void
+    {
+        $this->expectException(InvalidChartException::class);
+        $this->expectExceptionMessage('Chart "CA": label #1 is a date, pass Format::date()');
+
+        Labels::normalize('CA', [new \DateTimeImmutable('2026-01-01')]);
+    }
+
     public function testRefuseUnAutreType(): void
     {
         $this->expectException(InvalidChartException::class);
-        $this->expectExceptionMessage('Chart "CA": label #2 must be a string or an integer, null given.');
+        $this->expectExceptionMessage('Chart "CA": label #2 must be a string, an integer or a date, null given.');
 
         Labels::normalize('CA', ['T1', null]);
     }

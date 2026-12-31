@@ -14,8 +14,8 @@ final readonly class BarChart implements ChartInterface
     /**
      * @internal
      *
-     * @param list<string> $labels
-     * @param list<Series> $series
+     * @param list<string|\DateTimeImmutable> $labels
+     * @param list<Series>                    $series
      *
      * @throws InvalidChartException
      */
@@ -23,6 +23,8 @@ final readonly class BarChart implements ChartInterface
         public string $title,
         public array $labels = [],
         public array $series = [],
+        public NumberFormat $format = new NumberFormat(),
+        public ?DateFormat $labelFormat = null,
     ) {
         if ('' === trim($title)) {
             throw new InvalidChartException('A chart title is required: it is used as the accessible name.');
@@ -32,13 +34,14 @@ final readonly class BarChart implements ChartInterface
     /**
      * Replaces the labels of the horizontal axis. Array keys are ignored.
      *
-     * @param array<int|string> $labels strings or integers, for example years
+     * @param array<int|string|\DateTimeInterface> $labels strings, integers such as years, or dates
+     * @param DateFormat|null                      $format required when labels contain dates
      *
      * @throws InvalidChartException
      */
-    public function labels(array $labels): self
+    public function labels(array $labels, ?DateFormat $format = null): self
     {
-        return new self($this->title, Labels::normalize($this->title, $labels), $this->series);
+        return new self($this->title, Labels::normalize($this->title, $labels, null !== $format), $this->series, $this->format, $format);
     }
 
     /**
@@ -57,7 +60,28 @@ final readonly class BarChart implements ChartInterface
             }
         }
 
-        return new self($this->title, $this->labels, [...$this->series, $added]);
+        return $this->with(series: [...$this->series, $added]);
+    }
+
+    /**
+     * Sets the format of the values. By default, Format::number().
+     */
+    public function format(NumberFormat $format): self
+    {
+        return $this->with(format: $format);
+    }
+
+    /**
+     * @internal
+     *
+     * @return list<string>
+     */
+    public function formattedLabels(): array
+    {
+        return array_map(
+            fn (string|\DateTimeImmutable $label): string => \is_string($label) ? $label : ($this->labelFormat?->format($label) ?? ''),
+            $this->labels,
+        );
     }
 
     public function validate(): void
@@ -97,5 +121,19 @@ final readonly class BarChart implements ChartInterface
         }
 
         return true;
+    }
+
+    /**
+     * @param list<Series>|null $series
+     */
+    private function with(?array $series = null, ?NumberFormat $format = null): self
+    {
+        return new self(
+            $this->title,
+            $this->labels,
+            $series ?? $this->series,
+            $format ?? $this->format,
+            $this->labelFormat,
+        );
     }
 }

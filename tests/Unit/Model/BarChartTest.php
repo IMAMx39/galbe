@@ -6,6 +6,7 @@ namespace Imamx95\Galbe\Tests\Unit\Model;
 
 use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\Chart;
+use Imamx95\Galbe\Model\Format;
 use Imamx95\Galbe\Model\InvalidChartException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -40,6 +41,17 @@ final class BarChartTest extends TestCase
 
         self::assertSame([], $chart->labels);
         self::assertSame([], $chart->series);
+    }
+
+    public function testFormateLesValeursEtLesDates(): void
+    {
+        $chart = Chart::bar('CA')
+            ->labels([new \DateTimeImmutable('2026-01-01'), 'Total'], Format::date('yyyy'))
+            ->format($format = Format::percent())
+            ->series('Vente', [0.5, 1]);
+
+        self::assertSame(['2026', 'Total'], $chart->formattedLabels());
+        self::assertSame($format, $chart->format);
     }
 
     public function testOrdreDesAppelsLibre(): void
