@@ -1,6 +1,6 @@
-# API proposée
+# API publique
 
-Statut : **principes validés, signatures à confirmer** (voir la fin du document). L'étape 1 ne commence pas avant. Rien n'est encore codé.
+Statut : **validée le 31/12/2026**. Rien n'est encore codé. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
 
 ## Construire un graphique
 
@@ -101,13 +101,14 @@ En PHP : `$renderer->toSvg($chart, $options)` et `$renderer->toDataUri($chart, $
 # config/packages/galbe.yaml
 galbe:
     theme: brand # brand, editorial ou soft
+    mode: light # light, dark ou auto (préférence système)
 ```
 
-## Reste à confirmer
+`mode` choisit la version claire ou sombre à l'écran (D-017). Cette clé n'est pas encore codée.
 
-### Signatures proposées
+## Signatures
 
-| Sujet | Proposition |
+| Sujet | Signature |
 |---|---|
 | Sparkline | `Chart::sparkline(string $title, array $values)` |
 | Progression | `Chart::progress(string $title, int\|float $value, int\|float $target)` |
@@ -116,12 +117,54 @@ galbe:
 | Donut | Une seule série ; une deuxième lève une exception |
 | Lecture | Propriétés publiques `readonly`, par exemple `$chart->title` |
 | Options de rendu | `new RenderOptions(size: Size::Compact, dark: false, print: false)` |
-| Formats | `Format::number()`, `Format::percent()` et `Format::date()`, en plus de `Format::currency()` ; paramètres à définir |
+| Formats | `Format::currency()`, `Format::number()`, `Format::percent()`, `Format::date()` |
 
-### Questions ouvertes
+Une chaîne numérique, comme celles que Doctrine renvoie pour un `decimal`, est convertie en nombre. Toute autre chaîne est refusée à l'appel (D-019).
 
-1. Mode sombre à l'écran : préférence système, classe CSS ou configuration ?
-2. `ext-intl` : l'exiger dans `composer.json` pour les formats selon la locale ?
-3. Méthodes pour la description, le message d'état vide, le tableau visible et le départ d'axe hors zéro.
-4. Chaînes numériques, renvoyées par Doctrine pour les `decimal` : converties ou refusées ?
-5. Comportement pour : série entièrement `null`, `null` dans un empilement ou un donut, donut de total nul, empilement mêlant positifs et négatifs, objectif de progression nul ou négatif, dépassement de 100 %, noms de séries en double, titre vide.
+## Cas limites
+
+Décision D-021.
+
+| Cas | Comportement |
+|---|---|
+| Titre ou nom de série vide | Exception à l'appel |
+| Noms de séries en double, comparaison comprise | Exception à l'appel |
+| Tableau à clés non consécutives | Clés ignorées, ordre conservé |
+| Courbe ou barres avec des valeurs mais sans libellés | Exception à l'affichage |
+| Une série entièrement `null` | Aucun tracé ; la série reste dans la légende et le tableau |
+| Toutes les séries entièrement `null` | État vide |
+| `null` dans un empilement | Segment absent ; total des valeurs connues, signalé comme partiel |
+| Empilement mêlant positifs et négatifs | Positifs au-dessus de zéro, négatifs en dessous ; le total affiché est la somme nette |
+| `null` dans un donut | Exception à l'affichage, car les pourcentages seraient faux |
+| Donut de total nul | État vide |
+| Donut à une seule part | Anneau complet, 100 % |
+| Part de donut égale à zéro | Aucun arc, mais présente dans la légende |
+| Plus de 6 parts ou séries empilées | Les 5 plus grandes gardent leur ordre, le reste devient « Autres » ; 6 couleurs au total |
+| Objectif de progression nul ou négatif | Exception à l'appel |
+| Progression au-delà de 100 % | Barre pleine, pourcentage réel affiché |
+| Valeur de progression négative | Barre vide, valeur et pourcentage réels affichés |
+| `highlight()` hors des positions existantes | Exception à l'appel si négatif, à l'affichage sinon |
+| Thème Éditorial sans `highlight()` | Palette normale, rien n'est grisé |
+| `highlight()` avec plusieurs séries | La position désigne une catégorie ; les autres sont atténuées et gardent leur couleur |
+
+## Autres options
+
+Décision D-022.
+
+| Sujet | Règle |
+|---|---|
+| Description | `description(string $text)`, facultative, sur tous les types |
+| État vide | `emptyMessage(string $text)` sur tous les types ; par défaut, un message traduit par le bundle |
+| Tableau visible | Option d'affichage : `{{ galbe(chart, { table: 'visible' }) }}`, masqué visuellement par défaut |
+| Départ d'axe | `startAt(int\|float $value)` sur `LineChart` seulement ; exception à l'affichage si une valeur est plus basse |
+
+## Formats, mode sombre et traduction
+
+| Sujet | Règle |
+|---|---|
+| Pourcentage | `Format::percent()` attend une fraction, comme `intl` : `0.25` donne 25 % |
+| Dates | Elles concernent les libellés, pas les valeurs : `labels([$date1, $date2], Format::date('MMM y'))` |
+| Décimales | Paramètre facultatif `decimals` sur `number()`, `percent()` et `currency()` |
+| Mode sombre par défaut | `light`, pour ne rien changer sans demande explicite |
+| Mode `auto` et export | Un fichier ne connaît pas la préférence système : export clair, sauf `dark: true` |
+| Traduction | Par `symfony/translation-contracts` ; français et anglais fournis (D-023) |

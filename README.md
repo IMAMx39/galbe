@@ -6,7 +6,7 @@ Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans bui
 
 ## Prérequis
 
-PHP 8.2 ou plus, Symfony 7.4 ou 8.x.
+PHP 8.2 ou plus avec l'extension `intl`, Symfony 7.4 ou 8.x.
 
 ## Développement
 
@@ -23,5 +23,5 @@ composer qa
 | [Cahier des charges](docs/CAHIER-DES-CHARGES.md) | Périmètre, règles, cas limites |
 | [Roadmap](docs/ROADMAP.md) | Étapes et versions |
 | [Plan de travail](docs/PLAN.md) | Tâches à cocher |
-| [API proposée](docs/API.md) | Signatures à valider |
+| [API publique](docs/API.md) | Signatures et comportements validés |
 | [Décisions](docs/DECISIONS.md) | Choix et résultats de l'essai PDF |
