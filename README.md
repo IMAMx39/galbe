@@ -62,8 +62,10 @@ galbe:
 ## Export et PDF
 
 ```twig
-<img src="{{ galbe_data_uri(chart) }}" alt="{{ chart.title }}">
+<img src="{{ galbe_data_uri(chart, { print: true }) }}" alt="{{ chart.title }}">
 ```
+
+Options facultatives : `size`, `dark` et `print` (noir et blanc, avec hachures). En PHP :
 
 ```php
 use Imamx95\Galbe\ChartRenderer;
@@ -71,7 +73,7 @@ use Imamx95\Galbe\Render\RenderOptions;
 
 public function report(ChartRenderer $renderer): Response
 {
-    $svg = $renderer->toSvg($chart, new RenderOptions(print: true)); // noir et blanc, avec hachures
+    $svg = $renderer->toSvg($chart, new RenderOptions(print: true));
 }
 ```
 

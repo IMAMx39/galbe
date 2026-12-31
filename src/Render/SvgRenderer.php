@@ -15,7 +15,6 @@ use Imamx95\Galbe\Model\InvalidChartException;
 use Imamx95\Galbe\Model\LineChart;
 use Imamx95\Galbe\Model\ProgressChart;
 use Imamx95\Galbe\Model\SparklineChart;
-use Imamx95\Galbe\Theme\Theme;
 use Imamx95\Galbe\Theme\ThemeDefinition;
 use Imamx95\Galbe\Theme\ThemeInterface;
 
@@ -44,9 +43,8 @@ final readonly class SvgRenderer
     public function render(ChartInterface $chart, RenderOptions $options = new RenderOptions(), ?Mode $screen = Mode::Light, Messages $messages = new Messages()): string
     {
         $common = $chart->options();
-        $chosen = $common->theme ?? $this->defaultTheme;
-        $light = $chosen->definition();
-        $dark = $chosen instanceof Theme ? $chosen->dark() : $light;
+        $light = ($common->theme ?? $this->defaultTheme)->definition();
+        $dark = $light->darkVersion();
         $theme = $options->dark || Mode::Dark === $screen ? $dark : $light;
         if ($options->print) {
             $theme = $dark = self::blackAndWhite($light);

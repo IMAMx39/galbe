@@ -20,6 +20,7 @@ use Twig\TwigFunction;
 final class GalbeExtension extends AbstractExtension
 {
     private const OPTIONS = ['size', 'table'];
+    private const EXPORT_OPTIONS = ['size', 'dark', 'print'];
     private const TABLE = ['hidden', 'visible'];
 
     public function __construct(
@@ -46,16 +47,11 @@ final class GalbeExtension extends AbstractExtension
      */
     public function render(ChartInterface $chart, array $options = []): string
     {
-        foreach (array_keys($options) as $name) {
-            if (!\in_array($name, self::OPTIONS, true)) {
-                throw new \InvalidArgumentException(\sprintf('Unknown option "%s" for galbe(), expected one of: %s.', $name, implode(', ', self::OPTIONS)));
-            }
-        }
+        self::checkNames('galbe', $options, self::OPTIONS);
+        $size = self::size('galbe', $options);
+        $table = self::choice('galbe', $options, 'table', self::TABLE, 'hidden');
 
-        $size = self::choice($options, 'size', array_column(Size::cases(), 'value'), Size::Standard->value);
-        $table = self::choice($options, 'table', self::TABLE, 'hidden');
-
-        return $this->renderer->render($chart, new RenderOptions(Size::from($size)), $this->messages->create(), 'visible' === $table);
+        return $this->renderer->render($chart, new RenderOptions($size), $this->messages->create(), 'visible' === $table);
     }
 
     /**
@@ -73,23 +69,72 @@ final class GalbeExtension extends AbstractExtension
 
     /**
      * Source of an image, for PDF and e-mails.
+     *
+     * @param array<mixed> $options size: compact, standard or large; dark and print: booleans
+     *
+     * @throws \InvalidArgumentException if an option or its value is unknown
      */
-    public function dataUri(ChartInterface $chart): string
+    public function dataUri(ChartInterface $chart, array $options = []): string
     {
-        return $this->exporter->toDataUri($chart);
+        self::checkNames('galbe_data_uri', $options, self::EXPORT_OPTIONS);
+
+        return $this->exporter->toDataUri($chart, new RenderOptions(
+            self::size('galbe_data_uri', $options),
+            dark: self::flag('galbe_data_uri', $options, 'dark'),
+            print: self::flag('galbe_data_uri', $options, 'print'),
+        ));
+    }
+
+    /**
+     * @param array<mixed> $options
+     * @param list<string> $names
+     */
+    private static function checkNames(string $function, array $options, array $names): void
+    {
+        foreach (array_keys($options) as $name) {
+            if (!\in_array($name, $names, true)) {
+                throw new \InvalidArgumentException(\sprintf('Unknown option "%s" for %s(), expected one of: %s.', $name, $function, implode(', ', $names)));
+            }
+        }
+    }
+
+    /**
+     * @param array<mixed> $options
+     */
+    private static function size(string $function, array $options): Size
+    {
+        return Size::from(self::choice($function, $options, 'size', array_column(Size::cases(), 'value'), Size::Standard->value));
+    }
+
+    /**
+     * @param array<mixed> $options
+     */
+    private static function flag(string $function, array $options, string $name): bool
+    {
+        $value = $options[$name] ?? false;
+        if (!\is_bool($value)) {
+            throw new \InvalidArgumentException(\sprintf('Invalid value %s for the option "%s" of %s(), expected true or false.', self::describe($value), $name, $function));
+        }
+
+        return $value;
     }
 
     /**
      * @param array<mixed> $options
      * @param list<string> $choices
      */
-    private static function choice(array $options, string $name, array $choices, string $default): string
+    private static function choice(string $function, array $options, string $name, array $choices, string $default): string
     {
         $value = $options[$name] ?? $default;
         if (!\is_string($value) || !\in_array($value, $choices, true)) {
-            throw new \InvalidArgumentException(\sprintf('Invalid value %s for the option "%s" of galbe(), expected one of: %s.', \is_scalar($value) ? var_export($value, true) : get_debug_type($value), $name, implode(', ', $choices)));
+            throw new \InvalidArgumentException(\sprintf('Invalid value %s for the option "%s" of %s(), expected one of: %s.', self::describe($value), $name, $function, implode(', ', $choices)));
         }
 
         return $value;
+    }
+
+    private static function describe(mixed $value): string
+    {
+        return \is_scalar($value) ? var_export($value, true) : get_debug_type($value);
     }
 }

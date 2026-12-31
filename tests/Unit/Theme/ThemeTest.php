@@ -21,10 +21,10 @@ final class ThemeTest extends TestCase
     public function testLaVersionSombreGardeLesFormes(): void
     {
         foreach (Theme::cases() as $theme) {
-            $colors = ['background' => 0, 'text' => 0, 'mutedText' => 0, 'grid' => 0, 'baseline' => 0, 'series' => 0];
+            $colors = ['background' => 0, 'text' => 0, 'mutedText' => 0, 'grid' => 0, 'baseline' => 0, 'series' => 0, 'dark' => 0];
 
-            self::assertSame(array_diff_key(get_object_vars($theme->definition()), $colors), array_diff_key(get_object_vars($theme->dark()), $colors));
-            self::assertEmpty(array_intersect($theme->definition()->series, $theme->dark()->series));
+            self::assertSame(array_diff_key(get_object_vars($theme->definition()), $colors), array_diff_key(get_object_vars($theme->definition()->darkVersion()), $colors));
+            self::assertEmpty(array_intersect($theme->definition()->series, $theme->definition()->darkVersion()->series));
         }
     }
 
@@ -60,7 +60,7 @@ final class ThemeTest extends TestCase
     {
         foreach (Theme::cases() as $theme) {
             yield $theme->value => [$theme->definition()];
-            yield $theme->value.' sombre' => [$theme->dark()];
+            yield $theme->value.' sombre' => [$theme->definition()->darkVersion()];
         }
     }
 }

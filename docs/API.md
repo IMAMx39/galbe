@@ -86,6 +86,14 @@ final class MyTheme implements ThemeInterface
             baseline: '#1A1A1A',
             series: ['#0057B8', '#00856F'],
             barRadius: 2.0,
+            dark: new ThemeDefinition( // facultatif : couleurs de la version sombre
+                background: '#121212',
+                text: '#F2F2F2',
+                mutedText: '#B0B0B0',
+                grid: '#333333',
+                baseline: '#F2F2F2',
+                series: ['#7FB2FF', '#4FD1B5'],
+            ),
         );
     }
 }
@@ -111,7 +119,10 @@ Tous les types s'exportent, sparkline et progression comprises (D-013).
 
 ```twig
 <img src="{{ galbe_data_uri(chart) }}" alt="{{ chart.title }}">
+<img src="{{ galbe_data_uri(chart, { size: 'compact', print: true }) }}" alt="{{ chart.title }}">
 ```
+
+Les options sont `size`, `dark` et `print`.
 
 En PHP, injecter le service `Imamx95\Galbe\ChartRenderer` : `$renderer->toSvg($chart, $options)` et `$renderer->toDataUri($chart, $options)`. Le second argument, facultatif, est un objet `RenderOptions` qui porte la taille, la version sombre et la variante impression (D-016).
 
