@@ -9,6 +9,8 @@
 
 Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript.
 
+**[Essayer la démo en ligne](https://galbe-lab.imamdev.fr)** : chaque graphique avec son code, et un bac à sable pour composer le vôtre.
+
 ![Chiffre d'affaires 2026](docs/images/exemples/barres.svg)
 
 ```php
@@ -110,6 +112,7 @@ composer docs # redessine les images des exemples
 
 | Document | Contenu |
 |---|---|
+| [Galbe Lab](https://galbe-lab.imamdev.fr) | Démo en ligne : tous les exemples, avec leur code |
 | [Installation](docs/INSTALLATION.md) | Installer, configurer, problèmes courants |
 | [Exemples](docs/EXEMPLES.md) | Un exemple illustré par type |
 | [API publique](docs/API.md) | Signatures et comportements |
