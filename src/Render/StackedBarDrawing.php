@@ -1,0 +1,152 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Imamx95\Galbe\Render;
+
+use Imamx95\Galbe\Layout\CartesianLayout;
+use Imamx95\Galbe\Layout\Text;
+use Imamx95\Galbe\Layout\TextMeasurer;
+use Imamx95\Galbe\Model\BarChart;
+use Imamx95\Galbe\Model\NumberFormat;
+use Imamx95\Galbe\Model\Stack;
+use Imamx95\Galbe\Scale\LinearDomain;
+
+/**
+ * Draws stacked vertical bars: positive values above zero, negative ones below.
+ *
+ * @internal
+ */
+final readonly class StackedBarDrawing implements DrawingInterface
+{
+    private const PARTIAL_MARK = '*';
+
+    /** @var list<string> */
+    private array $labels;
+
+    /** @var list<string> */
+    private array $names;
+
+    /** @var list<Stack> */
+    private array $stacks;
+    private NumberFormat $format;
+
+    public function __construct(BarChart $chart, private Canvas $canvas)
+    {
+        $data = $chart->data();
+        $this->labels = $data->formattedLabels();
+        $this->names = array_map(static fn ($series): string => $series->name, $data->series);
+        $this->stacks = Stack::fromSeries($data->series);
+        $this->format = $chart->options()->format;
+    }
+
+    public function height(): float
+    {
+        return $this->canvas->size->height();
+    }
+
+    public function draw(): void
+    {
+        $bounds = [];
+        foreach ($this->stacks as $stack) {
+            $bounds[] = $stack->top;
+            $bounds[] = $stack->bottom;
+        }
+        $domain = LinearDomain::fromValues($bounds);
+
+        $layout = $this->layout($domain, 0.0, 0.0);
+        $showTotals = $this->totalsFit($layout);
+        if ($showTotals) {
+            $space = $this->canvas->fontSize + GroupedBarDrawing::VALUE_GAP;
+            $layout = $this->layout($domain, $space, $domain->min < 0 ? $space : 0.0);
+        }
+
+        $this->canvas->grid($layout, 0.0);
+        $this->drawSegments($layout);
+        $this->canvas->baseline($layout, 0.0);
+        if ($showTotals) {
+            $this->drawTotals($layout);
+        }
+        $this->canvas->texts([...$layout->ticks, ...$layout->labels], $this->canvas->palette->mutedText());
+        $this->canvas->legend($layout->legend, array_map($this->canvas->palette->series(...), array_keys($this->names)));
+    }
+
+    private function layout(LinearDomain $domain, float $spaceAbove, float $spaceBelow): CartesianLayout
+    {
+        return CartesianLayout::create(
+            $domain,
+            $this->format->formatTicks($domain->ticks),
+            $this->labels,
+            \count($this->names) > 1 ? $this->names : [],
+            $this->canvas->size->width(),
+            $this->canvas->size->height(),
+            $this->canvas->fontSize,
+            GroupedBarDrawing::CATEGORY_GAP,
+            $spaceAbove,
+            $spaceBelow,
+        );
+    }
+
+    private function totalsFit(CartesianLayout $layout): bool
+    {
+        $available = ($layout->right - $layout->left) / $layout->categories->count - GroupedBarDrawing::VALUE_GAP;
+        foreach ($this->stacks as $stack) {
+            if (TextMeasurer::width($this->total($stack), $this->canvas->fontSize) > $available) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function total(Stack $stack): string
+    {
+        return null === $stack->total ? '' : $this->format->format($stack->total).($stack->partial ? self::PARTIAL_MARK : '');
+    }
+
+    private function drawSegments(CartesianLayout $layout): void
+    {
+        $svg = $this->canvas->svg;
+        $width = min($layout->categories->bandWidth, GroupedBarDrawing::MAX_BAR_WIDTH);
+
+        // An outline in the background color separates two segments of similar colors.
+        $svg->start('g', ['stroke' => $this->canvas->palette->background(), 'stroke-width' => 1]);
+        foreach (array_keys($this->names) as $index) {
+            $svg->start('g', ['fill' => $this->canvas->palette->series($index)]);
+            foreach ($this->stacks as $category => $stack) {
+                $segment = $stack->segments[$index];
+                if (null !== $segment) {
+                    $svg->empty('path', ['d' => Bar::vertical(
+                        $layout->categories->center($category) - $width / 2,
+                        $width,
+                        $layout->values->position($segment->from),
+                        $layout->values->position($segment->to),
+                        $segment->outer ? $this->canvas->theme->barRadius : 0.0,
+                    )]);
+                }
+            }
+            $svg->end();
+        }
+        $svg->end();
+    }
+
+    private function drawTotals(CartesianLayout $layout): void
+    {
+        $texts = [];
+        foreach ($this->stacks as $category => $stack) {
+            if (null === $stack->total) {
+                continue;
+            }
+            $below = $stack->top <= 0 && $stack->bottom < 0;
+            $y = $layout->values->position($below ? $stack->bottom : $stack->top);
+            $texts[] = new Text(
+                $this->total($stack),
+                $layout->categories->center($category),
+                $below ? $y + $this->canvas->fontSize : $y - GroupedBarDrawing::VALUE_GAP,
+                'middle',
+                $stack->partial ? $this->canvas->messages->partial : null,
+            );
+        }
+        $this->canvas->texts($texts, $this->canvas->palette->text());
+    }
+}

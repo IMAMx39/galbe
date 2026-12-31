@@ -30,59 +30,61 @@ final readonly class SvgRenderer
      */
     public function render(ChartInterface $chart, RenderOptions $options = new RenderOptions(), bool $cssVariables = true, Messages $messages = new Messages()): string
     {
-        if (!$chart instanceof BarChart) {
-            throw new \LogicException(\sprintf('Charts of type "%s" cannot be drawn.', $chart::class));
-        }
-
+        $common = $chart->options();
+        $theme = ($common->theme ?? $this->defaultTheme)->definition();
+        $canvas = new Canvas($theme, new Palette($theme, $cssVariables), $options->size, $messages);
         $chart->validate();
+        $drawing = $chart->isEmpty() ? null : self::drawing($chart, $canvas);
 
-        $theme = ($chart->theme ?? $this->defaultTheme)->definition();
-        $palette = new Palette($theme, $cssVariables);
         $width = $options->size->width();
-        $height = $options->size->height();
+        $height = $drawing?->height() ?? $options->size->height();
 
-        $svg = new Markup();
+        $svg = $canvas->svg;
         $svg->start('svg', [
             'xmlns' => 'http://www.w3.org/2000/svg',
             'viewBox' => '0 0 '.Markup::number($width).' '.Markup::number($height),
             'width' => '100%',
             'role' => 'img',
-            'aria-label' => $chart->title,
-            'font-family' => $palette->font(),
-            'font-size' => $options->size->fontSize(),
+            'aria-label' => $common->title,
+            'font-family' => $canvas->palette->font(),
+            'font-size' => $canvas->fontSize,
         ]);
-        $svg->element('title', $chart->title);
-        if (null !== $chart->description) {
-            $svg->element('desc', $chart->description);
+        $svg->element('title', $common->title);
+        if (null !== $common->description) {
+            $svg->element('desc', $common->description);
         }
-        $svg->empty('rect', ['width' => $width, 'height' => $height, 'fill' => $palette->background()]);
+        $svg->empty('rect', ['width' => $width, 'height' => $height, 'fill' => $canvas->palette->background()]);
 
-        if ($chart->isEmpty()) {
-            $this->drawEmptyState($svg, $chart->emptyMessage ?? $messages->empty, $palette, $options->size);
+        if (null === $drawing) {
+            self::drawEmptyState($canvas, $common->emptyMessage ?? $messages->empty, $width, $height);
         } else {
             try {
-                (new BarChartRenderer($chart, $theme, $palette, $options->size))->draw($svg);
+                $drawing->draw();
             } catch (\RangeException $exception) {
-                throw new InvalidChartException(\sprintf('Chart "%s": %s', $chart->title, $exception->getMessage()), previous: $exception);
+                throw new InvalidChartException(\sprintf('Chart "%s": %s', $common->title, $exception->getMessage()), previous: $exception);
             }
         }
 
         return $svg->end()->toString();
     }
 
-    private function drawEmptyState(Markup $svg, string $message, Palette $palette, Size $size): void
+    private static function drawing(ChartInterface $chart, Canvas $canvas): DrawingInterface
     {
-        $content = TextMeasurer::truncate($message, $size->width() - 2 * CartesianLayout::PADDING, $size->fontSize());
+        return match (true) {
+            $chart instanceof BarChart && $chart->isStacked() => new StackedBarDrawing($chart, $canvas),
+            $chart instanceof BarChart => new GroupedBarDrawing($chart, $canvas),
+            default => throw new \LogicException(\sprintf('Charts of type "%s" cannot be drawn.', $chart::class)),
+        };
+    }
 
-        $svg->start('text', [
-            'x' => $size->width() / 2,
-            'y' => Text::centeredBaseline($size->height() / 2, $size->fontSize()),
-            'text-anchor' => 'middle',
-            'fill' => $palette->mutedText(),
-        ]);
-        if ($content !== $message) {
-            $svg->element('title', $message);
-        }
-        $svg->text($content)->end();
+    private static function drawEmptyState(Canvas $canvas, string $message, float $width, float $height): void
+    {
+        $content = TextMeasurer::truncate($message, $width - 2 * CartesianLayout::PADDING, $canvas->fontSize);
+        $y = Text::centeredBaseline($height / 2, $canvas->fontSize);
+
+        $canvas->texts(
+            [new Text($content, $width / 2, $y, 'middle', $content === $message ? null : $message)],
+            $canvas->palette->mutedText(),
+        );
     }
 }

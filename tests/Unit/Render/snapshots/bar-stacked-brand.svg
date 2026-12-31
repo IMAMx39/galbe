@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="Flux" font-family="var(--galbe-font, inherit)" font-size="12">
+<title>Flux</title>
+<rect width="640" height="320" fill="var(--galbe-background, #F5F7FA)"/>
+<g stroke="var(--galbe-grid, #DCE2EA)" stroke-width="1">
+<line x1="42.18" y1="271" x2="628" y2="271"/>
+<line x1="42.18" y1="127" x2="628" y2="127"/>
+<line x1="42.18" y1="55" x2="628" y2="55"/>
+</g>
+<g stroke="var(--galbe-background, #F5F7FA)" stroke-width="1">
+<g fill="var(--galbe-series-1, #0F2D52)">
+<path d="M107.81 199V98.2H171.81V199Z"/>
+<path d="M303.09 199V82.04Q303.09 78.04 307.09 78.04H363.09Q367.09 78.04 367.09 82.04V199Z"/>
+</g>
+<g fill="var(--galbe-series-2, #00A67E)">
+<path d="M107.81 199V252.6Q107.81 256.6 111.81 256.6H167.81Q171.81 256.6 171.81 252.6V199Z"/>
+<path d="M303.09 199V267Q303.09 271 307.09 271H363.09Q367.09 271 367.09 267V199Z"/>
+<path d="M498.36 199V209.4Q498.36 213.4 502.36 213.4H558.36Q562.36 213.4 562.36 209.4V199Z"/>
+</g>
+<g fill="var(--galbe-series-3, #5B8DEF)">
+<path d="M107.81 98.2V87.8Q107.81 83.8 111.81 83.8H167.81Q171.81 83.8 171.81 87.8V98.2Z"/>
+</g>
+</g>
+<g stroke="var(--galbe-baseline, #8593A6)" stroke-width="1">
+<line x1="42.18" y1="199" x2="628" y2="199"/>
+</g>
+<g fill="var(--galbe-text, #0F2D52)">
+<text x="139.81" y="78.8" text-anchor="middle">40</text>
+<text x="335.09" y="73.04" text-anchor="middle">
+<title>Partial total: some values are missing</title>34*</text>
+<text x="530.36" y="225.4" text-anchor="middle">
+<title>Partial total: some values are missing</title>-10*</text>
+</g>
+<g fill="var(--galbe-muted-text, #56657A)">
+<text x="34.18" y="275.2" text-anchor="end">-50</text>
+<text x="34.18" y="203.2" text-anchor="end">0</text>
+<text x="34.18" y="131.2" text-anchor="end">50</text>
+<text x="34.18" y="59.2" text-anchor="end">100</text>
+<text x="139.81" y="308" text-anchor="middle">T1</text>
+<text x="335.09" y="308" text-anchor="middle">T2</text>
+<text x="530.36" y="308" text-anchor="middle">T3</text>
+</g>
+<rect x="12" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-1, #0F2D52)"/>
+<rect x="92.58" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-2, #00A67E)"/>
+<rect x="169.46" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-3, #5B8DEF)"/>
+<g fill="var(--galbe-text, #0F2D52)">
+<text x="28" y="25.2">Entrées</text>
+<text x="108.58" y="25.2">Sorties</text>
+<text x="185.46" y="25.2">Divers</text>
+</g>
+</svg>

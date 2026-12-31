@@ -18,6 +18,6 @@ final class Chart
      */
     public static function bar(string $title): BarChart
     {
-        return new BarChart($title);
+        return new BarChart(new ChartOptions($title));
     }
 }

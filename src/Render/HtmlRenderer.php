@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Imamx95\Galbe\Render;
 
-use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\ChartInterface;
 use Imamx95\Galbe\Model\InvalidChartException;
 
@@ -29,9 +28,9 @@ final readonly class HtmlRenderer
         $svg = $this->svg->render($chart, $options, messages: $messages);
 
         $table = new Markup();
-        if ($chart instanceof BarChart && !$chart->isEmpty()) {
+        if (!$chart->isEmpty()) {
             $table->start('div', ['class' => $tableVisible ? 'galbe-table galbe-table-visible' : 'galbe-table']);
-            TableRenderer::draw($table, $chart, $messages);
+            DataTable::create($chart, $messages)->draw($table);
             $table->end();
         }
 
