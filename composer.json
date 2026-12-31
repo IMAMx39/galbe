@@ -35,6 +35,7 @@
         "stan": "phpstan analyse --memory-limit=512M",
         "cs": "php-cs-fixer fix --dry-run --diff",
         "cs:fix": "php-cs-fixer fix",
+        "docs": ["@putenv GALBE_UPDATE_DOCS=1", "phpunit --filter DocumentationTest"],
         "demo": ["Composer\\Config::disableProcessTimeout", "@php -S localhost:8000 demo/index.php"],
         "qa": ["@cs", "@stan", "@test"]
     },
