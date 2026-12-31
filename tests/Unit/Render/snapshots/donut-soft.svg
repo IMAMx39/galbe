@@ -2,9 +2,11 @@
 <title>CA</title>
 <rect width="640" height="320" fill="var(--galbe-background, #F4F1FE)"/>
 <g fill="none" stroke-width="72">
-<path d="M272.64 52A108 108 0 0 1 272.64 268" stroke="var(--galbe-series-1, #6A4CE2)"/>
-<path d="M271.14 268A108 108 0 0 1 168.95 127.34" stroke="var(--galbe-series-2, #D94F92)"/>
-<path d="M169.41 125.91A108 108 0 0 1 271.14 52" stroke="var(--galbe-series-3, #005D6C)"/>
+<path d="M272.64 52A108 108 0 0 1 272.64 268" stroke="var(--galbe-series-1, #6A4CE2)" data-galbe-rows="0"/>
+<path d="M271.14 268A108 108 0 0 1 168.95 127.34" stroke="var(--galbe-series-2, #D94F92)" data-galbe-rows="1"/>
+<path d="M169.41 125.91A108 108 0 0 1 271.14 52" stroke="var(--galbe-series-3, #005D6C)" data-galbe-rows="2"/>
+</g>
+<g data-galbe="donut 127.89 16 415.89 304" fill="var(--galbe-baseline, #8A7EB8)" stroke="var(--galbe-background, #F4F1FE)" stroke-width="2">
 </g>
 <g fill="var(--galbe-text, #2D2359)" font-size="20.4" font-weight="bold">
 <text x="271.89" y="163.06" text-anchor="middle">€1,000</text>

@@ -81,6 +81,7 @@ final readonly class HorizontalBarDrawing implements DrawingInterface
 
         $faded = $this->canvas->faded(false);
         $labels = $texts = [];
+        $this->canvas->plot('rows', 0.0, CartesianLayout::PADDING, $frame->width, $frame->height - CartesianLayout::PADDING);
         $svg->start('g', ['fill' => $this->canvas->palette->series(0)]);
         foreach ($this->values as $index => $value) {
             $center = $rows->center($index);

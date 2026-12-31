@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="Résultat" font-family="var(--galbe-font, Georgia, &quot;Times New Roman&quot;, serif)" font-size="12">
 <title>Résultat</title>
 <rect width="640" height="320" fill="var(--galbe-background, #FAF6EE)"/>
+<g data-galbe="columns 61.58 29 628 271" fill="var(--galbe-baseline, #222222)">
+</g>
 <g fill="var(--galbe-series-1, #B3261E)">
 <path d="M100.38 210.5V137.9H164.38V210.5Z"/>
 <path d="M241.99 210.5V258.9H305.99V210.5Z"/>

@@ -6,6 +6,8 @@
 <line x1="34.78" y1="108" x2="558.48" y2="108"/>
 <line x1="34.78" y1="18" x2="558.48" y2="18"/>
 </g>
+<g data-galbe="line 34.78 18 558.48 288" fill="var(--galbe-baseline, #7F8DA1)">
+</g>
 <g stroke="var(--galbe-baseline, #7F8DA1)" stroke-width="1">
 <line x1="34.78" y1="288" x2="558.48" y2="288"/>
 </g>

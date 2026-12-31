@@ -62,6 +62,7 @@ final readonly class LineDrawing implements DrawingInterface
         }
 
         $this->canvas->grid($layout, $baseline);
+        $this->canvas->plot('line', $layout->left, $layout->top, $layout->right, $layout->bottom);
         if ($this->area) {
             $this->drawAreas($layout, $layout->values->position($baseline));
         }

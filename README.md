@@ -2,7 +2,7 @@
 
 Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript.
 
-> Projet en cours de développement : les 6 types de graphiques, les 3 thèmes et l'export sont disponibles, pas encore l'interaction.
+> Projet en cours de développement : les 6 types de graphiques, les 3 thèmes l'export et l'interaction sont disponibles.
 
 ## Prérequis
 
@@ -34,6 +34,14 @@ Les couleurs se personnalisent en CSS :
 ```css
 .galbe { --galbe-series-1: #7a1fa2; }
 ```
+
+Le script est facultatif. Il ajoute un tooltip à la souris, au toucher et au clavier, et un repère vertical sur les courbes :
+
+```twig
+<script src="{{ asset('bundles/galbe/galbe.js') }}" defer></script>
+```
+
+Il pèse moins de 5 Ko compressé, fonctionne avec Turbo et avec une politique de sécurité (CSP) stricte. Sans lui, toutes les valeurs restent dans le tableau de données. La sparkline et la progression n'ont pas de tooltip.
 
 Types disponibles :
 

@@ -30,6 +30,7 @@ final readonly class Canvas
         public Size $size,
         public Messages $messages,
         public bool $print = false,
+        private bool $screen = true,
         public Markup $svg = new Markup(),
     ) {
         $this->fontSize = $size->fontSize();
@@ -75,6 +76,37 @@ final readonly class Canvas
         return !$colorIsUseful && $this->theme->mutesOthers
             ? [$paint => $this->palette->mutedText(), 'opacity' => self::GRAYED]
             : ['opacity' => self::FADED];
+    }
+
+    /**
+     * Plot of the chart, for the optional script: it draws its cursor in this element.
+     *
+     * @param 'columns'|'line'|'rows'|'donut' $kind
+     */
+    public function plot(string $kind, float $left, float $top, float $right, float $bottom): void
+    {
+        if ($this->screen) {
+            $this->svg->start('g', [
+                'data-galbe' => implode(' ', [$kind, ...array_map(Markup::number(...), [$left, $top, $right, $bottom])]),
+                'fill' => $this->palette->baseline(),
+                'stroke' => 'donut' === $kind ? $this->palette->background() : null,
+                'stroke-width' => 'donut' === $kind ? 2 : null,
+            ])->end();
+        }
+    }
+
+    /**
+     * Links a part of a donut to the rows of the data table.
+     *
+     * @param non-empty-list<int> $rows
+     *
+     * @return array<string, string>
+     */
+    public function rows(array $rows, string $name): array
+    {
+        return $this->screen
+            ? ['data-galbe-rows' => implode(' ', $rows)] + (\count($rows) > 1 ? ['data-galbe-name' => $name] : [])
+            : [];
     }
 
     /**

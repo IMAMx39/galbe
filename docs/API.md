@@ -1,6 +1,6 @@
 # API publique
 
-Statut : **validée le 31/12/2026**. Disponible à ce jour : les 6 types, avec `galbe()`, `galbe_sparkline()` et `galbe_progress()`. Sont aussi disponibles `highlight()`, les versions sombres, l'export et la variante impression. L'interaction arrive avec les étapes suivantes de `docs/PLAN.md`. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
+Statut : **validée le 31/12/2026**. Disponible à ce jour : les 6 types, avec `galbe()`, `galbe_sparkline()` et `galbe_progress()`. Sont aussi disponibles `highlight()`, les versions sombres, l'export et la variante impression. Le script facultatif `galbe.js` ajoute l'interaction. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
 
 ## Construire un graphique
 
@@ -112,6 +112,17 @@ final class MyTheme implements ThemeInterface
 - `galbe_sparkline()` et `galbe_progress()` sont des raccourcis qui créent ces mêmes objets.
 - Ces raccourcis n'ont pas d'options. Pour choisir une taille, un format ou un thème, créer l'objet et passer par `galbe()`.
 - Une option inconnue lève une exception.
+
+## Interaction
+
+```twig
+<script src="{{ asset('bundles/galbe/galbe.js') }}" defer></script>
+```
+
+- Script facultatif, sans option ni fonction publique. Il ne montre que des textes déjà présents dans le tableau de données (D-050).
+- Souris et toucher : tooltip, avec un repère vertical sur les courbes.
+- Clavier : Tab pour atteindre un graphique, flèches, Début et Fin pour changer de valeur, Échap pour fermer.
+- Les attributs `data-galbe*` du SVG sont internes et peuvent changer (D-051).
 
 ## Exporter
 

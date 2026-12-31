@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="CA" font-family="var(--galbe-font, Georgia, &quot;Times New Roman&quot;, serif)" font-size="12">
 <title>CA</title>
 <rect width="640" height="320" fill="var(--galbe-background, #FAF6EE)"/>
+<g data-galbe="rows 0 12 640 308" fill="var(--galbe-baseline, #222222)">
+</g>
 <g fill="var(--galbe-series-1, #B3261E)">
 <path d="M333.84 45.33H586.17V77.33H333.84Z"/>
 <path d="M333.84 144H290.58V176H333.84Z"/>

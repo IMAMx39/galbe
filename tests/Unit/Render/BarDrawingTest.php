@@ -75,7 +75,7 @@ final class BarDrawingTest extends SvgTestCase
         $xpath = self::xpath(self::svg(Chart::bar('CA')->labels(['T1', 'T2', 'T3'])->series('Vente', [70, null, 0])));
 
         self::assertCount(1, self::all($xpath, '//s:path'));
-        self::assertSame(['70', '0'], self::texts($xpath, '//s:g[4]/s:text'), 'Zéro garde sa valeur, null n\'en a pas.');
+        self::assertSame(['70', '0'], self::texts($xpath, '//s:g[not(@data-galbe)][4]/s:text'), 'Zéro garde sa valeur, null n\'en a pas.');
     }
 
     public function testUneBarreNegativeDescendSousLaLigneDeZero(): void
@@ -96,7 +96,7 @@ final class BarDrawingTest extends SvgTestCase
         $chart = Chart::bar('CA')->labels(['T1', 'T2', 'T3'])->series('Vente', [70, 50, null])->series('Service', [40, null, null])->stacked();
         $xpath = self::xpath(self::svg($chart));
 
-        self::assertSame(['110', 'Partial total: some values are missing50*'], self::texts($xpath, '//s:g[4]/s:text'));
+        self::assertSame(['110', 'Partial total: some values are missing50*'], self::texts($xpath, '//s:g[not(@data-galbe)][4]/s:text'));
 
         preg_match('/^M[\d.]+ ([\d.]+)V([\d.]+)/', self::all($xpath, '//s:path')[0]->getAttribute('d'), $first);
         preg_match('/^M[\d.]+ ([\d.]+)/', self::all($xpath, '//s:path')[2]->getAttribute('d'), $second);
