@@ -1,3 +1,10 @@
+<p align="center">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+        <img src="docs/images/logo.svg" alt="Galbe" width="260">
+    </picture>
+</p>
+
 # Galbe
 
 Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript.
