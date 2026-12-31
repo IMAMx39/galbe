@@ -108,7 +108,7 @@ final class LinearDomainTest extends TestCase
                 $values[] = mt_rand(-1000, 1000) / 7 * 10.0 ** mt_rand(-8, 12);
             }
             $domain = LinearDomain::fromValues($values);
-            $context = 'Valeurs : '.implode(', ', $values);
+            $context = 'Values: '.implode(', ', $values);
             $step = $domain->ticks[1] - $domain->ticks[0];
 
             self::assertGreaterThanOrEqual(3, \count($domain->ticks), $context);

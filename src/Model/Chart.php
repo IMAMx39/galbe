@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Imamx95\Galbe\Model;
 
 /**
- * Point d'entrée : chaque méthode crée un graphique du type demandé.
+ * Entry point: each method creates a chart of the requested type.
  */
 final class Chart
 {
@@ -14,7 +14,7 @@ final class Chart
     }
 
     /**
-     * @throws InvalidChartException si le titre est vide
+     * @throws InvalidChartException if the title is empty
      */
     public static function bar(string $title): BarChart
     {

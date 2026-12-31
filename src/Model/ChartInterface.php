@@ -5,15 +5,15 @@ declare(strict_types=1);
 namespace Imamx95\Galbe\Model;
 
 /**
- * Type commun à tous les graphiques.
+ * Common type of all charts.
  *
- * Sert à recevoir un graphique quelconque. Les applications ne doivent pas
- * l'implémenter : des méthodes peuvent s'y ajouter.
+ * Use it to accept any chart. Applications must not implement it: methods may
+ * be added.
  */
 interface ChartInterface
 {
     /**
-     * Vérifie la cohérence de l'ensemble, juste avant l'affichage ou l'export.
+     * Checks the consistency of the whole chart, just before display or export.
      *
      * @internal
      *
@@ -22,7 +22,7 @@ interface ChartInterface
     public function validate(): void;
 
     /**
-     * Indique qu'il n'y a aucune valeur à tracer.
+     * Tells whether there is no value to draw.
      *
      * @internal
      */

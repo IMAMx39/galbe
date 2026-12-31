@@ -72,7 +72,7 @@ final class BarChartTest extends TestCase
         $chart = Chart::bar('CA')->series('Vente', [70]);
 
         $this->expectException(InvalidChartException::class);
-        $this->expectExceptionMessage('Graphique « CA » : la série « Vente » existe déjà.');
+        $this->expectExceptionMessage('Chart "CA": series "Vente" already exists.');
 
         $chart->series('Vente', [80]);
     }
@@ -102,23 +102,23 @@ final class BarChartTest extends TestCase
     {
         yield 'séries de longueurs différentes' => [
             Chart::bar('CA')->labels(['T1', 'T2'])->series('Vente', [70, 84])->series('Service', [40]),
-            'Graphique « CA » : la série « Service » a 1 valeur(s), la série « Vente » en a 2.',
+            'Chart "CA": series "Service" has 1 value(s) but series "Vente" has 2.',
         ];
         yield 'une seule série sans valeurs' => [
             Chart::bar('CA')->labels(['T1'])->series('Vente', [70])->series('Service', []),
-            'la série « Service » a 0 valeur(s)',
+            'series "Service" has 0 value(s)',
         ];
         yield 'pas assez de libellés' => [
             Chart::bar('CA')->labels(['T1'])->series('Vente', [70, 84]),
-            'Graphique « CA » : 1 libellé(s) pour 2 valeur(s) dans la série « Vente ».',
+            'Chart "CA": 1 label(s) given for 2 value(s) in series "Vente".',
         ];
         yield 'libellés absents' => [
             Chart::bar('CA')->series('Vente', [70, 84]),
-            '0 libellé(s) pour 2 valeur(s)',
+            '0 label(s) given for 2 value(s)',
         ];
         yield 'sept séries' => [
             self::withSeries(7),
-            'Graphique « CA » : 7 séries, 6 au maximum',
+            'Chart "CA": 7 series given, grouped bars accept at most 6.',
         ];
     }
 

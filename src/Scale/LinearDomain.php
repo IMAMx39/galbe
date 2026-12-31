@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Imamx95\Galbe\Scale;
 
 /**
- * Étendue d'un axe de valeurs, élargie à des graduations rondes.
+ * Range of a value axis, extended to round ticks.
  *
- * Le pas vaut 1, 2 ou 5 fois une puissance de 10. Il y a toujours 3 à 6
- * graduations, et la première et la dernière sont les bornes de l'axe.
+ * The step is 1, 2 or 5 times a power of 10. There are always 3 to 6 ticks, and
+ * the first and last ones are the bounds of the axis.
  *
  * @internal
  */
@@ -16,18 +16,18 @@ final readonly class LinearDomain
 {
     private const MAX_INTERVALS = 5;
 
-    /** En dessous, l'écart est trop petit pour être gradué sans erreur d'arrondi. */
+    /** Below this, the range is too small to be divided without rounding errors. */
     private const MIN_RELATIVE_RANGE = 1e-9;
     private const MIN_RANGE = 1e-300;
 
-    /** Évite une graduation de trop quand une valeur dépasse d'une erreur d'arrondi. */
+    /** Avoids an extra tick when a value is over by a rounding error. */
     private const TOLERANCE = 1e-9;
 
     public float $min;
     public float $max;
 
     /**
-     * @param non-empty-list<float> $ticks graduations, en ordre croissant
+     * @param non-empty-list<float> $ticks ticks, in ascending order
      */
     private function __construct(public array $ticks)
     {
@@ -36,10 +36,10 @@ final readonly class LinearDomain
     }
 
     /**
-     * @param array<int|float|null> $values valeurs finies ; null est ignoré
-     * @param int|float             $base   valeur toujours visible sur l'axe, zéro sauf demande explicite
+     * @param array<int|float|null> $values finite values; null is ignored
+     * @param int|float             $base   value always visible on the axis, zero unless explicitly set
      *
-     * @throws \RangeException si l'écart entre les valeurs dépasse la capacité d'un flottant
+     * @throws \RangeException if the range of the values exceeds the capacity of a float
      */
     public static function fromValues(array $values, int|float $base = 0): self
     {
@@ -57,16 +57,16 @@ final readonly class LinearDomain
         }
 
         if (!is_finite($max - $min)) {
-            throw new \RangeException('L\'écart entre les valeurs est trop grand pour être représenté.');
+            throw new \RangeException('The range of the values is too large to be represented.');
         }
 
         return new self(self::ticks($min, $max));
     }
 
     /**
-     * Prend le plus petit pas rond qui donne au plus 5 intervalles. Le pas
-     * précédent en donnait au moins 6 et deux pas voisins sont dans un rapport
-     * de 2,5 au plus : il reste donc toujours au moins 2 intervalles.
+     * Takes the smallest round step giving at most 5 intervals. The previous
+     * step gave at least 6, and the ratio between two consecutive steps is at
+     * most 2.5: at least 2 intervals always remain.
      *
      * @return non-empty-list<float>
      */
@@ -86,7 +86,7 @@ final readonly class LinearDomain
                         range($first, $last),
                     );
                     if (!is_finite($ticks[\count($ticks) - 1] - $ticks[0])) {
-                        throw new \RangeException('L\'écart entre les valeurs est trop grand pour être représenté.');
+                        throw new \RangeException('The range of the values is too large to be represented.');
                     }
 
                     return $ticks;
@@ -97,7 +97,7 @@ final readonly class LinearDomain
     }
 
     /**
-     * Diviser par 10 donne 0.3 là où multiplier par 0.1 donne 0.30000000000000004.
+     * Dividing by 10 gives 0.3 where multiplying by 0.1 gives 0.30000000000000004.
      */
     private static function multiple(int $factor, int $exponent): float
     {

@@ -5,18 +5,18 @@ declare(strict_types=1);
 namespace Imamx95\Galbe\Scale;
 
 /**
- * Convertit une valeur en position, en pixels.
+ * Converts a value to a position, in pixels.
  *
- * Pour un axe vertical, `$start` est en bas, donc plus grand que `$end` :
- * dans un SVG, les ordonnées augmentent vers le bas.
+ * For a vertical axis, `$start` is at the bottom, so greater than `$end`: in an
+ * SVG, y coordinates increase downwards.
  *
  * @internal
  */
 final readonly class LinearScale
 {
     /**
-     * @param float $start position de la borne basse du domaine
-     * @param float $end   position de la borne haute du domaine
+     * @param float $start position of the lower bound of the domain
+     * @param float $end   position of the upper bound of the domain
      */
     public function __construct(
         public LinearDomain $domain,

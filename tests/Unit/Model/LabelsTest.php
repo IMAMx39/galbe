@@ -30,7 +30,7 @@ final class LabelsTest extends TestCase
     public function testRefuseUnAutreType(): void
     {
         $this->expectException(InvalidChartException::class);
-        $this->expectExceptionMessage('Graphique « CA » : le libellé n° 2 doit être une chaîne ou un entier, « null » reçu.');
+        $this->expectExceptionMessage('Chart "CA": label #2 must be a string or an integer, null given.');
 
         Labels::normalize('CA', ['T1', null]);
     }

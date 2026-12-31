@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Imamx95\Galbe\Model;
 
 /**
- * Suite de valeurs nommée. `null` signifie « valeur manquante ».
+ * Named list of values. `null` means "missing value".
  */
 final readonly class Series
 {
@@ -28,7 +28,7 @@ final readonly class Series
     public static function create(string $chartTitle, string $name, array $values): self
     {
         if ('' === trim($name)) {
-            throw new InvalidChartException(\sprintf('Graphique « %s » : le nom d\'une série ne peut pas être vide.', $chartTitle));
+            throw new InvalidChartException(\sprintf('Chart "%s": a series name cannot be empty.', $chartTitle));
         }
 
         $normalized = [];
@@ -52,13 +52,13 @@ final readonly class Series
 
     private static function normalize(string $chartTitle, string $name, int $position, mixed $value): int|float|null
     {
-        // Doctrine renvoie les colonnes « decimal » sous forme de chaînes.
+        // Doctrine returns "decimal" columns as strings.
         $number = \is_string($value) && is_numeric($value) ? $value + 0 : $value;
 
         if (null === $number || \is_int($number) || (\is_float($number) && is_finite($number))) {
             return $number;
         }
 
-        throw new InvalidChartException(\sprintf('Graphique « %s », série « %s » : la valeur n° %d doit être un nombre fini ou null, %s reçu.', $chartTitle, $name, $position, \is_scalar($value) ? var_export($value, true) : get_debug_type($value)));
+        throw new InvalidChartException(\sprintf('Chart "%s", series "%s": value #%d must be a finite number or null, %s given.', $chartTitle, $name, $position, \is_scalar($value) ? var_export($value, true) : get_debug_type($value)));
     }
 }

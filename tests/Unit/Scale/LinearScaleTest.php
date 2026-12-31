@@ -25,7 +25,7 @@ final class LinearScaleTest extends TestCase
 
     public function testAxeVerticalAvecNegatifs(): void
     {
-        // Domaine de -50 à 100, le bas du graphique étant à 200 px.
+        // Domain from -50 to 100, with the bottom of the chart at 200 px.
         $scale = new LinearScale(LinearDomain::fromValues([-30, 80]), 200, 50);
 
         self::assertEqualsWithDelta(200, $scale->position(-50), self::DELTA);

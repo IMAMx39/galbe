@@ -35,7 +35,7 @@ final class SeriesTest extends TestCase
     public function testRefuseUneValeurInvalide(mixed $value, string $received): void
     {
         $this->expectException(InvalidChartException::class);
-        $this->expectExceptionMessage('Graphique « CA », série « Vente » : la valeur n° 2 doit être un nombre fini ou null, '.$received.' reçu.');
+        $this->expectExceptionMessage('Chart "CA", series "Vente": value #2 must be a finite number or null, '.$received.' given.');
 
         Series::create('CA', 'Vente', [70, $value]);
     }
@@ -60,7 +60,7 @@ final class SeriesTest extends TestCase
     public function testRefuseUnNomVide(): void
     {
         $this->expectException(InvalidChartException::class);
-        $this->expectExceptionMessage('Graphique « CA »');
+        $this->expectExceptionMessage('Chart "CA": a series name cannot be empty.');
 
         Series::create('CA', '  ', [70]);
     }
