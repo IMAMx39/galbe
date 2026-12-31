@@ -17,6 +17,11 @@ trait CommonOptions
 
     private readonly ChartOptions $options;
 
+    public function title(): string
+    {
+        return $this->title;
+    }
+
     /**
      * Sets the format of the values. By default, Format::number().
      */

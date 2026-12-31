@@ -20,7 +20,7 @@ $chart = Chart::bar('Chiffre d\'affaires 2026')
 
 - Les noms de l'API sont en anglais (D-009).
 - `Chart` est le seul point d'entrée. Chaque constructeur renvoie une classe propre au type, qui n'expose que ses options (D-010).
-- Toutes ces classes implémentent `ChartInterface`, le type à utiliser pour recevoir un graphique quelconque. Cette interface n'est pas destinée à être implémentée par les applications.
+- Toutes ces classes implémentent `ChartInterface`, le type à utiliser pour recevoir un graphique quelconque. Cette interface n'est pas destinée à être implémentée par les applications. `title()` y donne le titre de n'importe quel graphique (D-059).
 - Objet immuable : chaque méthode renvoie une copie.
 - Le titre est obligatoire, car il sert de nom accessible.
 - Les libellés sont des chaînes ou des entiers, par exemple `[2025, 2026]` (D-027).
@@ -171,7 +171,7 @@ Seuls ces éléments sont garantis (D-058). Le reste du HTML et du SVG est inter
 | Mise en avant | `highlight(int $index)` : par position, car un libellé peut être en double |
 | Comparaison | `compareTo(string $name, array $values)` : une seule par graphique |
 | Donut | Une seule série ; une deuxième lève une exception |
-| Lecture | Propriétés publiques `readonly`, par exemple `$chart->title` |
+| Lecture | Propriétés publiques `readonly`, par exemple `$chart->title`, et `title()` sur `ChartInterface` |
 | Options de rendu | `new RenderOptions(size: Size::Compact, dark: false, print: false)` |
 | Formats | `Format::currency()`, `Format::number()`, `Format::percent()`, `Format::date()` |
 

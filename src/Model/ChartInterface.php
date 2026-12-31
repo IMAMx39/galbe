@@ -13,6 +13,11 @@ namespace Imamx95\Galbe\Model;
 interface ChartInterface
 {
     /**
+     * Accessible name of the chart, also readable as $chart->title on each type.
+     */
+    public function title(): string;
+
+    /**
      * Checks the consistency of the whole chart, just before display or export.
      *
      * @internal
