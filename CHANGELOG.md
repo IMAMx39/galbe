@@ -3,6 +3,7 @@
 ## Non publié
 
 - Logo
+- `title()` sur `ChartInterface`, pour lire le titre de n'importe quel graphique
 - `Chart::progress()`, `galbe_progress()` et `startAt()` acceptent les nombres en texte, comme `series()`
 - `area(false)` et `smooth(false)` retirent l'aire et le lissage du thème
 - Classes et variables CSS garanties, dans `docs/API.md`
