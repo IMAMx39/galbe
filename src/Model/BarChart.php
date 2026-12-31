@@ -29,6 +29,7 @@ final readonly class BarChart implements ChartInterface
         public ?DateFormat $labelFormat = null,
         public ?ThemeInterface $theme = null,
         public ?string $emptyMessage = null,
+        public ?string $description = null,
     ) {
         if ('' === trim($title)) {
             throw new InvalidChartException('A chart title is required: it is used as the accessible name.');
@@ -45,7 +46,7 @@ final readonly class BarChart implements ChartInterface
      */
     public function labels(array $labels, ?DateFormat $format = null): self
     {
-        return new self($this->title, Labels::normalize($this->title, $labels, null !== $format), $this->series, $this->format, $format, $this->theme, $this->emptyMessage);
+        return new self($this->title, Labels::normalize($this->title, $labels, null !== $format), $this->series, $this->format, $format, $this->theme, $this->emptyMessage, $this->description);
     }
 
     /**
@@ -89,6 +90,14 @@ final readonly class BarChart implements ChartInterface
     public function emptyMessage(string $text): self
     {
         return $this->with(emptyMessage: $text);
+    }
+
+    /**
+     * Sets a text that completes the title for screen readers, for example the main trend.
+     */
+    public function description(string $text): self
+    {
+        return $this->with(description: $text);
     }
 
     /**
@@ -146,7 +155,7 @@ final readonly class BarChart implements ChartInterface
     /**
      * @param list<Series>|null $series
      */
-    private function with(?array $series = null, ?NumberFormat $format = null, ?ThemeInterface $theme = null, ?string $emptyMessage = null): self
+    private function with(?array $series = null, ?NumberFormat $format = null, ?ThemeInterface $theme = null, ?string $emptyMessage = null, ?string $description = null): self
     {
         return new self(
             $this->title,
@@ -156,6 +165,7 @@ final readonly class BarChart implements ChartInterface
             $this->labelFormat,
             $theme ?? $this->theme,
             $emptyMessage ?? $this->emptyMessage,
+            $description ?? $this->description,
         );
     }
 }
