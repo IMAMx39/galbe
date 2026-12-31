@@ -27,13 +27,14 @@
         "psr-4": { "Imamx95\\Galbe\\": "src/" }
     },
     "autoload-dev": {
-        "psr-4": { "Imamx95\\Galbe\\Tests\\": "tests/" }
+        "psr-4": { "Imamx95\\Galbe\\Demo\\": "demo/", "Imamx95\\Galbe\\Tests\\": "tests/" }
     },
     "scripts": {
         "test": "phpunit",
         "stan": "phpstan analyse --memory-limit=512M",
         "cs": "php-cs-fixer fix --dry-run --diff",
         "cs:fix": "php-cs-fixer fix",
+        "demo": ["Composer\\Config::disableProcessTimeout", "@php -S localhost:8000 demo/index.php"],
         "qa": ["@cs", "@stan", "@test"]
     },
     "config": { "sort-packages": true },

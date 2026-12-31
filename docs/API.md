@@ -1,6 +1,6 @@
 # API publique
 
-Statut : **validée le 31/12/2026**. Rien n'est encore codé. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
+Statut : **validée le 31/12/2026**. Disponible à ce jour : les barres verticales simples et groupées, avec `galbe()`. Le reste arrive avec les étapes suivantes de `docs/PLAN.md`. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
 
 ## Construire un graphique
 
@@ -123,7 +123,7 @@ galbe:
     mode: light # light, dark ou auto (préférence système)
 ```
 
-`mode` choisit la version claire ou sombre à l'écran (D-017). Cette clé n'est pas encore codée.
+`mode` choisit la version claire ou sombre à l'écran (D-017). Cette clé arrivera avec G-304.
 
 ## Signatures
 
