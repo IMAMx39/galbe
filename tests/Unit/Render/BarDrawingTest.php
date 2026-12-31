@@ -173,7 +173,7 @@ final class BarDrawingTest extends SvgTestCase
 
         self::assertStringContainsString('fill="var(--galbe-series-1, #0F2D52)"', $renderer->render($chart));
 
-        $standalone = $renderer->render($chart, cssVariables: false);
+        $standalone = $renderer->render($chart, screen: null);
         self::assertStringContainsString('fill="#0F2D52"', $standalone);
         self::assertDoesNotMatchRegularExpression('/var\(|class=|style=|<pattern/', $standalone);
     }

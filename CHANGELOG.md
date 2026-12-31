@@ -31,3 +31,5 @@
 - Palettes de 6 couleurs vérifiées pour le contraste et le daltonisme
 - Mise en avant d'une valeur : `highlight()`
 - Pistes de fond des barres dans le thème Doux
+- Versions sombres des trois thèmes, avec `galbe.mode` : `light`, `dark` ou `auto`
+- Export autonome : service `ChartRenderer`, `toSvg()`, `toDataUri()` et `galbe_data_uri()`

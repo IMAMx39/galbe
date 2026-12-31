@@ -78,6 +78,7 @@ final class DemoKernel extends Kernel
             'php_errors' => ['log' => true],
             'translator' => ['enabled' => true, 'fallbacks' => ['en']],
         ]);
+        $container->extension('galbe', ['mode' => 'auto']);
         $container->services()->set('kernel', self::class)->synthetic()->public()->tag('controller.service_arguments');
     }
 

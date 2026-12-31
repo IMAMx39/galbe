@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Imamx95\Galbe\Twig;
 
+use Imamx95\Galbe\ChartRenderer;
+use Imamx95\Galbe\MessagesFactory;
 use Imamx95\Galbe\Model\Chart;
 use Imamx95\Galbe\Model\ChartInterface;
 use Imamx95\Galbe\Render\HtmlRenderer;
-use Imamx95\Galbe\Render\Messages;
 use Imamx95\Galbe\Render\RenderOptions;
 use Imamx95\Galbe\Render\Size;
-use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -24,7 +24,8 @@ final class GalbeExtension extends AbstractExtension
 
     public function __construct(
         private readonly HtmlRenderer $renderer,
-        private readonly ?TranslatorInterface $translator = null,
+        private readonly ChartRenderer $exporter,
+        private readonly MessagesFactory $messages = new MessagesFactory(),
     ) {
     }
 
@@ -34,6 +35,7 @@ final class GalbeExtension extends AbstractExtension
             new TwigFunction('galbe', $this->render(...), ['is_safe' => ['html']]),
             new TwigFunction('galbe_sparkline', $this->sparkline(...), ['is_safe' => ['html']]),
             new TwigFunction('galbe_progress', $this->progress(...), ['is_safe' => ['html']]),
+            new TwigFunction('galbe_data_uri', $this->dataUri(...)),
         ];
     }
 
@@ -53,7 +55,7 @@ final class GalbeExtension extends AbstractExtension
         $size = self::choice($options, 'size', array_column(Size::cases(), 'value'), Size::Standard->value);
         $table = self::choice($options, 'table', self::TABLE, 'hidden');
 
-        return $this->renderer->render($chart, new RenderOptions(Size::from($size)), $this->messages(), 'visible' === $table);
+        return $this->renderer->render($chart, new RenderOptions(Size::from($size)), $this->messages->create(), 'visible' === $table);
     }
 
     /**
@@ -70,6 +72,14 @@ final class GalbeExtension extends AbstractExtension
     }
 
     /**
+     * Source of an image, for PDF and e-mails.
+     */
+    public function dataUri(ChartInterface $chart): string
+    {
+        return $this->exporter->toDataUri($chart);
+    }
+
+    /**
      * @param array<mixed> $options
      * @param list<string> $choices
      */
@@ -81,14 +91,5 @@ final class GalbeExtension extends AbstractExtension
         }
 
         return $value;
-    }
-
-    private function messages(): Messages
-    {
-        $translator = $this->translator;
-
-        return null === $translator
-            ? new Messages()
-            : Messages::translated(static fn (string $text): string => $translator->trans($text, [], 'galbe'));
     }
 }

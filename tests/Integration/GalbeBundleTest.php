@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Imamx95\Galbe\Tests\Integration;
 
+use Imamx95\Galbe\ChartRenderer;
 use Imamx95\Galbe\GalbeBundle;
 use Imamx95\Galbe\Model\Chart;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -43,6 +44,27 @@ final class GalbeBundleTest extends TestCase
         $this->expectException(InvalidConfigurationException::class);
 
         $this->boot(['theme' => 'fluo']);
+    }
+
+    public function testModeConfigurable(): void
+    {
+        self::assertSame('light', $this->boot()->getContainer()->getParameter('galbe.mode'));
+        self::assertStringContainsString('light-dark(', $this->twig(['mode' => 'auto'])->createTemplate("{{ galbe_sparkline([1], 'CA') }}")->render());
+    }
+
+    public function testExporteUneImage(): void
+    {
+        $twig = $this->twig(['mode' => 'dark']);
+        $container = $this->kernel->getContainer()->get('test.service_container');
+        self::assertInstanceOf(ContainerInterface::class, $container);
+        $renderer = $container->get(ChartRenderer::class);
+        self::assertInstanceOf(ChartRenderer::class, $renderer);
+        $chart = Chart::sparkline('CA', [1, 2]);
+
+        self::assertSame(
+            '<img src="'.$renderer->toDataUri($chart).'" alt="CA">',
+            $twig->createTemplate('<img src="{{ galbe_data_uri(chart) }}" alt="{{ chart.title }}">')->render(['chart' => $chart]),
+        );
     }
 
     public function testAfficheUnGraphiqueDansTwig(): void
