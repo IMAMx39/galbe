@@ -2,7 +2,7 @@
 
 Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript.
 
-> Projet en cadrage : le bundle s'installe et lit sa configuration, mais n'affiche encore aucun graphique. Nom et licence provisoires.
+> Projet en cours de développement : le bundle s'installe et lit sa configuration, mais n'affiche encore aucun graphique.
 
 ## Prérequis
 
@@ -25,3 +25,7 @@ composer qa
 | [Plan de travail](docs/PLAN.md) | Tâches à cocher |
 | [API publique](docs/API.md) | Signatures et comportements validés |
 | [Décisions](docs/DECISIONS.md) | Choix et résultats de l'essai PDF |
+
+## Licence
+
+[MIT](LICENSE)
