@@ -24,6 +24,14 @@ final class Chart
     /**
      * @throws InvalidChartException if the title is empty
      */
+    public static function horizontalBar(string $title): HorizontalBarChart
+    {
+        return new HorizontalBarChart(new ChartOptions($title));
+    }
+
+    /**
+     * @throws InvalidChartException if the title is empty
+     */
     public static function line(string $title): LineChart
     {
         return new LineChart(new ChartOptions($title));

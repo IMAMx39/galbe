@@ -9,6 +9,7 @@ use Imamx95\Galbe\Layout\Text;
 use Imamx95\Galbe\Layout\TextMeasurer;
 use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\ChartInterface;
+use Imamx95\Galbe\Model\HorizontalBarChart;
 use Imamx95\Galbe\Model\InvalidChartException;
 use Imamx95\Galbe\Model\LineChart;
 use Imamx95\Galbe\Theme\ThemeInterface;
@@ -73,6 +74,7 @@ final readonly class SvgRenderer
         return match (true) {
             $chart instanceof BarChart && $chart->isStacked() => new StackedBarDrawing($chart, $canvas),
             $chart instanceof BarChart => new GroupedBarDrawing($chart, $canvas),
+            $chart instanceof HorizontalBarChart => new HorizontalBarDrawing($chart, $canvas),
             $chart instanceof LineChart => new LineDrawing($chart, $canvas),
             default => throw new \LogicException(\sprintf('Charts of type "%s" cannot be drawn.', $chart::class)),
         };

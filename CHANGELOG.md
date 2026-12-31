@@ -23,3 +23,4 @@
 - Page de démonstration locale : `composer demo`
 - Barres empilées avec total : `stacked()`
 - Courbes : plusieurs séries, trous, `compareTo()`, `area()`, `smooth()` et `startAt()`
+- Barres horizontales : `Chart::horizontalBar()`
