@@ -3,6 +3,7 @@
 ## Non publié
 
 - Logo
+- Documentation : installation et un exemple illustré par type, vérifiés par les tests
 - Site de démo `galbe-lab`, dans un dépôt séparé, pas encore en ligne
 
 ## 0.0.4 - 2026-12-31
