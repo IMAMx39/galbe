@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="Flux" font-family="var(--galbe-font, Georgia, &quot;Times New Roman&quot;, serif)" font-size="12">
+<title>Flux</title>
+<rect width="640" height="320" fill="var(--galbe-background, #FAF6EE)"/>
+<g stroke="var(--galbe-background, #FAF6EE)" stroke-width="1">
+<g fill="var(--galbe-series-1, #B3261E)">
+<path d="M107.81 199V98.2H171.81V199Z"/>
+<path d="M303.09 199V78.04H367.09V199Z"/>
+</g>
+<g fill="var(--galbe-series-2, #222222)">
+<path d="M107.81 199V256.6H171.81V199Z"/>
+<path d="M303.09 199V271H367.09V199Z"/>
+<path d="M498.36 199V213.4H562.36V199Z"/>
+</g>
+<g fill="var(--galbe-series-3, #8C8271)">
+<path d="M107.81 98.2V83.8H171.81V98.2Z"/>
+</g>
+</g>
+<g stroke="var(--galbe-baseline, #222222)" stroke-width="1">
+<line x1="42.18" y1="199" x2="628" y2="199"/>
+</g>
+<g fill="var(--galbe-text, #222222)">
+<text x="139.81" y="78.8" text-anchor="middle">40</text>
+<text x="335.09" y="73.04" text-anchor="middle">
+<title>Partial total: some values are missing</title>34*</text>
+<text x="530.36" y="225.4" text-anchor="middle">
+<title>Partial total: some values are missing</title>-10*</text>
+</g>
+<g fill="var(--galbe-muted-text, #6B645A)">
+<text x="34.18" y="275.2" text-anchor="end">-50</text>
+<text x="34.18" y="203.2" text-anchor="end">0</text>
+<text x="34.18" y="131.2" text-anchor="end">50</text>
+<text x="34.18" y="59.2" text-anchor="end">100</text>
+<text x="139.81" y="308" text-anchor="middle">T1</text>
+<text x="335.09" y="308" text-anchor="middle">T2</text>
+<text x="530.36" y="308" text-anchor="middle">T3</text>
+</g>
+<rect x="12" y="16" width="10" height="10" rx="0" fill="var(--galbe-series-1, #B3261E)"/>
+<rect x="92.58" y="16" width="10" height="10" rx="0" fill="var(--galbe-series-2, #222222)"/>
+<rect x="169.46" y="16" width="10" height="10" rx="0" fill="var(--galbe-series-3, #8C8271)"/>
+<g fill="var(--galbe-text, #222222)">
+<text x="28" y="25.2">Entrées</text>
+<text x="108.58" y="25.2">Sorties</text>
+<text x="185.46" y="25.2">Divers</text>
+</g>
+</svg>

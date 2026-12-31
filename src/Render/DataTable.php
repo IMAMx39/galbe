@@ -1,0 +1,96 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Imamx95\Galbe\Render;
+
+use Imamx95\Galbe\Model\BarChart;
+use Imamx95\Galbe\Model\ChartInterface;
+use Imamx95\Galbe\Model\Dataset;
+use Imamx95\Galbe\Model\NumberFormat;
+use Imamx95\Galbe\Model\Stack;
+
+/**
+ * Data of a chart as a table, with complete labels.
+ *
+ * @internal
+ */
+final readonly class DataTable
+{
+    /**
+     * @param list<string>       $columns header of each column
+     * @param list<list<string>> $rows    cells of each row, the first one being its header
+     */
+    private function __construct(
+        private string $caption,
+        private array $columns,
+        private array $rows,
+    ) {
+    }
+
+    public static function create(ChartInterface $chart, Messages $messages): self
+    {
+        return match (true) {
+            $chart instanceof BarChart && $chart->isStacked() => self::withTotals(self::fromDataset($chart, $chart->data(), $messages), $chart, $messages),
+            $chart instanceof BarChart => self::fromDataset($chart, $chart->data(), $messages),
+            default => throw new \LogicException(\sprintf('Charts of type "%s" have no table.', $chart::class)),
+        };
+    }
+
+    public function draw(Markup $html): void
+    {
+        $html->start('table')->element('caption', $this->caption);
+
+        $html->start('thead')->start('tr');
+        foreach ($this->columns as $column) {
+            $html->element('th', $column, ['scope' => 'col']);
+        }
+        $html->end()->end();
+
+        $html->start('tbody');
+        foreach ($this->rows as $row) {
+            $html->start('tr');
+            foreach ($row as $index => $cell) {
+                0 === $index ? $html->element('th', $cell, ['scope' => 'row']) : $html->element('td', $cell);
+            }
+            $html->end();
+        }
+        $html->end()->end();
+    }
+
+    private static function fromDataset(ChartInterface $chart, Dataset $data, Messages $messages): self
+    {
+        $format = $chart->options()->format;
+        $columns = [$messages->category];
+        foreach ($data->all() as $series) {
+            $columns[] = $series->name;
+        }
+
+        $rows = [];
+        foreach ($data->formattedLabels() as $category => $label) {
+            $row = [$label];
+            foreach ($data->all() as $series) {
+                $row[] = self::cell($format, $series->values[$category] ?? null, $messages);
+            }
+            $rows[] = $row;
+        }
+
+        return new self($chart->options()->title, $columns, $rows);
+    }
+
+    private static function withTotals(self $table, BarChart $chart, Messages $messages): self
+    {
+        $rows = $table->rows;
+        foreach (Stack::fromSeries($chart->data()->series) as $category => $stack) {
+            $total = self::cell($chart->options()->format, $stack->total, $messages);
+            $rows[$category][] = $stack->partial ? $total.' ('.$messages->partial.')' : $total;
+        }
+
+        return new self($table->caption, [...$table->columns, $messages->total], $rows);
+    }
+
+    private static function cell(NumberFormat $format, int|float|null $value, Messages $messages): string
+    {
+        return null === $value ? $messages->missing : $format->format($value);
+    }
+}

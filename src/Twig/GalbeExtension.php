@@ -69,15 +69,10 @@ final class GalbeExtension extends AbstractExtension
 
     private function messages(): Messages
     {
-        $messages = new Messages();
-        if (null === $this->translator) {
-            return $messages;
-        }
+        $translator = $this->translator;
 
-        return new Messages(
-            $this->translator->trans($messages->empty, [], 'galbe'),
-            $this->translator->trans($messages->category, [], 'galbe'),
-            $this->translator->trans($messages->missing, [], 'galbe'),
-        );
+        return null === $translator
+            ? new Messages()
+            : Messages::translated(static fn (string $text): string => $translator->trans($text, [], 'galbe'));
     }
 }

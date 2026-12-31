@@ -22,6 +22,11 @@ interface ChartInterface
     public function validate(): void;
 
     /**
+     * @internal
+     */
+    public function options(): ChartOptions;
+
+    /**
      * Tells whether there is no value to draw.
      *
      * @internal

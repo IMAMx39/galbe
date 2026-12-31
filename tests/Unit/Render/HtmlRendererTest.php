@@ -7,16 +7,16 @@ namespace Imamx95\Galbe\Tests\Unit\Render;
 use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\Chart;
 use Imamx95\Galbe\Model\Format;
+use Imamx95\Galbe\Render\DataTable;
 use Imamx95\Galbe\Render\HtmlRenderer;
 use Imamx95\Galbe\Render\Messages;
 use Imamx95\Galbe\Render\SvgRenderer;
-use Imamx95\Galbe\Render\TableRenderer;
 use Imamx95\Galbe\Theme\Theme;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(HtmlRenderer::class)]
-#[CoversClass(TableRenderer::class)]
+#[CoversClass(DataTable::class)]
 #[CoversClass(SvgRenderer::class)]
 final class HtmlRendererTest extends TestCase
 {
@@ -50,6 +50,16 @@ final class HtmlRendererTest extends TestCase
             .'<tr><th scope="row">'.self::LONG.'</th><td>Manquant</td><td>€50</td></tr></tbody></table></div></figure>',
             self::html($chart, new Messages(category: 'Trimestre', missing: 'Manquant')),
         );
+    }
+
+    public function testTableauDesBarresEmpileesAvecTotaux(): void
+    {
+        $html = self::html(Chart::bar('CA')->labels(['T1', 'T2', 'T3'])->series('A', [1, 2, null])->series('B', [3, null, null])->stacked());
+
+        self::assertStringContainsString('<th scope="col">Total</th>', $html);
+        self::assertStringContainsString('<td>1</td><td>3</td><td>4</td>', $html);
+        self::assertStringContainsString('<td>2</td><td>Missing</td><td>2 (Partial total: some values are missing)</td>', $html);
+        self::assertStringContainsString('<td>Missing</td><td>Missing</td><td>Missing</td>', $html);
     }
 
     public function testTableauVisibleSurDemande(): void

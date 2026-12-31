@@ -6,6 +6,8 @@ namespace Imamx95\Galbe\Tests\Unit\Model;
 
 use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\Chart;
+use Imamx95\Galbe\Model\ChartOptions;
+use Imamx95\Galbe\Model\Dataset;
 use Imamx95\Galbe\Model\Format;
 use Imamx95\Galbe\Model\InvalidChartException;
 use Imamx95\Galbe\Theme\Theme;
@@ -15,6 +17,8 @@ use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Chart::class)]
 #[CoversClass(BarChart::class)]
+#[CoversClass(ChartOptions::class)]
+#[CoversClass(Dataset::class)]
 final class BarChartTest extends TestCase
 {
     public function testConstruitUnGraphiqueComplet(): void
@@ -27,10 +31,10 @@ final class BarChartTest extends TestCase
         $chart->validate();
 
         self::assertSame('CA 2026', $chart->title);
-        self::assertSame(['T1', 'T2'], $chart->labels);
-        self::assertCount(2, $chart->series);
-        self::assertSame('Vente', $chart->series[0]->name);
-        self::assertSame([40, null], $chart->series[1]->values);
+        self::assertSame(['T1', 'T2'], $chart->data()->labels);
+        self::assertCount(2, $chart->data()->series);
+        self::assertSame('Vente', $chart->data()->series[0]->name);
+        self::assertSame([40, null], $chart->data()->series[1]->values);
         self::assertFalse($chart->isEmpty());
     }
 
@@ -40,8 +44,8 @@ final class BarChartTest extends TestCase
         $chart->labels(['T1']);
         $chart->series('Vente', [70]);
 
-        self::assertSame([], $chart->labels);
-        self::assertSame([], $chart->series);
+        self::assertSame([], $chart->data()->labels);
+        self::assertSame([], $chart->data()->series);
     }
 
     public function testFormateLesValeursEtLesDates(): void
@@ -51,14 +55,14 @@ final class BarChartTest extends TestCase
             ->format($format = Format::percent())
             ->series('Vente', [0.5, 1]);
 
-        self::assertSame(['2026', 'Total'], $chart->formattedLabels());
-        self::assertSame($format, $chart->format);
+        self::assertSame(['2026', 'Total'], $chart->data()->formattedLabels());
+        self::assertSame($format, $chart->options()->format);
     }
 
     public function testChoisitUnTheme(): void
     {
-        self::assertNull(Chart::bar('CA')->theme);
-        self::assertSame(Theme::Soft, Chart::bar('CA')->theme(Theme::Soft)->labels(['T1'])->series('Vente', [1])->theme);
+        self::assertNull(Chart::bar('CA')->options()->theme);
+        self::assertSame(Theme::Soft, Chart::bar('CA')->theme(Theme::Soft)->labels(['T1'])->series('Vente', [1])->options()->theme);
     }
 
     public function testOrdreDesAppelsLibre(): void
@@ -141,12 +145,21 @@ final class BarChartTest extends TestCase
         ];
     }
 
+    public function testLesBarresEmpileesAcceptentPlusDeSixSeries(): void
+    {
+        $chart = self::withSeries(7)->stacked();
+        $chart->validate();
+
+        self::assertTrue($chart->isStacked());
+        self::assertTrue($chart->format(Format::percent())->isStacked());
+    }
+
     public function testAccepteSixSeries(): void
     {
         $chart = self::withSeries(6);
         $chart->validate();
 
-        self::assertCount(6, $chart->series);
+        self::assertCount(6, $chart->data()->series);
     }
 
     #[DataProvider('graphiquesVides')]
