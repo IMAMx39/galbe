@@ -44,4 +44,22 @@ final class Chart
     {
         return new LineChart(new ChartOptions($title));
     }
+
+    /**
+     * @param array<int|float|string|null> $values null means "missing value"
+     *
+     * @throws InvalidChartException if the title is empty or if a value is not a number
+     */
+    public static function sparkline(string $title, array $values): SparklineChart
+    {
+        return new SparklineChart(new ChartOptions($title), Series::create($title, $title, $values));
+    }
+
+    /**
+     * @throws InvalidChartException if the title is empty or if the target is not greater than zero
+     */
+    public static function progress(string $title, int|float $value, int|float $target): ProgressChart
+    {
+        return new ProgressChart(new ChartOptions($title), $value, $target);
+    }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Imamx95\Galbe\Twig;
 
+use Imamx95\Galbe\Model\Chart;
 use Imamx95\Galbe\Model\ChartInterface;
 use Imamx95\Galbe\Render\HtmlRenderer;
 use Imamx95\Galbe\Render\Messages;
@@ -31,6 +32,8 @@ final class GalbeExtension extends AbstractExtension
     {
         return [
             new TwigFunction('galbe', $this->render(...), ['is_safe' => ['html']]),
+            new TwigFunction('galbe_sparkline', $this->sparkline(...), ['is_safe' => ['html']]),
+            new TwigFunction('galbe_progress', $this->progress(...), ['is_safe' => ['html']]),
         ];
     }
 
@@ -51,6 +54,19 @@ final class GalbeExtension extends AbstractExtension
         $table = self::choice($options, 'table', self::TABLE, 'hidden');
 
         return $this->renderer->render($chart, new RenderOptions(Size::from($size)), $this->messages(), 'visible' === $table);
+    }
+
+    /**
+     * @param array<int|float|string|null> $values
+     */
+    public function sparkline(array $values, string $title): string
+    {
+        return $this->render(Chart::sparkline($title, $values));
+    }
+
+    public function progress(int|float $value, int|float $target, string $title): string
+    {
+        return $this->render(Chart::progress($title, $value, $target));
     }
 
     /**

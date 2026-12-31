@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 60" width="100%" role="img" aria-label="Objectif" font-family="var(--galbe-font, inherit)" font-size="12">
+<title>Objectif</title>
+<desc>695 / 750 (92.7%)</desc>
+<rect width="640" height="60" fill="var(--galbe-background, #F4F1FE)"/>
+<g fill="var(--galbe-text, #2D2359)" font-size="20.4" font-weight="bold">
+<text x="12" y="28.32">92.7%</text>
+</g>
+<g fill="var(--galbe-muted-text, #665D8C)">
+<text x="628" y="28.32" text-anchor="end">695 / 750</text>
+</g>
+<rect x="12" y="38.4" width="616" height="9.6" rx="4.8" fill="var(--galbe-grid, #DFD8F7)"/>
+<rect x="12" y="38.4" width="570.83" height="9.6" rx="4.8" fill="var(--galbe-series-1, #6A4CE2)"/>
+</svg>

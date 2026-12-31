@@ -223,26 +223,15 @@ final readonly class LineDrawing implements DrawingInterface
     }
 
     /**
-     * Groups of consecutive known values: a missing value interrupts the line.
-     *
      * @return list<non-empty-list<array{float, float}>>
      */
     private function segments(CartesianLayout $layout, Series $series): array
     {
-        $segments = [];
-        $current = [];
+        $points = [];
         foreach ($series->values as $index => $value) {
-            if (null !== $value) {
-                $current[] = [$layout->categories->center($index), $layout->values->position($value)];
-            } elseif ([] !== $current) {
-                $segments[] = $current;
-                $current = [];
-            }
-        }
-        if ([] !== $current) {
-            $segments[] = $current;
+            $points[] = null === $value ? null : [$layout->categories->center($index), $layout->values->position($value)];
         }
 
-        return $segments;
+        return Curve::segments($points);
     }
 }

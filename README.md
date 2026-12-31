@@ -2,7 +2,7 @@
 
 Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript.
 
-> Projet en cours de développement : seules les barres verticales, simples et groupées, sont disponibles.
+> Projet en cours de développement : les 6 types de graphiques sont disponibles, pas encore les versions sombres, l'export et l'interaction.
 
 ## Prérequis
 
@@ -34,6 +34,17 @@ Les couleurs se personnalisent en CSS :
 ```css
 .galbe { --galbe-series-1: #7a1fa2; }
 ```
+
+Types disponibles :
+
+| Type | Création |
+|---|---|
+| Barres verticales, groupées ou empilées | `Chart::bar()`, `stacked()` |
+| Barres horizontales | `Chart::horizontalBar()` |
+| Courbes | `Chart::line()`, `area()`, `smooth()`, `compareTo()`, `startAt()` |
+| Donut | `Chart::donut()`, `centerLabel()` |
+| Sparkline | `Chart::sparkline()` ou `galbe_sparkline([42, 48, 53], 'CA mensuel')` |
+| Progression | `Chart::progress()` ou `galbe_progress(695, 750, 'Objectif annuel')` |
 
 ## Développement
 

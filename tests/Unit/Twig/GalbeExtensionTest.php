@@ -14,6 +14,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 
 #[CoversClass(GalbeExtension::class)]
 final class GalbeExtensionTest extends TestCase
@@ -55,6 +57,25 @@ final class GalbeExtensionTest extends TestCase
         yield 'liste' => [['compact'], 'Unknown option "0"'];
         yield 'taille inconnue' => [['size' => 'huge'], 'Invalid value \'huge\' for the option "size"'];
         yield 'mauvais type' => [['table' => true], 'Invalid value true for the option "table"'];
+    }
+
+    public function testRaccourcis(): void
+    {
+        $extension = self::extension();
+
+        self::assertSame($extension->render(Chart::sparkline('CA', [1, 2])), $extension->sparkline([1, 2], 'CA'));
+        self::assertSame($extension->render(Chart::progress('CA', 695, 750)), $extension->progress(695, 750, 'CA'));
+    }
+
+    public function testLesRaccourcisAcceptentLesDecimauxDeDoctrine(): void
+    {
+        $twig = new Environment(new ArrayLoader(['page' => "{{ galbe_progress('695.5', '750.00', 'CA') }}{{ galbe_sparkline(['1.5', null], 'CA') }}"]));
+        $twig->addExtension(self::extension());
+
+        $html = $twig->render('page');
+
+        self::assertMatchesRegularExpression('~<desc>695[.,]5 / 750 \(~', $html);
+        self::assertMatchesRegularExpression('~<desc>1[.,]5</desc>~', $html);
     }
 
     public function testTraduitLesMessages(): void

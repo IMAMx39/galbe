@@ -24,6 +24,9 @@
             <a href="{{ path('demo', { theme: theme.value, locale: item }) }}"{% if item == locale %} aria-current="true"{% endif %}>{{ item }}</a>
         {% endfor %}
     </nav>
+    <p>
+        Chiffre d'affaires : 53 k€ {{ galbe_sparkline([42, 48, 45, 53], 'Chiffre d\'affaires des quatre derniers mois') }}
+    </p>
     <main>
         {% for item in charts %}
             <section>

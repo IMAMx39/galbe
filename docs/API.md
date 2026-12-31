@@ -1,6 +1,6 @@
 # API publique
 
-Statut : **validée le 31/12/2026**. Disponible à ce jour : les barres verticales simples et groupées, avec `galbe()`. Le reste arrive avec les étapes suivantes de `docs/PLAN.md`. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
+Statut : **validée le 31/12/2026**. Disponible à ce jour : les 6 types, avec `galbe()`, `galbe_sparkline()` et `galbe_progress()`. Le reste (`highlight()`, versions sombres, impression, export) arrive avec les étapes suivantes de `docs/PLAN.md`. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
 
 ## Construire un graphique
 
@@ -102,6 +102,7 @@ final class MyTheme implements ThemeInterface
 
 - `galbe()` accepte aussi les objets sparkline et progression.
 - `galbe_sparkline()` et `galbe_progress()` sont des raccourcis qui créent ces mêmes objets.
+- Ces raccourcis n'ont pas d'options. Pour choisir une taille, un format ou un thème, créer l'objet et passer par `galbe()`.
 - Une option inconnue lève une exception.
 
 ## Exporter

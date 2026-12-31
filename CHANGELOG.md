@@ -26,3 +26,5 @@
 - Barres horizontales : `Chart::horizontalBar()`
 - Donut avec total au centre : `Chart::donut()` et `centerLabel()`
 - Regroupement dans « Autres » au-delà de 6 parts ou séries empilées
+- Sparkline et progression : `Chart::sparkline()`, `Chart::progress()`, `galbe_sparkline()` et `galbe_progress()`
+- État vide annoncé aux lecteurs d'écran

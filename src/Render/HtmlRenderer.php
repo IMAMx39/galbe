@@ -6,11 +6,15 @@ namespace Imamx95\Galbe\Render;
 
 use Imamx95\Galbe\Model\ChartInterface;
 use Imamx95\Galbe\Model\InvalidChartException;
+use Imamx95\Galbe\Model\ProgressChart;
+use Imamx95\Galbe\Model\SparklineChart;
 
 /**
  * Writes a chart for a web page: the SVG, then its data as a table.
  *
- * The table is visually hidden by the stylesheet of the bundle.
+ * The table is visually hidden by the stylesheet of the bundle. A sparkline and
+ * a progress carry their data in their description: their table is only written
+ * when it is visible.
  *
  * @internal
  */
@@ -27,8 +31,13 @@ final readonly class HtmlRenderer
     {
         $svg = $this->svg->render($chart, $options, messages: $messages);
 
+        if ($chart instanceof SparklineChart && !$tableVisible) {
+            return '<span class="galbe galbe-inline">'.$svg.'</span>';
+        }
+
         $table = new Markup();
-        if (!$chart->isEmpty()) {
+        $described = $chart instanceof SparklineChart || $chart instanceof ProgressChart;
+        if (!$chart->isEmpty() && ($tableVisible || !$described)) {
             $table->start('div', ['class' => $tableVisible ? 'galbe-table galbe-table-visible' : 'galbe-table']);
             DataTable::create($chart, $messages)->draw($table);
             $table->end();

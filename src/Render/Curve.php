@@ -16,6 +16,32 @@ final class Curve
     }
 
     /**
+     * Groups of consecutive known points: a missing value interrupts the line.
+     *
+     * @param list<array{float, float}|null> $points
+     *
+     * @return list<non-empty-list<array{float, float}>>
+     */
+    public static function segments(array $points): array
+    {
+        $segments = [];
+        $current = [];
+        foreach ($points as $point) {
+            if (null !== $point) {
+                $current[] = $point;
+            } elseif ([] !== $current) {
+                $segments[] = $current;
+                $current = [];
+            }
+        }
+        if ([] !== $current) {
+            $segments[] = $current;
+        }
+
+        return $segments;
+    }
+
+    /**
      * @param non-empty-list<array{float, float}> $points
      */
     public static function path(array $points, bool $smooth): string
