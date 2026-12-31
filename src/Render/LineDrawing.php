@@ -22,6 +22,7 @@ final readonly class LineDrawing implements DrawingInterface
 {
     private const GAP = 8.0;
     private const DASHES = '2 4';
+    private const HIGHLIGHT_RADIUS = 2.25;
 
     /** Largest share of the width given to the labels at the end of the lines. */
     private const MAX_END_LABEL_WIDTH = 0.25;
@@ -64,6 +65,7 @@ final readonly class LineDrawing implements DrawingInterface
         }
         $this->canvas->baseline($layout, $baseline);
         $this->drawLines($layout);
+        $this->drawHighlight($layout);
         $this->canvas->texts([...$layout->ticks, ...$layout->labels], $this->canvas->palette->mutedText());
         if (null !== $labels && null !== $centers) {
             $this->drawEndLabels($layout, $labels, $centers);
@@ -169,12 +171,14 @@ final readonly class LineDrawing implements DrawingInterface
     private function drawEndLabels(CartesianLayout $layout, array $labels, array $centers): void
     {
         $x = $layout->right + self::GAP;
+        // This label is the last value of a single line, which may be the highlighted one.
+        $bold = 1 === \count($this->all) && null !== $this->chart->data()->highlight && $this->chart->data()->highlight === $this->all[0]->lastKnownIndex();
         $texts = [];
         foreach ($labels as $index => $label) {
             if (\count($this->all) > 1) {
                 $this->canvas->swatch($x, $centers[$index] - Legend::SWATCH / 2, $this->color($index), $index >= \count($this->chart->data()->series));
             }
-            $texts[] = new Text($label, $x + $this->endLabelOffset(), Text::centeredBaseline($centers[$index], $this->canvas->fontSize));
+            $texts[] = new Text($label, $x + $this->endLabelOffset(), Text::centeredBaseline($centers[$index], $this->canvas->fontSize), bold: $bold);
         }
         $this->canvas->texts($texts, $this->canvas->palette->text());
     }
@@ -205,6 +209,7 @@ final readonly class LineDrawing implements DrawingInterface
                 'stroke-width' => $width,
                 'stroke-linejoin' => 'round',
                 'stroke-dasharray' => $index < \count($this->chart->data()->series) ? null : self::DASHES,
+                ...(null === $this->chart->data()->highlight ? [] : $this->canvas->faded(\count($this->all) > 1, 'stroke')),
             ]);
             foreach ($this->segments($layout, $series) as $points) {
                 if (1 === \count($points)) {
@@ -220,6 +225,52 @@ final readonly class LineDrawing implements DrawingInterface
                 $svg->empty('circle', ['cx' => $x, 'cy' => $y, 'r' => $width * 1.75, 'fill' => $color]);
             }
         }
+    }
+
+    /**
+     * Marks the values of the highlighted category. The value is written for a
+     * single line only: several ones could overlap.
+     */
+    private function drawHighlight(CartesianLayout $layout): void
+    {
+        $category = $this->chart->data()->highlight;
+        if (null === $category) {
+            return;
+        }
+
+        $x = $layout->categories->center($category);
+        foreach ($this->chart->data()->series as $index => $series) {
+            $value = $series->values[$category] ?? null;
+            if (null === $value) {
+                continue;
+            }
+            $y = $layout->values->position($value);
+            $this->canvas->svg->empty('circle', [
+                'cx' => $x,
+                'cy' => $y,
+                'r' => $this->canvas->theme->lineWidth * self::HIGHLIGHT_RADIUS,
+                'fill' => $this->color($index),
+                'stroke' => $this->canvas->palette->background(),
+                'stroke-width' => 1.5,
+            ]);
+            if (1 === \count($this->all) && $category !== $series->lastKnownIndex()) {
+                $this->drawHighlightedValue($layout, $x, $y, $this->chart->options()->format->format($value));
+            }
+        }
+    }
+
+    private function drawHighlightedValue(CartesianLayout $layout, float $x, float $y, string $value): void
+    {
+        $fontSize = $this->canvas->fontSize;
+        $half = TextMeasurer::width($value, $fontSize) / 2;
+        $above = $y - self::GAP;
+        $this->canvas->texts([new Text(
+            $value,
+            max($layout->left + $half, min($layout->right - $half, $x)),
+            $above - $fontSize < CartesianLayout::PADDING ? $y + self::GAP + $fontSize : $above,
+            'middle',
+            bold: true,
+        )], $this->canvas->palette->text());
     }
 
     /**

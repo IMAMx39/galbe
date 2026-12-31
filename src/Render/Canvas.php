@@ -16,6 +16,12 @@ use Imamx95\Galbe\Theme\ThemeDefinition;
  */
 final readonly class Canvas
 {
+    /** Opacity of a mark that gives way to the highlighted one. */
+    private const FADED = 0.35;
+
+    /** A gray mark stays readable on the background. */
+    private const GRAYED = 0.7;
+
     public float $fontSize;
 
     public function __construct(
@@ -44,6 +50,7 @@ final readonly class Canvas
                 'x' => $text->x,
                 'y' => $text->y,
                 'text-anchor' => 'start' === $text->anchor ? null : $text->anchor,
+                'font-weight' => $text->bold ? 'bold' : null,
             ]);
             if (null !== $text->full) {
                 $this->svg->element('title', $text->full);
@@ -51,6 +58,30 @@ final readonly class Canvas
             $this->svg->text($text->content)->end();
         }
         $this->svg->end();
+    }
+
+    /**
+     * Attributes of a mark that gives way to the highlighted one.
+     *
+     * It keeps its color, unless the theme grays the others and the color carries no information.
+     *
+     * @param 'fill'|'stroke' $paint
+     *
+     * @return array<string, string|float>
+     */
+    public function faded(bool $colorIsUseful, string $paint = 'fill'): array
+    {
+        return !$colorIsUseful && $this->theme->mutesOthers
+            ? [$paint => $this->palette->mutedText(), 'opacity' => self::GRAYED]
+            : ['opacity' => self::FADED];
+    }
+
+    /**
+     * Light track behind a bar, which shows the whole scale.
+     */
+    public function track(string $path): void
+    {
+        $this->svg->empty('path', ['d' => $path, 'fill' => $this->palette->grid()]);
     }
 
     /**

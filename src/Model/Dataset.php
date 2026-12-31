@@ -18,12 +18,14 @@ final readonly class Dataset
      * @param list<string|\DateTimeImmutable> $labels
      * @param list<Series>                    $series
      * @param Series|null                     $comparison reference series, drawn apart from the others
+     * @param int|null                        $highlight  position of the category to emphasize
      */
     public function __construct(
         public array $labels = [],
         private ?DateFormat $labelFormat = null,
         public array $series = [],
         public ?Series $comparison = null,
+        public ?int $highlight = null,
     ) {
     }
 
@@ -34,7 +36,7 @@ final readonly class Dataset
      */
     public function withLabels(string $chartTitle, array $labels, ?DateFormat $format): self
     {
-        return new self(Labels::normalize($chartTitle, $labels, null !== $format), $format, $this->series, $this->comparison);
+        return new self(Labels::normalize($chartTitle, $labels, null !== $format), $format, $this->series, $this->comparison, $this->highlight);
     }
 
     /**
@@ -44,7 +46,7 @@ final readonly class Dataset
      */
     public function withSeries(string $chartTitle, string $name, array $values): self
     {
-        return new self($this->labels, $this->labelFormat, [...$this->series, $this->create($chartTitle, $name, $values)], $this->comparison);
+        return new self($this->labels, $this->labelFormat, [...$this->series, $this->create($chartTitle, $name, $values)], $this->comparison, $this->highlight);
     }
 
     /**
@@ -58,7 +60,19 @@ final readonly class Dataset
             throw new InvalidChartException(\sprintf('Chart "%s": only one comparison is accepted, "%s" is already set.', $chartTitle, $this->comparison->name));
         }
 
-        return new self($this->labels, $this->labelFormat, $this->series, $this->create($chartTitle, $name, $values));
+        return new self($this->labels, $this->labelFormat, $this->series, $this->create($chartTitle, $name, $values), $this->highlight);
+    }
+
+    /**
+     * @throws InvalidChartException
+     */
+    public function withHighlight(string $chartTitle, int $index): self
+    {
+        if ($index < 0) {
+            throw new InvalidChartException(\sprintf('Chart "%s": the highlighted position starts at 0, %d given.', $chartTitle, $index));
+        }
+
+        return new self($this->labels, $this->labelFormat, $this->series, $this->comparison, $index);
     }
 
     /**
@@ -129,6 +143,18 @@ final readonly class Dataset
         if (\count($this->labels) !== $length) {
             throw new InvalidChartException(\sprintf('Chart "%s": %d label(s) given for %d value(s) in series "%s".', $chartTitle, \count($this->labels), $length, $first->name));
         }
+
+        if ($this->highlight >= $length) {
+            throw new InvalidChartException(\sprintf('Chart "%s": position %d cannot be highlighted, the last one is %d.', $chartTitle, $this->highlight, $length - 1));
+        }
+    }
+
+    /**
+     * Whether a category gives way to the highlighted one.
+     */
+    public function isFaded(int $category): bool
+    {
+        return null !== $this->highlight && $this->highlight !== $category;
     }
 
     /**

@@ -8,6 +8,7 @@ use Imamx95\Galbe\Layout\CartesianLayout;
 use Imamx95\Galbe\Layout\Text;
 use Imamx95\Galbe\Layout\TextMeasurer;
 use Imamx95\Galbe\Model\BarChart;
+use Imamx95\Galbe\Model\Dataset;
 use Imamx95\Galbe\Model\NumberFormat;
 use Imamx95\Galbe\Model\Others;
 use Imamx95\Galbe\Model\Series;
@@ -35,10 +36,11 @@ final readonly class StackedBarDrawing implements DrawingInterface
     /** @var list<Stack> before grouping, which would hide missing values */
     private array $totals;
     private NumberFormat $format;
+    private Dataset $data;
 
     public function __construct(BarChart $chart, private Canvas $canvas)
     {
-        $data = $chart->data();
+        $this->data = $data = $chart->data();
         $this->labels = $data->formattedLabels();
         $drawn = self::group($data->series, $canvas->messages->others);
         $this->names = array_map(static fn (Series $series): string => $series->name, $drawn);
@@ -136,6 +138,14 @@ final readonly class StackedBarDrawing implements DrawingInterface
         $svg = $this->canvas->svg;
         $width = min($layout->categories->bandWidth, GroupedBarDrawing::MAX_BAR_WIDTH);
 
+        $faded = $this->canvas->faded(\count($this->names) > 1);
+
+        foreach ($this->canvas->theme->barTrack ? $this->totals : [] as $category => $stack) {
+            if (null !== $stack->total) {
+                $this->canvas->track(Bar::vertical($layout->categories->center($category) - $width / 2, $width, $layout->bottom, $layout->top, $this->canvas->theme->barRadius));
+            }
+        }
+
         // An outline in the background color separates two segments of similar colors.
         $svg->start('g', ['stroke' => $this->canvas->palette->background(), 'stroke-width' => 1]);
         foreach (array_keys($this->names) as $index) {
@@ -149,7 +159,7 @@ final readonly class StackedBarDrawing implements DrawingInterface
                         $layout->values->position($segment->from),
                         $layout->values->position($segment->to),
                         $segment->outer ? $this->canvas->theme->barRadius : 0.0,
-                    )]);
+                    )] + ($this->data->isFaded($category) ? $faded : []));
                 }
             }
             $svg->end();
@@ -173,6 +183,7 @@ final readonly class StackedBarDrawing implements DrawingInterface
                 $below ? $y + $this->canvas->fontSize : $y - GroupedBarDrawing::VALUE_GAP,
                 'middle',
                 $total->partial ? $this->canvas->messages->partial : null,
+                $category === $this->data->highlight,
             );
         }
         $this->canvas->texts($texts, $this->canvas->palette->text());

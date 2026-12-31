@@ -7,6 +7,7 @@ namespace Imamx95\Galbe\Render;
 use Imamx95\Galbe\Layout\CartesianLayout;
 use Imamx95\Galbe\Layout\Text;
 use Imamx95\Galbe\Layout\TextMeasurer;
+use Imamx95\Galbe\Model\Dataset;
 use Imamx95\Galbe\Model\HorizontalBarChart;
 use Imamx95\Galbe\Scale\CategoryScale;
 
@@ -28,6 +29,8 @@ final readonly class HorizontalBarDrawing implements DrawingInterface
     private const MIN_ROW_HEIGHT = 1.8;
     private const MAX_LABEL_WIDTH = 0.35;
 
+    private Dataset $data;
+
     /** @var list<string> */
     private array $labels;
 
@@ -40,6 +43,7 @@ final readonly class HorizontalBarDrawing implements DrawingInterface
     public function __construct(HorizontalBarChart $chart, private Canvas $canvas)
     {
         $format = $chart->options()->format;
+        $this->data = $chart->data();
         $this->labels = $chart->data()->formattedLabels();
         $this->values = $chart->data()->values();
         $this->texts = array_map(static fn (int|float|null $value): ?string => null === $value ? null : $format->format($value), $this->values);
@@ -75,6 +79,7 @@ final readonly class HorizontalBarDrawing implements DrawingInterface
         $height = min($rows->bandWidth, self::MAX_BAR_HEIGHT);
         $zero = $position(0.0);
 
+        $faded = $this->canvas->faded(false);
         $labels = $texts = [];
         $svg->start('g', ['fill' => $this->canvas->palette->series(0)]);
         foreach ($this->values as $index => $value) {
@@ -87,12 +92,16 @@ final readonly class HorizontalBarDrawing implements DrawingInterface
                 continue;
             }
             $end = $position((float) $value);
+            $bold = $index === $this->data->highlight;
+            if ($this->canvas->theme->barTrack) {
+                $this->canvas->track(Bar::horizontal($center - $height / 2, $height, $left, $right, $this->canvas->theme->barRadius));
+            }
             if (0.0 !== (float) $value) {
-                $svg->empty('path', ['d' => Bar::horizontal($center - $height / 2, $height, $zero, $end, $this->canvas->theme->barRadius)]);
+                $svg->empty('path', ['d' => Bar::horizontal($center - $height / 2, $height, $zero, $end, $this->canvas->theme->barRadius)] + ($this->data->isFaded($index) ? $faded : []));
             }
             $texts[] = $value < 0
-                ? new Text($this->texts[$index], $end - self::VALUE_GAP, $baseline, 'end')
-                : new Text($this->texts[$index], $end + self::VALUE_GAP, $baseline);
+                ? new Text($this->texts[$index], $end - self::VALUE_GAP, $baseline, 'end', bold: $bold)
+                : new Text($this->texts[$index], $end + self::VALUE_GAP, $baseline, bold: $bold);
         }
         $svg->end();
 

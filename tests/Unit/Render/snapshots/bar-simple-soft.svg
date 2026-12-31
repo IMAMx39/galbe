@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="Résultat" font-family="var(--galbe-font, inherit)" font-size="12">
 <title>Résultat</title>
 <rect width="640" height="320" fill="var(--galbe-background, #F4F1FE)"/>
+<path d="M100.38 271V37Q100.38 29 108.38 29H156.38Q164.38 29 164.38 37V271Z" fill="var(--galbe-grid, #DFD8F7)"/>
+<path d="M241.99 271V37Q241.99 29 249.99 29H297.99Q305.99 29 305.99 37V271Z" fill="var(--galbe-grid, #DFD8F7)"/>
+<path d="M525.2 271V37Q525.2 29 533.2 29H581.2Q589.2 29 589.2 37V271Z" fill="var(--galbe-grid, #DFD8F7)"/>
 <g fill="var(--galbe-series-1, #6A4CE2)">
 <path d="M100.38 210.5V145.9Q100.38 137.9 108.38 137.9H156.38Q164.38 137.9 164.38 145.9V210.5Z"/>
 <path d="M241.99 210.5V250.9Q241.99 258.9 249.99 258.9H297.99Q305.99 258.9 305.99 250.9V210.5Z"/>
