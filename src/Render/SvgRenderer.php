@@ -52,6 +52,9 @@ final readonly class SvgRenderer
             'font-size' => $options->size->fontSize(),
         ]);
         $svg->element('title', $chart->title);
+        if (null !== $chart->description) {
+            $svg->element('desc', $chart->description);
+        }
         $svg->empty('rect', ['width' => $width, 'height' => $height, 'fill' => $palette->background()]);
 
         if ($chart->isEmpty()) {
