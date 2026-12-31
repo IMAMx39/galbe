@@ -9,9 +9,11 @@
     ],
     "require": {
         "php": ">=8.2",
+        "ext-intl": "*",
         "symfony/config": "^7.4|^8.0",
         "symfony/dependency-injection": "^7.4|^8.0",
         "symfony/http-kernel": "^7.4|^8.0",
+        "symfony/translation-contracts": "^3.0",
         "symfony/twig-bundle": "^7.4|^8.0",
         "twig/twig": "^3.15"
     },
