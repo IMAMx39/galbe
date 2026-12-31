@@ -20,3 +20,4 @@
 - État vide, avec `emptyMessage()`
 - Accessibilité : titre, `description()` et tableau de données équivalent
 - Fonction Twig `galbe()`, feuille de style du bundle et traductions en français et en anglais
+- Page de démonstration locale : `composer demo`

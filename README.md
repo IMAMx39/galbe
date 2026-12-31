@@ -2,11 +2,38 @@
 
 Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript.
 
-> Projet en cours de développement : le bundle s'installe et lit sa configuration, mais n'affiche encore aucun graphique.
+> Projet en cours de développement : seules les barres verticales, simples et groupées, sont disponibles.
 
 ## Prérequis
 
 PHP 8.2 ou plus avec l'extension `intl`, Symfony 7.4 ou 8.x.
+
+## Utilisation
+
+```php
+use Imamx95\Galbe\Model\Chart;
+use Imamx95\Galbe\Model\Format;
+
+$chart = Chart::bar('Chiffre d\'affaires 2026')
+    ->labels(['T1', 'T2', 'T3', 'T4'])
+    ->series('Vente', [70000, 84000, 86000, 110000])
+    ->series('Service', [40000, 50000, null, 64000])
+    ->format(Format::currency('EUR', compact: true));
+```
+
+```twig
+<link rel="stylesheet" href="{{ asset('bundles/galbe/galbe.css') }}">
+
+{{ galbe(chart, { size: 'standard', table: 'visible' }) }}
+```
+
+La feuille de style masque visuellement le tableau de données, qui reste lu par les lecteurs d'écran. Choisir `size: 'compact'` pour les emplacements étroits et les mobiles.
+
+Les couleurs se personnalisent en CSS :
+
+```css
+.galbe { --galbe-series-1: #7a1fa2; }
+```
 
 ## Développement
 
@@ -14,6 +41,7 @@ PHP 8.2 ou plus avec l'extension `intl`, Symfony 7.4 ou 8.x.
 composer install
 composer cs:fix
 composer qa
+composer demo # http://localhost:8000
 ```
 
 ## Documentation
