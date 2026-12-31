@@ -16,6 +16,7 @@ use Imamx95\Galbe\Model\LineChart;
 use Imamx95\Galbe\Model\ProgressChart;
 use Imamx95\Galbe\Model\SparklineChart;
 use Imamx95\Galbe\Theme\Theme;
+use Imamx95\Galbe\Theme\ThemeDefinition;
 use Imamx95\Galbe\Theme\ThemeInterface;
 
 /**
@@ -27,6 +28,9 @@ final readonly class SvgRenderer
 {
     /** A longer list would be tedious to listen to. */
     private const MAX_DESCRIBED_VALUES = 12;
+
+    /** Characters of the number formats that the standard fonts of PDF engines lack: thin spaces and the minus sign. */
+    private const COMMON_CHARACTERS = ["\u{202F}" => "\u{A0}", "\u{2009}" => "\u{A0}", "\u{2212}" => '-'];
 
     public function __construct(private ThemeInterface $defaultTheme)
     {
@@ -44,8 +48,11 @@ final readonly class SvgRenderer
         $light = $chosen->definition();
         $dark = $chosen instanceof Theme ? $chosen->dark() : $light;
         $theme = $options->dark || Mode::Dark === $screen ? $dark : $light;
+        if ($options->print) {
+            $theme = $dark = self::blackAndWhite($light);
+        }
         $palette = new Palette($theme, null !== $screen, Mode::Auto === $screen ? $dark : null);
-        $canvas = new Canvas($theme, $palette, $options->size, $messages);
+        $canvas = new Canvas($theme, $palette, $options->size, $messages, $options->print);
         $chart->validate();
         $drawing = $chart->isEmpty() ? null : self::drawing($chart, $canvas);
 
@@ -85,7 +92,29 @@ final readonly class SvgRenderer
             }
         }
 
-        return $svg->end()->toString();
+        $written = $svg->end()->toString();
+
+        return null === $screen ? strtr($written, self::COMMON_CHARACTERS) : $written;
+    }
+
+    /**
+     * Keeps the font and the shapes that stay readable without colors.
+     */
+    private static function blackAndWhite(ThemeDefinition $theme): ThemeDefinition
+    {
+        return new ThemeDefinition(
+            background: '#FFFFFF',
+            text: '#000000',
+            mutedText: '#333333',
+            grid: '#CCCCCC',
+            baseline: '#000000',
+            series: ['#000000'],
+            fontFamily: $theme->fontFamily,
+            showGrid: $theme->showGrid,
+            lineWidth: $theme->lineWidth,
+            smoothLines: $theme->smoothLines,
+            donutThickness: $theme->donutThickness,
+        );
     }
 
     private static function drawing(ChartInterface $chart, Canvas $canvas): DrawingInterface

@@ -153,13 +153,13 @@ final readonly class StackedBarDrawing implements DrawingInterface
             foreach ($this->stacks as $category => $stack) {
                 $segment = $stack->segments[$index];
                 if (null !== $segment) {
-                    $svg->empty('path', ['d' => Bar::vertical(
+                    $this->canvas->shape(Bar::vertical(
                         $layout->categories->center($category) - $width / 2,
                         $width,
                         $layout->values->position($segment->from),
                         $layout->values->position($segment->to),
                         $segment->outer ? $this->canvas->theme->barRadius : 0.0,
-                    )] + ($this->data->isFaded($category) ? $faded : []));
+                    ), $index, $this->data->isFaded($category) ? $faded : []);
                 }
             }
             $svg->end();

@@ -97,7 +97,7 @@ final readonly class HorizontalBarDrawing implements DrawingInterface
                 $this->canvas->track(Bar::horizontal($center - $height / 2, $height, $left, $right, $this->canvas->theme->barRadius));
             }
             if (0.0 !== (float) $value) {
-                $svg->empty('path', ['d' => Bar::horizontal($center - $height / 2, $height, $zero, $end, $this->canvas->theme->barRadius)] + ($this->data->isFaded($index) ? $faded : []));
+                $this->canvas->shape(Bar::horizontal($center - $height / 2, $height, $zero, $end, $this->canvas->theme->barRadius), 0, $this->data->isFaded($index) ? $faded : []);
             }
             $texts[] = $value < 0
                 ? new Text($this->texts[$index], $end - self::VALUE_GAP, $baseline, 'end', bold: $bold)

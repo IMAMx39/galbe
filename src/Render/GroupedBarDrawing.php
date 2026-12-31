@@ -128,13 +128,13 @@ final readonly class GroupedBarDrawing implements DrawingInterface
             foreach ($series->values as $category => $value) {
                 if (null !== $value && 0.0 !== (float) $value) {
                     $group = $this->group($layout, $category);
-                    $svg->empty('path', ['d' => Bar::vertical(
+                    $this->canvas->shape(Bar::vertical(
                         $group->position($index),
                         $group->bandWidth,
                         $zero,
                         $layout->values->position($value),
                         $this->canvas->theme->barRadius,
-                    )] + ($this->data->isFaded($category) ? $faded : []));
+                    ), $index, $this->data->isFaded($category) ? $faded : []);
                 }
             }
             $svg->end();

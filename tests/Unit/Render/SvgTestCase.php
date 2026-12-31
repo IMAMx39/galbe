@@ -34,8 +34,13 @@ abstract class SvgTestCase extends TestCase
      */
     protected static function assertMatchesSnapshot(string $name, ChartInterface $chart): void
     {
+        self::assertSvgMatchesSnapshot($name, self::svg($chart));
+    }
+
+    protected static function assertSvgMatchesSnapshot(string $name, string $svg): void
+    {
         $file = __DIR__.'/snapshots/'.$name.'.svg';
-        $svg = str_replace('><', ">\n<", self::svg($chart))."\n";
+        $svg = str_replace('><', ">\n<", $svg)."\n";
         if (false !== getenv('UPDATE_SNAPSHOTS')) {
             file_put_contents($file, $svg);
         }

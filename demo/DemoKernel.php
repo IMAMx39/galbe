@@ -102,7 +102,7 @@ final class DemoKernel extends Kernel
         }
 
         $charts = [
-            [Chart::bar('Chiffre d\'affaires 2026')->labels(['T1', 'T2', 'T3', 'T4'])->series('Vente', [70000, 84000, 86000, 110000])->format($compact)->description('En hausse sur les quatre trimestres.'), ['table' => 'visible']],
+            [Chart::bar('Chiffre d\'affaires 2026')->labels(['T1', 'T2', 'T3', 'T4'])->series('Vente', [70000, 84000, 86000, 110000])->format($compact)->highlight(3)->description('En hausse sur les quatre trimestres.'), ['table' => 'visible']],
             [Chart::bar('Vente et service, une valeur manquante')->labels(['T1', 'T2', 'T3', 'T4'])->series('Vente', [70, 84, 86, 110])->series('Service', [40, 50, null, 64]), ['table' => 'visible']],
             [Chart::bar('Vente et service empilés')->labels(['T1', 'T2', 'T3', 'T4'])->series('Vente', [70, 84, 86, 110])->series('Service', [40, 50, null, 64])->stacked(), []],
             [Chart::line('Chiffre d\'affaires mensuel comparé à 2025')->labels($months)->series('2026', [42000, 48000, 45000, 53000, 61000, 58000])->compareTo('2025', [38000, 40000, 41000, 45000, 44000, 50000])->format($compact), []],

@@ -54,8 +54,9 @@ final class DonutDrawingTest extends SvgTestCase
         foreach ([[5], [0, 5, 0]] as $values) {
             $xpath = self::xpath(self::svg(self::donut($values)));
 
-            self::assertCount(1, self::all($xpath, '//s:circle'));
-            self::assertCount(0, self::all($xpath, '//s:path'));
+            $rings = self::all($xpath, '//s:path');
+            self::assertCount(1, $rings);
+            self::assertSame(2, substr_count($rings[0]->getAttribute('d'), 'Z'), 'Deux cercles : le bord et le trou.');
         }
     }
 

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="CA" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<title>CA</title>
+<rect width="640" height="320" fill="#FFFFFF"/>
+<g stroke="#CCCCCC" stroke-width="1">
+<line x1="34.78" y1="198" x2="569.57" y2="198"/>
+<line x1="34.78" y1="108" x2="569.57" y2="108"/>
+<line x1="34.78" y1="18" x2="569.57" y2="18"/>
+</g>
+<g stroke="#000000" stroke-width="1">
+<line x1="34.78" y1="288" x2="569.57" y2="288"/>
+</g>
+<g fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="round" stroke-dasharray="2 4" opacity="0.35">
+<path d="M123.91 270L302.18 252L480.44 234"/>
+</g>
+<g fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" opacity="0.35">
+</g>
+<circle cx="123.91" cy="180" r="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<circle cx="480.44" cy="72" r="3" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<g fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" opacity="0.35">
+</g>
+<path d="M120.91 195H126.91V201H120.91Z" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<path d="M477.44 105H483.44V111H477.44Z" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<g fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" opacity="0.35">
+</g>
+<path d="M123.91 211.8L128.11 216L123.91 220.2L119.71 216Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<path d="M480.44 139.8L484.64 144L480.44 148.2L476.24 144Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<g fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" opacity="0.35">
+</g>
+<path d="M123.91 230.4L127.51 237H120.31Z" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<path d="M480.44 176.4L484.04 183H476.84Z" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<g fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" opacity="0.35">
+</g>
+<path d="M120.91 249H126.91V255H120.91Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<path d="M477.44 213H483.44V219H477.44Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<g fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" opacity="0.35">
+</g>
+<circle cx="123.91" cy="270" r="3" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<circle cx="480.44" cy="252" r="3" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<circle cx="123.91" cy="270" r="4.8" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<path d="M119.11 247.2H128.71V256.8H119.11Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<path d="M123.91 228.24L129.67 238.8H118.15Z" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<path d="M123.91 209.28L130.63 216L123.91 222.72L117.19 216Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<path d="M119.11 193.2H128.71V202.8H119.11Z" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<circle cx="123.91" cy="180" r="4.8" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<g fill="#333333">
+<text x="26.78" y="292.2" text-anchor="end">0</text>
+<text x="26.78" y="202.2" text-anchor="end">5</text>
+<text x="26.78" y="112.2" text-anchor="end">10</text>
+<text x="26.78" y="22.2" text-anchor="end">15</text>
+<text x="123.91" y="308" text-anchor="middle">A</text>
+<text x="302.18" y="308" text-anchor="middle">B</text>
+<text x="480.44" y="308" text-anchor="middle">C</text>
+</g>
+<circle cx="582.57" cy="252" r="3.5" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<path d="M579.07 212.5H586.07V219.5H579.07Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<path d="M582.57 175.8L586.77 183.5H578.37Z" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<path d="M582.57 139.1L587.47 144L582.57 148.9L577.67 144Z" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<path d="M579.07 104.5H586.07V111.5H579.07Z" fill="#000000" stroke="#000000" stroke-width="1.5"/>
+<circle cx="582.57" cy="72" r="3.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+<line x1="577.57" y1="234" x2="587.57" y2="234" stroke="#333333" stroke-width="2" stroke-dasharray="2 2"/>
+<g fill="#000000">
+<text x="591.57" y="256.2">S1</text>
+<text x="591.57" y="220.2">S2</text>
+<text x="591.57" y="184.2">S3</text>
+<text x="591.57" y="148.2">S4</text>
+<text x="591.57" y="112.2">S5</text>
+<text x="591.57" y="76.2">S6</text>
+<text x="591.57" y="238.2">Avant</text>
+</g>
+</svg>

@@ -75,29 +75,31 @@ final readonly class DonutDrawing implements DrawingInterface
             if ($part->share <= 0) {
                 continue;
             }
-            $color = $this->canvas->palette->series($index);
-            if (1 === $visible) {
-                // An arc cannot make a full turn: its two ends would be the same point.
-                $svg->empty('circle', ['cx' => $x, 'cy' => $y, 'r' => $radius, 'stroke' => $color] + ($part->faded ? $this->canvas->faded(true) : []));
-            } else {
-                // A tiny part keeps its width: the gap would erase it.
-                $margin = $sweep > 3 * $gap ? $gap / 2 : 0.0;
-                $start = $angle + $margin;
-                $end = $angle + $sweep - $margin;
-                $svg->empty('path', ($part->faded ? $this->canvas->faded(true) : []) + [
-                    'd' => \sprintf(
-                        'M%s %sA%s %s 0 %d 1 %s %s',
-                        Markup::number($x + $radius * cos($start)),
-                        Markup::number($y + $radius * sin($start)),
-                        Markup::number($radius),
-                        Markup::number($radius),
-                        $end - $start > \M_PI ? 1 : 0,
-                        Markup::number($x + $radius * cos($end)),
-                        Markup::number($y + $radius * sin($end)),
-                    ),
-                    'stroke' => $color,
-                ]);
+            // A stroked arc cannot make a full turn: a single part is a filled ring.
+            if ($this->canvas->print || 1 === $visible) {
+                $sector = new RingSector($x, $y, $outerRadius - $thickness, $outerRadius, $angle, 1 === $visible ? 2 * \M_PI : $sweep);
+                $this->canvas->shape($sector, $index, ['fill' => $this->canvas->palette->series($index), 'stroke' => 'none'] + ($part->faded ? $this->canvas->faded(true) : []));
+                $angle += $sweep;
+                continue;
             }
+            $color = $this->canvas->palette->series($index);
+            // A tiny part keeps its width: the gap would erase it.
+            $margin = $sweep > 3 * $gap ? $gap / 2 : 0.0;
+            $start = $angle + $margin;
+            $end = $angle + $sweep - $margin;
+            $svg->empty('path', ($part->faded ? $this->canvas->faded(true) : []) + [
+                'd' => \sprintf(
+                    'M%s %sA%s %s 0 %d 1 %s %s',
+                    Markup::number($x + $radius * cos($start)),
+                    Markup::number($y + $radius * sin($start)),
+                    Markup::number($radius),
+                    Markup::number($radius),
+                    $end - $start > \M_PI ? 1 : 0,
+                    Markup::number($x + $radius * cos($end)),
+                    Markup::number($y + $radius * sin($end)),
+                ),
+                'stroke' => $color,
+            ]);
             $angle += $sweep;
         }
         $svg->end();
@@ -145,7 +147,7 @@ final readonly class DonutDrawing implements DrawingInterface
             $baseline = Text::centeredBaseline($middle, $fontSize);
             $bold = $highlighted && !$part->faded;
             $name = TextMeasurer::truncate($part->name, $nameWidth, $fontSize);
-            $this->canvas->swatch($x, $middle - Legend::SWATCH / 2, $this->canvas->palette->series($index));
+            $this->canvas->swatch($x, $middle - Legend::SWATCH / 2, $this->canvas->palette->series($index), $index);
             $texts[] = new Text($name, $x + Legend::SWATCH + self::SWATCH_GAP, $baseline, full: $name === $part->name ? null : $part->name, bold: $bold);
             $texts[] = new Text($shares[$index], $right, $baseline, 'end', bold: $bold);
         }
