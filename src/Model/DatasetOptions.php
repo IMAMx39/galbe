@@ -39,6 +39,18 @@ trait DatasetOptions
     }
 
     /**
+     * Emphasizes one category and fades the others.
+     *
+     * @param int $index position of the category, starting at 0
+     *
+     * @throws InvalidChartException
+     */
+    public function highlight(int $index): self
+    {
+        return $this->withData($this->data->withHighlight($this->title, $index));
+    }
+
+    /**
      * @internal
      */
     public function data(): Dataset

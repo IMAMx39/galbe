@@ -21,6 +21,7 @@ final readonly class Text
         public float $y,
         public string $anchor = 'start',
         public ?string $full = null,
+        public bool $bold = false,
     ) {
     }
 

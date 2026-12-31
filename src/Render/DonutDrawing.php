@@ -78,13 +78,13 @@ final readonly class DonutDrawing implements DrawingInterface
             $color = $this->canvas->palette->series($index);
             if (1 === $visible) {
                 // An arc cannot make a full turn: its two ends would be the same point.
-                $svg->empty('circle', ['cx' => $x, 'cy' => $y, 'r' => $radius, 'stroke' => $color]);
+                $svg->empty('circle', ['cx' => $x, 'cy' => $y, 'r' => $radius, 'stroke' => $color] + ($part->faded ? $this->canvas->faded(true) : []));
             } else {
                 // A tiny part keeps its width: the gap would erase it.
                 $margin = $sweep > 3 * $gap ? $gap / 2 : 0.0;
                 $start = $angle + $margin;
                 $end = $angle + $sweep - $margin;
-                $svg->empty('path', [
+                $svg->empty('path', ($part->faded ? $this->canvas->faded(true) : []) + [
                     'd' => \sprintf(
                         'M%s %sA%s %s 0 %d 1 %s %s',
                         Markup::number($x + $radius * cos($start)),
@@ -137,15 +137,17 @@ final readonly class DonutDrawing implements DrawingInterface
         $lines = \count($parts) + ($totalFits ? 0 : 2);
         $top = $centerY - $lines * $lineHeight / 2;
         $right = $x + $nameWidth + $fixed;
+        $highlighted = null !== $this->chart->data()->highlight;
 
         $texts = [];
         foreach ($parts as $index => $part) {
             $middle = $top + ($index + 0.5) * $lineHeight;
             $baseline = Text::centeredBaseline($middle, $fontSize);
+            $bold = $highlighted && !$part->faded;
             $name = TextMeasurer::truncate($part->name, $nameWidth, $fontSize);
             $this->canvas->swatch($x, $middle - Legend::SWATCH / 2, $this->canvas->palette->series($index));
-            $texts[] = new Text($name, $x + Legend::SWATCH + self::SWATCH_GAP, $baseline, full: $name === $part->name ? null : $part->name);
-            $texts[] = new Text($shares[$index], $right, $baseline, 'end');
+            $texts[] = new Text($name, $x + Legend::SWATCH + self::SWATCH_GAP, $baseline, full: $name === $part->name ? null : $part->name, bold: $bold);
+            $texts[] = new Text($shares[$index], $right, $baseline, 'end', bold: $bold);
         }
         $this->canvas->texts($texts, $this->canvas->palette->text());
 

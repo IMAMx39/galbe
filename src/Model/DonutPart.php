@@ -16,6 +16,7 @@ final readonly class DonutPart
         public string $name,
         public float $value,
         public float $share,
+        public bool $faded = false,
     ) {
     }
 }

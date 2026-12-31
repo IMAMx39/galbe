@@ -117,6 +117,11 @@ final readonly class GroupedBarDrawing implements DrawingInterface
     {
         $svg = $this->canvas->svg;
         $zero = $layout->values->position(0);
+        $faded = $this->canvas->faded(\count($this->data->series) > 1);
+
+        if ($this->canvas->theme->barTrack) {
+            $this->drawTracks($layout);
+        }
 
         foreach ($this->data->series as $index => $series) {
             $svg->start('g', ['fill' => $this->canvas->palette->series($index)]);
@@ -129,10 +134,25 @@ final readonly class GroupedBarDrawing implements DrawingInterface
                         $zero,
                         $layout->values->position($value),
                         $this->canvas->theme->barRadius,
-                    )]);
+                    )] + ($this->data->isFaded($category) ? $faded : []));
                 }
             }
             $svg->end();
+        }
+    }
+
+    /**
+     * A missing value has no track, so that it does not look like a zero.
+     */
+    private function drawTracks(CartesianLayout $layout): void
+    {
+        foreach ($this->data->series as $index => $series) {
+            foreach ($series->values as $category => $value) {
+                if (null !== $value) {
+                    $group = $this->group($layout, $category);
+                    $this->canvas->track(Bar::vertical($group->position($index), $group->bandWidth, $layout->bottom, $layout->top, $this->canvas->theme->barRadius));
+                }
+            }
         }
     }
 
@@ -148,6 +168,7 @@ final readonly class GroupedBarDrawing implements DrawingInterface
                         $this->group($layout, $category)->center($index),
                         $value < 0 ? $y + $this->canvas->fontSize : $y - self::VALUE_GAP,
                         'middle',
+                        bold: $category === $this->data->highlight,
                     );
                 }
             }
