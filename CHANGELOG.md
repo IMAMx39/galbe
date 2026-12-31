@@ -3,6 +3,7 @@
 ## Non publié
 
 - Logo
+- Site de démo `galbe-lab`, dans un dépôt séparé, pas encore en ligne
 
 ## 0.0.4 - 2026-12-31
 
