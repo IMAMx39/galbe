@@ -11,7 +11,7 @@
 <path d="M107.81 199V98.2H171.81V199Z"/>
 <path d="M303.09 199V82.04Q303.09 78.04 307.09 78.04H363.09Q367.09 78.04 367.09 82.04V199Z"/>
 </g>
-<g fill="var(--galbe-series-2, #00A67E)">
+<g fill="var(--galbe-series-2, #00A07A)">
 <path d="M107.81 199V252.6Q107.81 256.6 111.81 256.6H167.81Q171.81 256.6 171.81 252.6V199Z"/>
 <path d="M303.09 199V267Q303.09 271 307.09 271H363.09Q367.09 271 367.09 267V199Z"/>
 <path d="M498.36 199V209.4Q498.36 213.4 502.36 213.4H558.36Q562.36 213.4 562.36 209.4V199Z"/>
@@ -20,7 +20,7 @@
 <path d="M107.81 98.2V87.8Q107.81 83.8 111.81 83.8H167.81Q171.81 83.8 171.81 87.8V98.2Z"/>
 </g>
 </g>
-<g stroke="var(--galbe-baseline, #8593A6)" stroke-width="1">
+<g stroke="var(--galbe-baseline, #7F8DA1)" stroke-width="1">
 <line x1="42.18" y1="199" x2="628" y2="199"/>
 </g>
 <g fill="var(--galbe-text, #0F2D52)">
@@ -40,7 +40,7 @@
 <text x="530.36" y="308" text-anchor="middle">T3</text>
 </g>
 <rect x="12" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-1, #0F2D52)"/>
-<rect x="92.58" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-2, #00A67E)"/>
+<rect x="92.58" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-2, #00A07A)"/>
 <rect x="169.46" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-3, #5B8DEF)"/>
 <g fill="var(--galbe-text, #0F2D52)">
 <text x="28" y="25.2">Entrées</text>

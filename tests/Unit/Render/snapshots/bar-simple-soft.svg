@@ -6,7 +6,7 @@
 <path d="M241.99 210.5V250.9Q241.99 258.9 249.99 258.9H297.99Q305.99 258.9 305.99 250.9V210.5Z"/>
 <path d="M525.2 210.5V67.25Q525.2 59.25 533.2 59.25H581.2Q589.2 59.25 589.2 67.25V210.5Z"/>
 </g>
-<g stroke="var(--galbe-baseline, #9A8FC4)" stroke-width="1">
+<g stroke="var(--galbe-baseline, #8A7EB8)" stroke-width="1">
 <line x1="61.58" y1="210.5" x2="628" y2="210.5"/>
 </g>
 <g fill="var(--galbe-text, #2D2359)">

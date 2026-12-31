@@ -28,3 +28,4 @@
 - Regroupement dans « Autres » au-delà de 6 parts ou séries empilées
 - Sparkline et progression : `Chart::sparkline()`, `Chart::progress()`, `galbe_sparkline()` et `galbe_progress()`
 - État vide annoncé aux lecteurs d'écran
+- Palettes de 6 couleurs vérifiées pour le contraste et le daltonisme

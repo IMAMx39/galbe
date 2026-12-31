@@ -7,8 +7,8 @@ namespace Imamx95\Galbe\Theme;
 /**
  * Themes provided by the bundle.
  *
- * The last three series colors are provisional until the palettes are checked
- * for contrast and color blindness.
+ * Any two series colors stay distinct for the most common forms of color
+ * blindness, and stand out from the background: ThemeTest checks both.
  */
 enum Theme: string implements ThemeInterface
 {
@@ -24,8 +24,8 @@ enum Theme: string implements ThemeInterface
                 text: '#0F2D52',
                 mutedText: '#56657A',
                 grid: '#DCE2EA',
-                baseline: '#8593A6',
-                series: ['#0F2D52', '#00A67E', '#5B8DEF', '#8A5CD6', '#B8558C', '#6F7F92'],
+                baseline: '#7F8DA1',
+                series: ['#0F2D52', '#00A07A', '#5B8DEF', '#6A3FB5', '#8A5A1C', '#B0306F'],
                 barRadius: 4.0,
             ),
             self::Editorial => new ThemeDefinition(
@@ -34,7 +34,7 @@ enum Theme: string implements ThemeInterface
                 mutedText: '#6B645A',
                 grid: '#E6DFD2',
                 baseline: '#222222',
-                series: ['#B3261E', '#222222', '#8C8271', '#2F6F73', '#6C5B9E', '#5E7A3A'],
+                series: ['#B3261E', '#222222', '#8C8271', '#3B86CC', '#5F3D94', '#256C55'],
                 fontFamily: 'Georgia, "Times New Roman", serif',
                 showGrid: false,
                 mutesOthers: true,
@@ -44,8 +44,8 @@ enum Theme: string implements ThemeInterface
                 text: '#2D2359',
                 mutedText: '#665D8C',
                 grid: '#DFD8F7',
-                baseline: '#9A8FC4',
-                series: ['#6A4CE2', '#D94F92', '#1497A8', '#2D2359', '#5E8C3A', '#8A7FA8'],
+                baseline: '#8A7EB8',
+                series: ['#6A4CE2', '#D94F92', '#005D6C', '#2D2359', '#467504', '#A78151'],
                 showGrid: false,
                 barRadius: 8.0,
                 barTrack: true,
