@@ -25,7 +25,7 @@ final class Labels
         $normalized = [];
         foreach (array_values($labels) as $index => $label) {
             if (!\is_string($label) && !\is_int($label)) {
-                throw new InvalidChartException(\sprintf('Graphique « %s » : le libellé n° %d doit être une chaîne ou un entier, « %s » reçu.', $chartTitle, $index + 1, get_debug_type($label)));
+                throw new InvalidChartException(\sprintf('Chart "%s": label #%d must be a string or an integer, %s given.', $chartTitle, $index + 1, get_debug_type($label)));
             }
             $normalized[] = (string) $label;
         }

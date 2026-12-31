@@ -17,7 +17,7 @@ final class GalbeBundle extends AbstractBundle
         $definition->rootNode()
             ->children()
                 ->enumNode('theme')
-                    ->info('Thème utilisé quand un graphique n\'en précise pas.')
+                    ->info('Theme used when a chart does not set one.')
                     ->values(array_column(Theme::cases(), 'value'))
                     ->defaultValue(Theme::Brand->value)
                 ->end()

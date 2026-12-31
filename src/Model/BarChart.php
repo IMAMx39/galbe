@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Imamx95\Galbe\Model;
 
 /**
- * Barres verticales, simples ou groupées. À créer avec Chart::bar().
+ * Vertical bars, single or grouped. Create it with Chart::bar().
  */
 final readonly class BarChart implements ChartInterface
 {
@@ -25,14 +25,14 @@ final readonly class BarChart implements ChartInterface
         public array $series = [],
     ) {
         if ('' === trim($title)) {
-            throw new InvalidChartException('Le titre d\'un graphique est obligatoire : il sert de nom accessible.');
+            throw new InvalidChartException('A chart title is required: it is used as the accessible name.');
         }
     }
 
     /**
-     * Remplace les libellés de l'axe horizontal. Les clés du tableau sont ignorées.
+     * Replaces the labels of the horizontal axis. Array keys are ignored.
      *
-     * @param array<int|string> $labels chaînes ou entiers, par exemple des années
+     * @param array<int|string> $labels strings or integers, for example years
      *
      * @throws InvalidChartException
      */
@@ -42,9 +42,9 @@ final readonly class BarChart implements ChartInterface
     }
 
     /**
-     * Ajoute une série. Les clés du tableau sont ignorées.
+     * Adds a series. Array keys are ignored.
      *
-     * @param array<int|float|string|null> $values nombres, chaînes numériques, ou null pour une valeur manquante
+     * @param array<int|float|string|null> $values numbers, numeric strings, or null for a missing value
      *
      * @throws InvalidChartException
      */
@@ -53,7 +53,7 @@ final readonly class BarChart implements ChartInterface
         $added = Series::create($this->title, $name, $values);
         foreach ($this->series as $series) {
             if ($series->name === $name) {
-                throw new InvalidChartException(\sprintf('Graphique « %s » : la série « %s » existe déjà.', $this->title, $name));
+                throw new InvalidChartException(\sprintf('Chart "%s": series "%s" already exists.', $this->title, $name));
             }
         }
 
@@ -67,24 +67,24 @@ final readonly class BarChart implements ChartInterface
         }
 
         if (\count($this->series) > self::MAX_SERIES) {
-            throw new InvalidChartException(\sprintf('Graphique « %s » : %d séries, %d au maximum pour des barres groupées.', $this->title, \count($this->series), self::MAX_SERIES));
+            throw new InvalidChartException(\sprintf('Chart "%s": %d series given, grouped bars accept at most %d.', $this->title, \count($this->series), self::MAX_SERIES));
         }
 
         $first = $this->series[0];
         $length = \count($first->values);
         foreach ($this->series as $series) {
             if (\count($series->values) !== $length) {
-                throw new InvalidChartException(\sprintf('Graphique « %s » : la série « %s » a %d valeur(s), la série « %s » en a %d.', $this->title, $series->name, \count($series->values), $first->name, $length));
+                throw new InvalidChartException(\sprintf('Chart "%s": series "%s" has %d value(s) but series "%s" has %d.', $this->title, $series->name, \count($series->values), $first->name, $length));
             }
         }
 
-        // Sans aucune valeur, c'est l'état vide : les libellés ne manquent pas.
+        // Without any value this is the empty state: no label is missing.
         if (0 === $length || ([] === $this->labels && $this->isEmpty())) {
             return;
         }
 
         if (\count($this->labels) !== $length) {
-            throw new InvalidChartException(\sprintf('Graphique « %s » : %d libellé(s) pour %d valeur(s) dans la série « %s ».', $this->title, \count($this->labels), $length, $first->name));
+            throw new InvalidChartException(\sprintf('Chart "%s": %d label(s) given for %d value(s) in series "%s".', $this->title, \count($this->labels), $length, $first->name));
         }
     }
 
