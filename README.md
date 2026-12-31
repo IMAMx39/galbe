@@ -112,11 +112,7 @@ composer docs # redessine les images des exemples
 |---|---|
 | [Installation](docs/INSTALLATION.md) | Installer, configurer, problèmes courants |
 | [Exemples](docs/EXEMPLES.md) | Un exemple illustré par type |
-| [Cahier des charges](docs/CAHIER-DES-CHARGES.md) | Périmètre, règles, cas limites |
-| [Roadmap](docs/ROADMAP.md) | Étapes et versions |
-| [Plan de travail](docs/PLAN.md) | Tâches à cocher |
-| [API publique](docs/API.md) | Signatures et comportements validés |
-| [Décisions](docs/DECISIONS.md) | Choix et résultats de l'essai PDF |
+| [API publique](docs/API.md) | Signatures et comportements |
 
 ## Licence
 

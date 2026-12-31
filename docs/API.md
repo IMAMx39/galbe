@@ -1,6 +1,6 @@
 # API publique
 
-Statut : **validée le 31/12/2026**. Disponible à ce jour : les 6 types, avec `galbe()`, `galbe_sparkline()` et `galbe_progress()`. Sont aussi disponibles `highlight()`, les versions sombres, l'export et la variante impression. Le script facultatif `galbe.js` ajoute l'interaction. Tout changement demande un accord et une ligne dans `docs/DECISIONS.md`.
+Disponible : les 6 types, avec `galbe()`, `galbe_sparkline()` et `galbe_progress()`. Sont aussi disponibles `highlight()`, les versions sombres, l'export et la variante impression. Le script facultatif `galbe.js` ajoute l'interaction.
 
 ## Construire un graphique
 
@@ -18,12 +18,12 @@ $chart = Chart::bar('Chiffre d\'affaires 2026')
     ->theme(Theme::Editorial);
 ```
 
-- Les noms de l'API sont en anglais (D-009).
-- `Chart` est le seul point d'entrée. Chaque constructeur renvoie une classe propre au type, qui n'expose que ses options (D-010).
-- Toutes ces classes implémentent `ChartInterface`, le type à utiliser pour recevoir un graphique quelconque. Cette interface n'est pas destinée à être implémentée par les applications. `title()` y donne le titre de n'importe quel graphique (D-059).
+- Les noms de l'API sont en anglais.
+- `Chart` est le seul point d'entrée. Chaque constructeur renvoie une classe propre au type, qui n'expose que ses options.
+- Toutes ces classes implémentent `ChartInterface`, le type à utiliser pour recevoir un graphique quelconque. Cette interface n'est pas destinée à être implémentée par les applications. `title()` y donne le titre de n'importe quel graphique.
 - Objet immuable : chaque méthode renvoie une copie.
 - Le titre est obligatoire, car il sert de nom accessible.
-- Les libellés sont des chaînes ou des entiers, par exemple `[2025, 2026]` (D-027). Un nom de série est une chaîne : s'il vient d'une clé de tableau, écrire `(string) $name`, car PHP change la clé `'2026'` en entier.
+- Les libellés sont des chaînes ou des entiers, par exemple `[2025, 2026]`. Un nom de série est une chaîne : s'il vient d'une clé de tableau, écrire `(string) $name`, car PHP change la clé `'2026'` en entier.
 - `null` dans une série signifie « valeur manquante ».
 - Sans `theme()`, le thème de la configuration s'applique.
 
@@ -36,7 +36,7 @@ $chart = Chart::bar('Chiffre d\'affaires 2026')
 | `Chart::sparkline()` | `SparklineChart` | Aucune |
 | `Chart::progress()` | `ProgressChart` | Aucune |
 
-`highlight()` met une valeur en avant. Elle existe sur les courbes, les barres verticales et horizontales, et le donut (D-012).
+`highlight()` met une valeur en avant. Elle existe sur les courbes, les barres verticales et horizontales, et le donut.
 
 ```php
 Chart::bar('CA')->stacked();      // BarChart
@@ -45,7 +45,7 @@ Chart::donut('Parts')->stacked(); // méthode inexistante, signalée par PHPStan
 
 ## Validation
 
-En deux temps (D-011), l'ordre des appels reste libre :
+En deux temps, l'ordre des appels reste libre :
 
 | Moment | Vérification |
 |---|---|
@@ -57,13 +57,13 @@ Chart::bar('CA')->series('Vente', [70, NAN]);                // exception à l'a
 Chart::bar('CA')->series('Vente', [70, 84])->labels(['T1']); // exception à l'affichage
 ```
 
-Toutes ces exceptions sont des `InvalidChartException`, dans `Imamx95\Galbe\Model`. Le message cite le titre du graphique et, s'il y en a une, la série concernée (D-026).
+Toutes ces exceptions sont des `InvalidChartException`, dans `Imamx95\Galbe\Model`. Le message cite le titre du graphique et, s'il y en a une, la série concernée.
 
-Au-delà de 6 séries, le regroupement dans « Autres » ne concerne que le donut et les barres empilées. Pour les courbes et les barres groupées, une exception est levée (D-015).
+Au-delà de 6 séries, le regroupement dans « Autres » ne concerne que le donut et les barres empilées. Pour les courbes et les barres groupées, une exception est levée.
 
 ## Thèmes
 
-`theme()` accepte un `ThemeInterface`. L'enum `Theme` l'implémente et fournit les thèmes du bundle ; une application peut fournir le sien (D-014).
+`theme()` accepte un `ThemeInterface`. L'enum `Theme` l'implémente et fournit les thèmes du bundle ; une application peut fournir le sien.
 
 | Nom d'usage | Enum | Configuration |
 |---|---|---|
@@ -120,14 +120,14 @@ final class MyTheme implements ThemeInterface
 <script src="{{ asset('bundles/galbe/galbe.js') }}" defer></script>
 ```
 
-- Script facultatif, sans option ni fonction publique. Il ne montre que des textes déjà présents dans le tableau de données (D-050).
+- Script facultatif, sans option ni fonction publique. Il ne montre que des textes déjà présents dans le tableau de données.
 - Souris et toucher : tooltip, avec un repère vertical sur les courbes.
 - Clavier : Tab pour atteindre un graphique, flèches, Début et Fin pour changer de valeur, Échap pour fermer.
-- Les attributs `data-galbe*` du SVG sont internes et peuvent changer (D-051).
+- Les attributs `data-galbe*` du SVG sont internes et peuvent changer.
 
 ## Exporter
 
-Tous les types s'exportent, sparkline et progression comprises (D-013).
+Tous les types s'exportent, sparkline et progression comprises.
 
 ```twig
 <img src="{{ galbe_data_uri(chart) }}" alt="{{ chart.title }}">
@@ -136,7 +136,7 @@ Tous les types s'exportent, sparkline et progression comprises (D-013).
 
 Les options sont `size`, `dark` et `print`.
 
-En PHP, injecter le service `Imamx95\Galbe\ChartRenderer` : `$renderer->toSvg($chart, $options)` et `$renderer->toDataUri($chart, $options)`. Le second argument, facultatif, est un objet `RenderOptions` qui porte la taille, la version sombre et la variante impression (D-016).
+En PHP, injecter le service `Imamx95\Galbe\ChartRenderer` : `$renderer->toSvg($chart, $options)` et `$renderer->toDataUri($chart, $options)`. Le second argument, facultatif, est un objet `RenderOptions` qui porte la taille, la version sombre et la variante impression.
 
 ## Configuration
 
@@ -147,11 +147,11 @@ galbe:
     mode: light # light, dark ou auto (préférence système)
 ```
 
-`mode` choisit la version claire ou sombre à l'écran (D-017). En `auto`, il faut un navigateur de mai 2024 ou plus récent (D-045).
+`mode` choisit la version claire ou sombre à l'écran. En `auto`, il faut un navigateur de mai 2024 ou plus récent.
 
 ## HTML et CSS
 
-Seuls ces éléments sont garantis (D-058). Le reste du HTML et du SVG est interne et peut changer.
+Seuls ces éléments sont garantis. Le reste du HTML et du SVG est interne et peut changer.
 
 | Élément | Rôle |
 |---|---|
@@ -168,7 +168,7 @@ Seuls ces éléments sont garantis (D-058). Le reste du HTML et du SVG est inter
 |---|---|
 | Sparkline | `Chart::sparkline(string $title, array $values)` |
 | Progression | `Chart::progress(string $title, int\|float\|string $value, int\|float\|string $target)` |
-| Aire et lissage | `area(bool $area = true)`, `smooth(bool $smooth = true)` : sans appel, le thème décide ; `false` les retire (D-057) |
+| Aire et lissage | `area(bool $area = true)`, `smooth(bool $smooth = true)` : sans appel, le thème décide ; `false` les retire |
 | Mise en avant | `highlight(int $index)` : par position, car un libellé peut être en double |
 | Comparaison | `compareTo(string $name, array $values)` : une seule par graphique |
 | Donut | Une seule série ; une deuxième lève une exception |
@@ -176,11 +176,9 @@ Seuls ces éléments sont garantis (D-058). Le reste du HTML et du SVG est inter
 | Options de rendu | `new RenderOptions(size: Size::Compact, dark: false, print: false)` |
 | Formats | `Format::currency()`, `Format::number()`, `Format::percent()`, `Format::date()` |
 
-Une chaîne numérique, comme celles que Doctrine renvoie pour un `decimal`, est convertie en nombre. Toute autre chaîne est refusée à l'appel (D-019). La règle vaut pour les séries, la sparkline, la progression et `startAt()` (D-056).
+Une chaîne numérique, comme celles que Doctrine renvoie pour un `decimal`, est convertie en nombre. Toute autre chaîne est refusée à l'appel. La règle vaut pour les séries, la sparkline, la progression et `startAt()`.
 
 ## Cas limites
-
-Décision D-021.
 
 | Cas | Comportement |
 |---|---|
@@ -207,8 +205,6 @@ Décision D-021.
 
 ## Autres options
 
-Décision D-022.
-
 | Sujet | Règle |
 |---|---|
 | Description | `description(string $text)`, facultative, sur tous les types |
@@ -228,4 +224,4 @@ Décision D-022.
 | Locale | Celle de la page : la locale par défaut de PHP, réglée par Symfony |
 | Mode sombre par défaut | `light`, pour ne rien changer sans demande explicite |
 | Mode `auto` et export | Un fichier ne connaît pas la préférence système : export clair, sauf `dark: true` |
-| Traduction | Par `symfony/translation-contracts` ; français et anglais fournis (D-023) |
+| Traduction | Par `symfony/translation-contracts` ; français et anglais fournis |

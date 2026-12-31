@@ -18,10 +18,10 @@ Première version publique.
 ## 0.0.4 - 2026-12-31
 
 - Initialisation du bundle et de sa configuration `galbe.theme`
-- Cahier des charges, roadmap, plan et proposition d'API
+- Proposition d'API
 - Essai PDF sur Chrome, wkhtmltopdf et Dompdf
 - Thèmes renommés en anglais dans le code et la configuration : `brand`, `editorial`, `soft`
-- API publique validée (décisions D-009 à D-024)
+- API publique validée
 - Extension PHP `intl` et `symfony/translation-contracts` requis
 - Licence MIT
 - Modèle des barres verticales : `Chart::bar()`, séries, libellés et validation des données
