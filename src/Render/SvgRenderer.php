@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Imamx95\Galbe\Render;
 
+use Imamx95\Galbe\Layout\CartesianLayout;
+use Imamx95\Galbe\Layout\Text;
+use Imamx95\Galbe\Layout\TextMeasurer;
 use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\ChartInterface;
 use Imamx95\Galbe\Model\InvalidChartException;
@@ -25,7 +28,7 @@ final readonly class SvgRenderer
      *
      * @throws InvalidChartException
      */
-    public function render(ChartInterface $chart, RenderOptions $options = new RenderOptions(), bool $cssVariables = true): string
+    public function render(ChartInterface $chart, RenderOptions $options = new RenderOptions(), bool $cssVariables = true, Messages $messages = new Messages()): string
     {
         if (!$chart instanceof BarChart) {
             throw new \LogicException(\sprintf('Charts of type "%s" cannot be drawn.', $chart::class));
@@ -51,7 +54,9 @@ final readonly class SvgRenderer
         $svg->element('title', $chart->title);
         $svg->empty('rect', ['width' => $width, 'height' => $height, 'fill' => $palette->background()]);
 
-        if (!$chart->isEmpty()) {
+        if ($chart->isEmpty()) {
+            $this->drawEmptyState($svg, $chart->emptyMessage ?? $messages->empty, $palette, $options->size);
+        } else {
             try {
                 (new BarChartRenderer($chart, $theme, $palette, $options->size))->draw($svg);
             } catch (\RangeException $exception) {
@@ -60,5 +65,21 @@ final readonly class SvgRenderer
         }
 
         return $svg->end()->toString();
+    }
+
+    private function drawEmptyState(Markup $svg, string $message, Palette $palette, Size $size): void
+    {
+        $content = TextMeasurer::truncate($message, $size->width() - 2 * CartesianLayout::PADDING, $size->fontSize());
+
+        $svg->start('text', [
+            'x' => $size->width() / 2,
+            'y' => Text::centeredBaseline($size->height() / 2, $size->fontSize()),
+            'text-anchor' => 'middle',
+            'fill' => $palette->mutedText(),
+        ]);
+        if ($content !== $message) {
+            $svg->element('title', $message);
+        }
+        $svg->text($content)->end();
     }
 }

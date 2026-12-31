@@ -28,6 +28,7 @@ final readonly class BarChart implements ChartInterface
         public NumberFormat $format = new NumberFormat(),
         public ?DateFormat $labelFormat = null,
         public ?ThemeInterface $theme = null,
+        public ?string $emptyMessage = null,
     ) {
         if ('' === trim($title)) {
             throw new InvalidChartException('A chart title is required: it is used as the accessible name.');
@@ -44,7 +45,7 @@ final readonly class BarChart implements ChartInterface
      */
     public function labels(array $labels, ?DateFormat $format = null): self
     {
-        return new self($this->title, Labels::normalize($this->title, $labels, null !== $format), $this->series, $this->format, $format, $this->theme);
+        return new self($this->title, Labels::normalize($this->title, $labels, null !== $format), $this->series, $this->format, $format, $this->theme, $this->emptyMessage);
     }
 
     /**
@@ -80,6 +81,14 @@ final readonly class BarChart implements ChartInterface
     public function theme(ThemeInterface $theme): self
     {
         return $this->with(theme: $theme);
+    }
+
+    /**
+     * Sets the text displayed when there is no value. By default, a message translated by the bundle.
+     */
+    public function emptyMessage(string $text): self
+    {
+        return $this->with(emptyMessage: $text);
     }
 
     /**
@@ -137,7 +146,7 @@ final readonly class BarChart implements ChartInterface
     /**
      * @param list<Series>|null $series
      */
-    private function with(?array $series = null, ?NumberFormat $format = null, ?ThemeInterface $theme = null): self
+    private function with(?array $series = null, ?NumberFormat $format = null, ?ThemeInterface $theme = null, ?string $emptyMessage = null): self
     {
         return new self(
             $this->title,
@@ -146,6 +155,7 @@ final readonly class BarChart implements ChartInterface
             $format ?? $this->format,
             $this->labelFormat,
             $theme ?? $this->theme,
+            $emptyMessage ?? $this->emptyMessage,
         );
     }
 }
