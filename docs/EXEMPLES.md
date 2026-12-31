@@ -38,7 +38,7 @@ $chart = Chart::bar('Chiffre d\'affaires 2026')
     ->format(Format::currency('EUR', compact: true));
 ```
 
-`->stacked()` empile les séries et écrit le total :
+`->stacked()` empile les séries et écrit le total, si tous les totaux tiennent dans la largeur de leur colonne :
 
 ![Chiffre d'affaires cumulé 2026](images/exemples/barres-empilees.svg)
 

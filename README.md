@@ -9,8 +9,6 @@
 
 Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript.
 
-> Projet en cours de développement : les 6 types de graphiques, les 3 thèmes, l'export et l'interaction sont disponibles.
-
 ![Chiffre d'affaires 2026](docs/images/exemples/barres.svg)
 
 ```php
@@ -44,7 +42,7 @@ composer require imamx95/galbe
 <script src="{{ asset('bundles/galbe/galbe.js') }}" defer></script> {# facultatif #}
 ```
 
-Galbe n'est pas encore sur Packagist : voir [Installation](docs/INSTALLATION.md) pour l'installer d'ici là, faire un premier graphique et régler les problèmes courants.
+Voir [Installation](docs/INSTALLATION.md) pour faire un premier graphique, choisir une taille et régler les problèmes courants.
 
 ## Utilisation
 

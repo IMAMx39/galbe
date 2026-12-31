@@ -23,7 +23,7 @@ $chart = Chart::bar('Chiffre d\'affaires 2026')
 - Toutes ces classes implémentent `ChartInterface`, le type à utiliser pour recevoir un graphique quelconque. Cette interface n'est pas destinée à être implémentée par les applications. `title()` y donne le titre de n'importe quel graphique (D-059).
 - Objet immuable : chaque méthode renvoie une copie.
 - Le titre est obligatoire, car il sert de nom accessible.
-- Les libellés sont des chaînes ou des entiers, par exemple `[2025, 2026]` (D-027).
+- Les libellés sont des chaînes ou des entiers, par exemple `[2025, 2026]` (D-027). Un nom de série est une chaîne : s'il vient d'une clé de tableau, écrire `(string) $name`, car PHP change la clé `'2026'` en entier.
 - `null` dans une série signifie « valeur manquante ».
 - Sans `theme()`, le thème de la configuration s'applique.
 
@@ -112,6 +112,7 @@ final class MyTheme implements ThemeInterface
 - `galbe_sparkline()` et `galbe_progress()` sont des raccourcis qui créent ces mêmes objets.
 - Ces raccourcis n'ont pas d'options. Pour choisir une taille, un format ou un thème, créer l'objet et passer par `galbe()`.
 - Une option inconnue lève une exception.
+- La taille se choisit selon la largeur de l'emplacement : voir [Installation](INSTALLATION.md#4-choisir-la-taille).
 
 ## Interaction
 
@@ -190,6 +191,7 @@ Décision D-021.
 | Une série entièrement `null` | Aucun tracé ; la série reste dans la légende et le tableau |
 | Toutes les séries entièrement `null` | État vide |
 | `null` dans un empilement | Segment absent ; total des valeurs connues, signalé comme partiel |
+| Totaux d'un empilement trop larges pour leur colonne | Aucun total écrit au-dessus des barres |
 | Empilement mêlant positifs et négatifs | Positifs au-dessus de zéro, négatifs en dessous ; le total affiché est la somme nette |
 | `null` dans un donut | Exception à l'affichage, car les pourcentages seraient faux |
 | Donut de total nul | État vide |
