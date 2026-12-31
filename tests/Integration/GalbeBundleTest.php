@@ -24,14 +24,14 @@ final class GalbeBundleTest extends TestCase
         restore_exception_handler();
     }
 
-    public function testThemeMarqueParDefaut(): void
+    public function testThemeBrandParDefaut(): void
     {
-        self::assertSame('marque', $this->boot()->getContainer()->getParameter('galbe.theme'));
+        self::assertSame('brand', $this->boot()->getContainer()->getParameter('galbe.theme'));
     }
 
     public function testThemeConfigurable(): void
     {
-        self::assertSame('doux', $this->boot(['theme' => 'doux'])->getContainer()->getParameter('galbe.theme'));
+        self::assertSame('soft', $this->boot(['theme' => 'soft'])->getContainer()->getParameter('galbe.theme'));
     }
 
     public function testThemeInconnuRefuse(): void

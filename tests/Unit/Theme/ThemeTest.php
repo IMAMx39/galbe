@@ -13,6 +13,6 @@ final class ThemeTest extends TestCase
 {
     public function testValeursPubliquesStables(): void
     {
-        self::assertSame(['marque', 'editorial', 'doux'], array_column(Theme::cases(), 'value'));
+        self::assertSame(['brand', 'editorial', 'soft'], array_column(Theme::cases(), 'value'));
     }
 }

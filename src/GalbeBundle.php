@@ -19,7 +19,7 @@ final class GalbeBundle extends AbstractBundle
                 ->enumNode('theme')
                     ->info('Thème utilisé quand un graphique n\'en précise pas.')
                     ->values(array_column(Theme::cases(), 'value'))
-                    ->defaultValue(Theme::Marque->value)
+                    ->defaultValue(Theme::Brand->value)
                 ->end()
             ->end()
         ;
