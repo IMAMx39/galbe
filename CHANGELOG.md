@@ -2,6 +2,8 @@
 
 ## Non publié
 
+- Site de démo en ligne : https://galbe-lab.imamdev.fr
+
 ## 0.1.0 - 2026-12-31
 
 Première version publique.
