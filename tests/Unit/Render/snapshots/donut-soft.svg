@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" role="img" aria-label="CA" font-family="var(--galbe-font, inherit)" font-size="12">
+<title>CA</title>
+<rect width="640" height="320" fill="var(--galbe-background, #F4F1FE)"/>
+<g fill="none" stroke-width="72">
+<path d="M272.64 52A108 108 0 0 1 272.64 268" stroke="var(--galbe-series-1, #6A4CE2)" data-galbe-rows="0"/>
+<path d="M271.14 268A108 108 0 0 1 168.95 127.34" stroke="var(--galbe-series-2, #D94F92)" data-galbe-rows="1"/>
+<path d="M169.41 125.91A108 108 0 0 1 271.14 52" stroke="var(--galbe-series-3, #005D6C)" data-galbe-rows="2"/>
+</g>
+<g data-galbe="donut 127.89 16 415.89 304" fill="var(--galbe-baseline, #8A7EB8)" stroke="var(--galbe-background, #F4F1FE)" stroke-width="2">
+</g>
+<g fill="var(--galbe-text, #2D2359)" font-size="20.4" font-weight="bold">
+<text x="271.89" y="163.06" text-anchor="middle">€1,000</text>
+</g>
+<g fill="var(--galbe-muted-text, #665D8C)">
+<text x="271.89" y="179.26" text-anchor="middle">Total</text>
+</g>
+<rect x="439.89" y="134.6" width="10" height="10" rx="2" fill="var(--galbe-series-1, #6A4CE2)"/>
+<rect x="439.89" y="155" width="10" height="10" rx="2" fill="var(--galbe-series-2, #D94F92)"/>
+<rect x="439.89" y="175.4" width="10" height="10" rx="2" fill="var(--galbe-series-3, #005D6C)"/>
+<g fill="var(--galbe-text, #2D2359)">
+<text x="455.89" y="143.8">P1</text>
+<text x="512.11" y="143.8" text-anchor="end">50%</text>
+<text x="455.89" y="164.2">P2</text>
+<text x="512.11" y="164.2" text-anchor="end">30%</text>
+<text x="455.89" y="184.6">P3</text>
+<text x="512.11" y="184.6" text-anchor="end">20%</text>
+</g>
+</svg>

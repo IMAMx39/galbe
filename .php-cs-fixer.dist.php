@@ -11,6 +11,6 @@ return (new PhpCsFixer\Config())
         'native_function_invocation' => false,
     ])
     ->setFinder(
-        PhpCsFixer\Finder::create()->in([__DIR__.'/src', __DIR__.'/tests'])
+        PhpCsFixer\Finder::create()->in([__DIR__.'/demo', __DIR__.'/src', __DIR__.'/tests', __DIR__.'/translations'])
     )
 ;

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Démonstration de Galbe</title>
+    <link rel="stylesheet" href="{{ path('demo_css') }}">
+    <script src="{{ path('demo_js') }}" defer></script>
+    <style>
+        :root { color-scheme: light dark; }
+        body { margin: 0 auto; max-width: 75rem; padding: 1.5rem; font-family: system-ui, sans-serif; }
+        nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+        [aria-current] { font-weight: 700; }
+        main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 2rem; }
+        section { min-width: 0; }
+        h2 { font-size: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Galbe</h1>
+    <nav aria-label="Réglages">
+        {% for item in themes %}
+            <a href="{{ path('demo', { theme: item.value, locale: locale }) }}"{% if item == theme %} aria-current="true"{% endif %}>{{ item.name }}</a>
+        {% endfor %}
+        {% for item in ['fr', 'en'] %}
+            <a href="{{ path('demo', { theme: theme.value, locale: item }) }}"{% if item == locale %} aria-current="true"{% endif %}>{{ item }}</a>
+        {% endfor %}
+    </nav>
+    <p>
+        Chiffre d'affaires : 53 k€ {{ galbe_sparkline([42, 48, 45, 53], 'Chiffre d\'affaires des quatre derniers mois') }}
+    </p>
+    <main>
+        {% for item in charts %}
+            <section>
+                <h2>{{ item.title }}</h2>
+                {{ galbe(item.chart, item.options) }}
+            </section>
+        {% endfor %}
+    </main>
+</body>
+</html>
