@@ -80,10 +80,8 @@ final readonly class Series
 
     private static function normalize(string $chartTitle, string $name, int $position, mixed $value): int|float|null
     {
-        // Doctrine returns "decimal" columns as strings.
-        $number = \is_string($value) && is_numeric($value) ? $value + 0 : $value;
-
-        if (null === $number || \is_int($number) || (\is_float($number) && is_finite($number))) {
+        $number = Number::parse($value);
+        if (null !== $number || null === $value) {
             return $number;
         }
 

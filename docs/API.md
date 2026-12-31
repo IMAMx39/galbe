@@ -29,7 +29,7 @@ $chart = Chart::bar('Chiffre d\'affaires 2026')
 
 | Constructeur | Classe renvoyée | Options propres |
 |---|---|---|
-| `Chart::line()` | `LineChart` | `area()`, `smooth()`, `compareTo()` |
+| `Chart::line()` | `LineChart` | `area()`, `smooth()`, `compareTo()`, `startAt()` |
 | `Chart::bar()` | `BarChart` | `stacked()` |
 | `Chart::horizontalBar()` | `HorizontalBarChart` | Aucune |
 | `Chart::donut()` | `DonutChart` | `centerLabel()` |
@@ -148,12 +148,26 @@ galbe:
 
 `mode` choisit la version claire ou sombre à l'écran (D-017). En `auto`, il faut un navigateur de mai 2024 ou plus récent (D-045).
 
+## HTML et CSS
+
+Seuls ces éléments sont garantis (D-058). Le reste du HTML et du SVG est interne et peut changer.
+
+| Élément | Rôle |
+|---|---|
+| `.galbe` | Conteneur de chaque graphique, où redéfinir les variables |
+| `.galbe-auto` | Ajoutée avec `mode: auto` ; suit la propriété CSS `color-scheme` |
+| `--galbe-background`, `--galbe-text`, `--galbe-muted-text`, `--galbe-grid`, `--galbe-baseline` | Couleurs du thème |
+| `--galbe-series-1` à `--galbe-series-6` | Couleurs des séries |
+| `--galbe-font` | Police |
+| `bundles/galbe/galbe.css`, `bundles/galbe/galbe.js` | Fichiers à charger |
+
 ## Signatures
 
 | Sujet | Signature |
 |---|---|
 | Sparkline | `Chart::sparkline(string $title, array $values)` |
-| Progression | `Chart::progress(string $title, int\|float $value, int\|float $target)` |
+| Progression | `Chart::progress(string $title, int\|float\|string $value, int\|float\|string $target)` |
+| Aire et lissage | `area(bool $area = true)`, `smooth(bool $smooth = true)` : sans appel, le thème décide ; `false` les retire (D-057) |
 | Mise en avant | `highlight(int $index)` : par position, car un libellé peut être en double |
 | Comparaison | `compareTo(string $name, array $values)` : une seule par graphique |
 | Donut | Une seule série ; une deuxième lève une exception |
@@ -161,7 +175,7 @@ galbe:
 | Options de rendu | `new RenderOptions(size: Size::Compact, dark: false, print: false)` |
 | Formats | `Format::currency()`, `Format::number()`, `Format::percent()`, `Format::date()` |
 
-Une chaîne numérique, comme celles que Doctrine renvoie pour un `decimal`, est convertie en nombre. Toute autre chaîne est refusée à l'appel (D-019).
+Une chaîne numérique, comme celles que Doctrine renvoie pour un `decimal`, est convertie en nombre. Toute autre chaîne est refusée à l'appel (D-019). La règle vaut pour les séries, la sparkline, la progression et `startAt()` (D-056).
 
 ## Cas limites
 
@@ -198,7 +212,7 @@ Décision D-022.
 | Description | `description(string $text)`, facultative, sur tous les types |
 | État vide | `emptyMessage(string $text)` sur tous les types ; par défaut, un message traduit par le bundle |
 | Tableau visible | Option d'affichage : `{{ galbe(chart, { table: 'visible' }) }}`, masqué visuellement par défaut |
-| Départ d'axe | `startAt(int\|float $value)` sur `LineChart` seulement ; exception à l'affichage si une valeur est plus basse |
+| Départ d'axe | `startAt(int\|float\|string $value)` sur `LineChart` seulement ; exception à l'affichage si une valeur est plus basse |
 
 ## Formats, mode sombre et traduction
 

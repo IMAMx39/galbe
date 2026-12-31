@@ -3,6 +3,9 @@
 ## Non publié
 
 - Logo
+- `Chart::progress()`, `galbe_progress()` et `startAt()` acceptent les nombres en texte, comme `series()`
+- `area(false)` et `smooth(false)` retirent l'aire et le lissage du thème
+- Classes et variables CSS garanties, dans `docs/API.md`
 - Documentation : installation et un exemple illustré par type, vérifiés par les tests
 - Site de démo `galbe-lab`, dans un dépôt séparé, pas encore en ligne
 

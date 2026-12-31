@@ -79,4 +79,23 @@ final class LineChartTest extends TestCase
     {
         return Chart::line('CA')->labels(['T1', 'T2'])->series('Vente', [10, 20]);
     }
+
+    public function testLeDepartAccepteUnNombreEnTexte(): void
+    {
+        self::assertSame(3.5, self::line()->startAt('3.5')->start());
+    }
+
+    public function testUnDepartEnTexteNonNumeriqueEstRefuse(): void
+    {
+        $this->expectException(InvalidChartException::class);
+        self::line()->startAt('3 €');
+    }
+
+    public function testLeThemeDecideSansChoixExplicite(): void
+    {
+        self::assertNull(self::line()->hasArea());
+        self::assertNull(self::line()->isSmooth());
+        self::assertFalse(self::line()->area(false)->smooth(false)->hasArea());
+        self::assertFalse(self::line()->smooth(false)->area()->isSmooth());
+    }
 }

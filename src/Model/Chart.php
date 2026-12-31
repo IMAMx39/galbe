@@ -56,9 +56,12 @@ final class Chart
     }
 
     /**
-     * @throws InvalidChartException if the title is empty or if the target is not greater than zero
+     * @param int|float|string $value  number or numeric string
+     * @param int|float|string $target number or numeric string, greater than zero
+     *
+     * @throws InvalidChartException if the title is empty, if a value is not a number or if the target is not greater than zero
      */
-    public static function progress(string $title, int|float $value, int|float $target): ProgressChart
+    public static function progress(string $title, int|float|string $value, int|float|string $target): ProgressChart
     {
         return new ProgressChart(new ChartOptions($title), $value, $target);
     }
