@@ -17,3 +17,4 @@
 - Écriture SVG et HTML avec échappement systématique
 - Thèmes : couleurs et options de forme, `theme()` et thèmes personnalisés avec `ThemeInterface`
 - Rendu SVG des barres verticales simples et groupées, en trois tailles
+- État vide, avec `emptyMessage()`
