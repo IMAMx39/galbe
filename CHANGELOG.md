@@ -14,3 +14,4 @@
 - Échelle de catégories, divisible pour les barres groupées
 - Formats de nombres, pourcentages, devises (compactes ou non) et dates selon la locale
 - Mise en page : marges, largeur estimée des textes, libellés tronqués ou affichés un sur N, légende
+- Écriture SVG et HTML avec échappement systématique
