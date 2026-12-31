@@ -85,6 +85,8 @@ public function report(ChartRenderer $renderer): Response
 }
 ```
 
+Pour un PDF créé avec Edge ou Chrome, `galbe(chart)` suffit. Pour garder un titre et son graphique sur la même page, les placer dans un bloc avec `break-inside: avoid`.
+
 Avec Dompdf, toujours passer par une image en data URI.
 
 ## Développement
