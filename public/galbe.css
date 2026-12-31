@@ -1,0 +1,44 @@
+.galbe {
+  position: relative;
+  margin: 0;
+}
+
+.galbe > svg {
+  display: block;
+  height: auto;
+}
+
+/* Hidden on screen, but still read by screen readers. */
+.galbe-table:not(.galbe-table-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.galbe-table-visible {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+
+.galbe-table-visible table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.galbe-table-visible caption {
+  text-align: start;
+  font-weight: 600;
+}
+
+.galbe-table-visible :is(th, td) {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--galbe-grid, #dce2ea);
+  text-align: end;
+}
+
+.galbe-table-visible tr > :first-child {
+  text-align: start;
+}
