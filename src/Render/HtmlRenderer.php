@@ -20,8 +20,10 @@ use Imamx95\Galbe\Model\SparklineChart;
  */
 final readonly class HtmlRenderer
 {
-    public function __construct(private SvgRenderer $svg)
-    {
+    public function __construct(
+        private SvgRenderer $svg,
+        private Mode $mode = Mode::Light,
+    ) {
     }
 
     /**
@@ -29,10 +31,11 @@ final readonly class HtmlRenderer
      */
     public function render(ChartInterface $chart, RenderOptions $options = new RenderOptions(), Messages $messages = new Messages(), bool $tableVisible = false): string
     {
-        $svg = $this->svg->render($chart, $options, messages: $messages);
+        $svg = $this->svg->render($chart, $options, $this->mode, $messages);
+        $class = Mode::Auto === $this->mode ? 'galbe galbe-auto' : 'galbe';
 
         if ($chart instanceof SparklineChart && !$tableVisible) {
-            return '<span class="galbe galbe-inline">'.$svg.'</span>';
+            return '<span class="'.$class.' galbe-inline">'.$svg.'</span>';
         }
 
         $table = new Markup();
@@ -43,6 +46,6 @@ final readonly class HtmlRenderer
             $table->end();
         }
 
-        return '<figure class="galbe">'.$svg.$table->toString().'</figure>';
+        return '<figure class="'.$class.'">'.$svg.$table->toString().'</figure>';
     }
 }

@@ -9,8 +9,12 @@ namespace Imamx95\Galbe\Render;
  */
 final readonly class RenderOptions
 {
+    /**
+     * @param bool $dark uses the dark version of the theme
+     */
     public function __construct(
         public Size $size = Size::Standard,
+        public bool $dark = false,
     ) {
     }
 }

@@ -10,8 +10,11 @@ use Imamx95\Galbe\Model\Format;
 use Imamx95\Galbe\Render\DataTable;
 use Imamx95\Galbe\Render\HtmlRenderer;
 use Imamx95\Galbe\Render\Messages;
+use Imamx95\Galbe\Render\Mode;
 use Imamx95\Galbe\Render\SvgRenderer;
 use Imamx95\Galbe\Theme\Theme;
+use Imamx95\Galbe\Theme\ThemeDefinition;
+use Imamx95\Galbe\Theme\ThemeInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
@@ -33,6 +36,32 @@ final class HtmlRendererTest extends TestCase
     protected function tearDown(): void
     {
         \Locale::setDefault($this->locale);
+    }
+
+    public function testModes(): void
+    {
+        $chart = Chart::bar('CA');
+        $svg = new SvgRenderer(Theme::Brand);
+
+        self::assertStringContainsString('var(--galbe-background, #F5F7FA)', (new HtmlRenderer($svg))->render($chart));
+        self::assertStringContainsString('var(--galbe-background, #0F1C2E)', (new HtmlRenderer($svg, Mode::Dark))->render($chart));
+
+        $auto = new HtmlRenderer($svg, Mode::Auto);
+        self::assertStringStartsWith('<figure class="galbe galbe-auto">', $auto->render($chart));
+        self::assertStringContainsString('var(--galbe-background, light-dark(#F5F7FA, #0F1C2E))', $auto->render($chart));
+        self::assertStringStartsWith('<span class="galbe galbe-auto galbe-inline">', $auto->render(Chart::sparkline('CA', [1])));
+    }
+
+    public function testUnThemePersonnaliseGardeSesCouleursEnModeSombre(): void
+    {
+        $theme = new class implements ThemeInterface {
+            public function definition(): ThemeDefinition
+            {
+                return new ThemeDefinition('#FFFFFF', '#000000', '#444444', '#DDDDDD', '#000000', ['#0057B8']);
+            }
+        };
+
+        self::assertStringContainsString('#FFFFFF', (new HtmlRenderer(new SvgRenderer($theme), Mode::Dark))->render(Chart::bar('CA')));
     }
 
     public function testTableauEquivalentAuGraphique(): void

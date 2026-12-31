@@ -8,6 +8,11 @@
   height: auto;
 }
 
+/* "mode: auto": colors follow the preference of the system. */
+.galbe-auto {
+  color-scheme: light dark;
+}
+
 /* A sparkline follows the text around it. */
 .galbe-inline {
   display: inline-block;

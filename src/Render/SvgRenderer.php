@@ -15,6 +15,7 @@ use Imamx95\Galbe\Model\InvalidChartException;
 use Imamx95\Galbe\Model\LineChart;
 use Imamx95\Galbe\Model\ProgressChart;
 use Imamx95\Galbe\Model\SparklineChart;
+use Imamx95\Galbe\Theme\Theme;
 use Imamx95\Galbe\Theme\ThemeInterface;
 
 /**
@@ -32,15 +33,19 @@ final readonly class SvgRenderer
     }
 
     /**
-     * @param bool $cssVariables lets the page override colors; false gives a standalone SVG
+     * @param Mode|null $screen display on a page, which can override the colors; null gives a standalone image
      *
      * @throws InvalidChartException
      */
-    public function render(ChartInterface $chart, RenderOptions $options = new RenderOptions(), bool $cssVariables = true, Messages $messages = new Messages()): string
+    public function render(ChartInterface $chart, RenderOptions $options = new RenderOptions(), ?Mode $screen = Mode::Light, Messages $messages = new Messages()): string
     {
         $common = $chart->options();
-        $theme = ($common->theme ?? $this->defaultTheme)->definition();
-        $canvas = new Canvas($theme, new Palette($theme, $cssVariables), $options->size, $messages);
+        $chosen = $common->theme ?? $this->defaultTheme;
+        $light = $chosen->definition();
+        $dark = $chosen instanceof Theme ? $chosen->dark() : $light;
+        $theme = $options->dark || Mode::Dark === $screen ? $dark : $light;
+        $palette = new Palette($theme, null !== $screen, Mode::Auto === $screen ? $dark : null);
+        $canvas = new Canvas($theme, $palette, $options->size, $messages);
         $chart->validate();
         $drawing = $chart->isEmpty() ? null : self::drawing($chart, $canvas);
 
@@ -48,12 +53,15 @@ final readonly class SvgRenderer
         $emptyMessage = $common->emptyMessage ?? $messages->empty;
         $description = $common->description ?? (null === $drawing ? $emptyMessage : self::describe($chart));
 
+        // PDF engines need the dimensions of an image, a page adapts it to its container.
+        $adapts = $frame->fluid && null !== $screen;
+
         $svg = $canvas->svg;
         $svg->start('svg', [
             'xmlns' => 'http://www.w3.org/2000/svg',
             'viewBox' => '0 0 '.Markup::number($frame->width).' '.Markup::number($frame->height),
-            'width' => $frame->fluid ? '100%' : $frame->width,
-            'height' => $frame->fluid ? null : $frame->height,
+            'width' => $adapts ? '100%' : $frame->width,
+            'height' => $adapts ? null : $frame->height,
             'role' => 'img',
             'aria-label' => $common->title,
             'font-family' => $canvas->palette->font(),

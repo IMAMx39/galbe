@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Imamx95\Galbe\Tests\Unit\Twig;
 
+use Imamx95\Galbe\ChartRenderer;
+use Imamx95\Galbe\MessagesFactory;
 use Imamx95\Galbe\Model\BarChart;
 use Imamx95\Galbe\Model\Chart;
 use Imamx95\Galbe\Render\HtmlRenderer;
@@ -87,11 +89,15 @@ final class GalbeExtensionTest extends TestCase
 
         self::assertStringContainsString('>galbe:No data</text>', self::extension($translator)->render(Chart::bar('CA')));
         self::assertStringContainsString('>galbe:Category</th>', self::extension($translator)->render(self::chart()));
+        self::assertStringContainsString('>galbe:No data</text>', (string) base64_decode(substr(self::extension($translator)->dataUri(Chart::bar('CA')), 26), true));
     }
 
     private static function extension(?TranslatorInterface $translator = null): GalbeExtension
     {
-        return new GalbeExtension(new HtmlRenderer(new SvgRenderer(Theme::Brand)), $translator);
+        $svg = new SvgRenderer(Theme::Brand);
+        $messages = new MessagesFactory($translator);
+
+        return new GalbeExtension(new HtmlRenderer($svg), new ChartRenderer($svg, $messages), $messages);
     }
 
     private static function chart(): BarChart
