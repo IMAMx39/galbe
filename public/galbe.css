@@ -8,6 +8,12 @@
   height: auto;
 }
 
+/* A sparkline follows the text around it. */
+.galbe-inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+
 /* Hidden on screen, but still read by screen readers. */
 .galbe-table:not(.galbe-table-visible) {
   position: absolute;

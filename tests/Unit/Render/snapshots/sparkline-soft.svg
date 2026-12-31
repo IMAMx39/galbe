@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" width="120" height="32" role="img" aria-label="CA" font-family="var(--galbe-font, inherit)" font-size="12">
+<title>CA</title>
+<desc>42 ; 48 ; 45 ; 53</desc>
+<path d="M4 28C16.44 23.64 28.89 14.91 41.33 14.91C53.78 14.91 66.22 21.45 78.67 21.45C91.11 21.45 103.56 9.82 116 4" fill="none" stroke="var(--galbe-series-1, #6A4CE2)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="116" cy="4" r="3" fill="var(--galbe-series-1, #6A4CE2)"/>
+</svg>

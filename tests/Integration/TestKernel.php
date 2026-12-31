@@ -37,6 +37,7 @@ final class TestKernel extends Kernel
                 'http_method_override' => false,
                 'handle_all_throwables' => true,
                 'php_errors' => ['log' => true],
+                'translator' => ['enabled' => true, 'fallbacks' => ['en']],
             ]);
             $container->loadFromExtension('galbe', $this->galbeConfig);
         });

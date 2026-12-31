@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Contracts\Translation\LocaleAwareInterface;
 use Twig\Environment;
 
 #[CoversClass(GalbeBundle::class)]
@@ -54,6 +55,19 @@ final class GalbeBundleTest extends TestCase
         self::assertStringContainsString('viewBox="0 0 320 200"', $html);
         self::assertStringContainsString('#6A4CE2', $html, 'Le thème configuré s\'applique.');
         self::assertStringContainsString('<caption>CA &lt;2026&gt;</caption>', $html);
+    }
+
+    public function testTraduitLesTextesDuBundle(): void
+    {
+        $twig = $this->twig();
+        $translator = $this->kernel->getContainer()->get('translator');
+        self::assertInstanceOf(LocaleAwareInterface::class, $translator);
+
+        foreach (['fr' => 'Aucune donnée', 'en' => 'No data', 'de' => 'No data'] as $locale => $message) {
+            $translator->setLocale($locale);
+
+            self::assertStringContainsString('>'.$message.'</text>', $twig->createTemplate("{{ galbe_sparkline([], 'CA') }}")->render());
+        }
     }
 
     public function testLesFichiersPublicsSontAuBonEndroit(): void
