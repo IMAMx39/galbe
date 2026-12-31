@@ -5,7 +5,7 @@
 <path d="M333.84 45.33H578.17Q586.17 45.33 586.17 53.33V69.33Q586.17 77.33 578.17 77.33H333.84Z"/>
 <path d="M333.84 144H298.58Q290.58 144 290.58 152V168Q290.58 176 298.58 176H333.84Z"/>
 </g>
-<line x1="333.84" y1="12" x2="333.84" y2="308" stroke="var(--galbe-baseline, #9A8FC4)" stroke-width="1"/>
+<line x1="333.84" y1="12" x2="333.84" y2="308" stroke="var(--galbe-baseline, #8A7EB8)" stroke-width="1"/>
 <g fill="var(--galbe-muted-text, #665D8C)">
 <text x="12" y="65.53">
 <title>Développement commercial international</title>Développement commercial inter…</text>

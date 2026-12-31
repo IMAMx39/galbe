@@ -9,7 +9,7 @@
 <path d="M191.83 288V202.8Q191.83 194.8 199.83 194.8H241.43Q249.43 194.8 249.43 202.8V288Z"/>
 <path d="M484.74 288V179.5Q484.74 171.5 492.74 171.5H534.34Q542.34 171.5 542.34 179.5V288Z"/>
 </g>
-<g stroke="var(--galbe-baseline, #9A8FC4)" stroke-width="1">
+<g stroke="var(--galbe-baseline, #8A7EB8)" stroke-width="1">
 <line x1="42.18" y1="288" x2="628" y2="288"/>
 </g>
 <g fill="var(--galbe-text, #2D2359)">

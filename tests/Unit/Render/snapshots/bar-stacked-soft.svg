@@ -11,11 +11,11 @@
 <path d="M303.09 199V263Q303.09 271 311.09 271H359.09Q367.09 271 367.09 263V199Z"/>
 <path d="M498.36 199V205.4Q498.36 213.4 506.36 213.4H554.36Q562.36 213.4 562.36 205.4V199Z"/>
 </g>
-<g fill="var(--galbe-series-3, #1497A8)">
+<g fill="var(--galbe-series-3, #005D6C)">
 <path d="M107.81 98.2V91.8Q107.81 83.8 115.81 83.8H163.81Q171.81 83.8 171.81 91.8V98.2Z"/>
 </g>
 </g>
-<g stroke="var(--galbe-baseline, #9A8FC4)" stroke-width="1">
+<g stroke="var(--galbe-baseline, #8A7EB8)" stroke-width="1">
 <line x1="42.18" y1="199" x2="628" y2="199"/>
 </g>
 <g fill="var(--galbe-text, #2D2359)">
@@ -36,7 +36,7 @@
 </g>
 <rect x="12" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-1, #6A4CE2)"/>
 <rect x="92.58" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-2, #D94F92)"/>
-<rect x="169.46" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-3, #1497A8)"/>
+<rect x="169.46" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-3, #005D6C)"/>
 <g fill="var(--galbe-text, #2D2359)">
 <text x="28" y="25.2">Entrées</text>
 <text x="108.58" y="25.2">Sorties</text>

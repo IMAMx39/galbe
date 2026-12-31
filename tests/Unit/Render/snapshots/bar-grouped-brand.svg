@@ -12,11 +12,11 @@
 <path d="M127.83 288V128.9Q127.83 124.9 131.83 124.9H181.43Q185.43 124.9 185.43 128.9V288Z"/>
 <path d="M420.74 288V96.28Q420.74 92.28 424.74 92.28H474.34Q478.34 92.28 478.34 96.28V288Z"/>
 </g>
-<g fill="var(--galbe-series-2, #00A67E)">
+<g fill="var(--galbe-series-2, #00A07A)">
 <path d="M191.83 288V198.8Q191.83 194.8 195.83 194.8H245.43Q249.43 194.8 249.43 198.8V288Z"/>
 <path d="M484.74 288V175.5Q484.74 171.5 488.74 171.5H538.34Q542.34 171.5 542.34 175.5V288Z"/>
 </g>
-<g stroke="var(--galbe-baseline, #8593A6)" stroke-width="1">
+<g stroke="var(--galbe-baseline, #7F8DA1)" stroke-width="1">
 <line x1="42.18" y1="288" x2="628" y2="288"/>
 </g>
 <g fill="var(--galbe-text, #0F2D52)">
@@ -36,7 +36,7 @@
 <text x="481.54" y="308" text-anchor="middle">T2</text>
 </g>
 <rect x="12" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-1, #0F2D52)"/>
-<rect x="80.43" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-2, #00A67E)"/>
+<rect x="80.43" y="16" width="10" height="10" rx="2" fill="var(--galbe-series-2, #00A07A)"/>
 <g fill="var(--galbe-text, #0F2D52)">
 <text x="28" y="25.2">Vente</text>
 <text x="96.43" y="25.2">Service</text>

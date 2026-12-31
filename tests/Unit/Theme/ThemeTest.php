@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Imamx95\Galbe\Tests\Unit\Theme;
 
 use Imamx95\Galbe\Theme\Theme;
+use Imamx95\Galbe\Theme\ThemeDefinition;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -17,41 +18,38 @@ final class ThemeTest extends TestCase
         self::assertSame(['brand', 'editorial', 'soft'], array_column(Theme::cases(), 'value'));
     }
 
-    #[DataProvider('themes')]
-    public function testDefinitionComplete(Theme $theme): void
+    #[DataProvider('definitions')]
+    public function testCouleursLisibles(ThemeDefinition $definition): void
     {
-        $definition = $theme->definition();
+        self::assertGreaterThanOrEqual(4.5, ColorDistance::contrast($definition->text, $definition->background));
+        self::assertGreaterThanOrEqual(4.5, ColorDistance::contrast($definition->mutedText, $definition->background));
+        self::assertGreaterThanOrEqual(3.0, ColorDistance::contrast($definition->baseline, $definition->background));
+        foreach ($definition->series as $color) {
+            self::assertGreaterThanOrEqual(3.0, ColorDistance::contrast($color, $definition->background), $color);
+        }
+    }
 
-        self::assertCount(6, array_unique($definition->series));
-        self::assertGreaterThanOrEqual(4.5, self::contrast($definition->text, $definition->background));
-        self::assertGreaterThanOrEqual(4.5, self::contrast($definition->mutedText, $definition->background));
+    #[DataProvider('definitions')]
+    public function testSeriesDistinguablesMemeAvecUnDaltonisme(ThemeDefinition $definition): void
+    {
+        self::assertCount(6, $definition->series);
+        foreach ($definition->series as $index => $first) {
+            foreach (\array_slice($definition->series, $index + 1) as $second) {
+                $pair = $first.' et '.$second;
+                self::assertGreaterThanOrEqual(15.0, ColorDistance::between($first, $second), $pair);
+                self::assertGreaterThanOrEqual(8.0, ColorDistance::between($first, $second, 'protan'), $pair);
+                self::assertGreaterThanOrEqual(8.0, ColorDistance::between($first, $second, 'deutan'), $pair);
+            }
+        }
     }
 
     /**
-     * @return iterable<string, array{Theme}>
+     * @return iterable<string, array{ThemeDefinition}>
      */
-    public static function themes(): iterable
+    public static function definitions(): iterable
     {
         foreach (Theme::cases() as $theme) {
-            yield $theme->value => [$theme];
+            yield $theme->value => [$theme->definition()];
         }
-    }
-
-    private static function contrast(string $first, string $second): float
-    {
-        $luminances = [self::luminance($first), self::luminance($second)];
-
-        return (max($luminances) + 0.05) / (min($luminances) + 0.05);
-    }
-
-    private static function luminance(string $color): float
-    {
-        $luminance = 0.0;
-        foreach ([1 => 0.2126, 3 => 0.7152, 5 => 0.0722] as $offset => $weight) {
-            $channel = hexdec(substr($color, $offset, 2)) / 255;
-            $luminance += $weight * ($channel <= 0.04045 ? $channel / 12.92 : (($channel + 0.055) / 1.055) ** 2.4);
-        }
-
-        return $luminance;
     }
 }
