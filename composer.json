@@ -2,7 +2,7 @@
     "name": "imamx95/galbe",
     "description": "Graphiques SVG légers pour Symfony et Twig, générés côté serveur, sans build ni dépendance JavaScript",
     "type": "symfony-bundle",
-    "license": "proprietary",
+    "license": "MIT",
     "keywords": ["symfony-bundle", "twig", "svg", "chart", "graphique"],
     "authors": [
         { "name": "Imam MAASSOU" }
