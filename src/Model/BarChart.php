@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Imamx95\Galbe\Model;
 
+use Imamx95\Galbe\Theme\ThemeInterface;
+
 /**
  * Vertical bars, single or grouped. Create it with Chart::bar().
  */
@@ -25,6 +27,7 @@ final readonly class BarChart implements ChartInterface
         public array $series = [],
         public NumberFormat $format = new NumberFormat(),
         public ?DateFormat $labelFormat = null,
+        public ?ThemeInterface $theme = null,
     ) {
         if ('' === trim($title)) {
             throw new InvalidChartException('A chart title is required: it is used as the accessible name.');
@@ -41,7 +44,7 @@ final readonly class BarChart implements ChartInterface
      */
     public function labels(array $labels, ?DateFormat $format = null): self
     {
-        return new self($this->title, Labels::normalize($this->title, $labels, null !== $format), $this->series, $this->format, $format);
+        return new self($this->title, Labels::normalize($this->title, $labels, null !== $format), $this->series, $this->format, $format, $this->theme);
     }
 
     /**
@@ -69,6 +72,14 @@ final readonly class BarChart implements ChartInterface
     public function format(NumberFormat $format): self
     {
         return $this->with(format: $format);
+    }
+
+    /**
+     * Sets the theme of this chart. By default, the one from the configuration.
+     */
+    public function theme(ThemeInterface $theme): self
+    {
+        return $this->with(theme: $theme);
     }
 
     /**
@@ -126,7 +137,7 @@ final readonly class BarChart implements ChartInterface
     /**
      * @param list<Series>|null $series
      */
-    private function with(?array $series = null, ?NumberFormat $format = null): self
+    private function with(?array $series = null, ?NumberFormat $format = null, ?ThemeInterface $theme = null): self
     {
         return new self(
             $this->title,
@@ -134,6 +145,7 @@ final readonly class BarChart implements ChartInterface
             $series ?? $this->series,
             $format ?? $this->format,
             $this->labelFormat,
+            $theme ?? $this->theme,
         );
     }
 }

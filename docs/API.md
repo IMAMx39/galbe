@@ -71,7 +71,25 @@ Au-delà de 6 séries, le regroupement dans « Autres » ne concerne que le donu
 | Éditorial | `Theme::Editorial` | `editorial` |
 | Doux | `Theme::Soft` | `soft` |
 
-Le contenu de `ThemeInterface` sera défini avec la tâche G-107.
+Un thème personnalisé renvoie une `ThemeDefinition` : couleurs en `#rrggbb` et options de forme. Utiliser des arguments nommés, car des options peuvent s'ajouter.
+
+```php
+final class MyTheme implements ThemeInterface
+{
+    public function definition(): ThemeDefinition
+    {
+        return new ThemeDefinition(
+            background: '#FFFFFF',
+            text: '#1A1A1A',
+            mutedText: '#5A5A5A',
+            grid: '#E0E0E0',
+            baseline: '#1A1A1A',
+            series: ['#0057B8', '#00856F'],
+            barRadius: 2.0,
+        );
+    }
+}
+```
 
 ## Afficher
 
